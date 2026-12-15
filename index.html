@@ -3,55 +3,942 @@
 <html>
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Kcreator!</title>
+
 <style>
-body {
-    background: linear-gradient(135deg, #3399ff, #ff9933);
-    min-height: 100vh;
-    margin: 0;
-    color: white;
-    font-family: Arial;
-    text-align: center;
-    padding-top: 80px;
+*{box-sizing:border-box}
+body{
+margin:0;
+height:100dvh;
+overflow:hidden;
+color:white;
+font-family:Arial,sans-serif;
+background:linear-gradient(135deg,#258aff,#22263e,#ff943b);
+display:flex;
+flex-direction:column;
 }
-
-h1 {
-    font-size: 60px;
+header{
+padding:18px;
+font-size:26px;
+font-weight:bold;
+background:#ffffff20;
 }
-
-button {
-    display: block;
-    width: 250px;
-    margin: 15px auto;
-    padding: 20px;
-    border: 1px solid #ffffff88;
-    border-radius: 25px;
-    background: #ffffff33;
-    color: white;
-    font-size: 22px;
-    backdrop-filter: blur(20px);
+button,input,select{
+padding:12px;
+margin:4px;
+border:1px solid #ffffff66;
+border-radius:18px;
+background:#ffffff25;
+color:white;
+font-size:16px;
+}
+button{
+cursor:pointer;
+touch-action:manipulation;
+}
+button:active{
+background:#ffffff88;
+}
+input::placeholder{color:#ddd}
+option{color:black}
+.page{
+flex:1;
+min-height:0;
+overflow:auto;
+padding:20px;
+}
+[hidden]{display:none!important}
+#home{
+text-align:center;
+padding-top:70px;
+}
+#home h1{font-size:60px}
+.big{
+display:block;
+width:min(300px,90%);
+margin:15px auto;
+padding:20px;
+font-size:23px;
+}
+#editor{
+padding:0;
+display:flex;
+flex-direction:column;
+}
+#toolbar{
+background:#ffffff15;
+padding:5px;
+}
+#world{
+position:relative;
+flex:1;
+min-height:0;
+}
+canvas{
+width:100%;
+height:100%;
+display:block;
+touch-action:none;
+}
+#controls{
+position:absolute;
+bottom:20px;
+left:20px;
+right:20px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+pointer-events:none;
+}
+#joystick{
+width:120px;
+height:120px;
+border-radius:50%;
+background:#ffffff30;
+border:2px solid #ffffff66;
+position:relative;
+touch-action:none;
+pointer-events:auto;
+}
+#stick{
+position:absolute;
+width:50px;
+height:50px;
+left:33px;
+top:33px;
+border-radius:50%;
+background:#ffffffaa;
+pointer-events:none;
+}
+#jump{
+width:85px;
+height:85px;
+border-radius:50%;
+pointer-events:auto;
+touch-action:none;
+}
+.card{
+padding:20px;
+margin:12px 0;
+border-radius:25px;
+background:#ffffff20;
+border:1px solid #ffffff44;
+}
+footer{
+text-align:center;
+padding:10px;
+font-size:12px;
+}
+#status{
+padding:8px;
+text-align:center;
 }
 </style>
 </head>
+
 <body>
 
-<h1>Kcreator!</h1>
-<p>Create your own world.</p>
+<header>Kcreator! <small>V2.0</small></header>
 
-<button onclick="alert('Creator coming soon!')">
+<section id="home" class="page">
+<h1>Kcreator!</h1>
+<p>Imagine. Create. Play.</p>
+
+<button class="big" onclick="openEditor()">
 Create
 </button>
 
-<button onclick="alert('Explore coming soon!')">
+<button class="big" onclick="explore()">
 Explore
 </button>
 
-<button onclick="alert('Publishing coming soon!')">
-Publish
+<button class="big" onclick="myGames()">
+My Games
+</button>
+</section>
+
+<section id="editor" class="page" hidden>
+
+<div id="toolbar">
+<button onclick="home()">Home</button>
+<button onclick="play()">Play</button>
+<button onclick="stop()">Stop</button>
+<button onclick="add()">+ Platform</button>
+<button onclick="remove()">Delete</button>
+<button onclick="edit('x',1)">X+</button>
+<button onclick="edit('x',-1)">X-</button>
+<button onclick="edit('z',1)">Z+</button>
+<button onclick="edit('z',-1)">Z-</button>
+<button onclick="edit('y',.5)">Raise</button>
+<button onclick="edit('y',-.5)">Lower</button>
+<button onclick="angle+=.4">Rotate</button>
+<button onclick="resetCamera()">Reset Camera</button>
+<button onclick="zoom=Math.min(3,zoom+.2)">Zoom+</button>
+<button onclick="zoom=Math.max(.3,zoom-.2)">Zoom-</button>
+
+<input type="color" id="color"
+value="#3388ee" onchange="changeColor()">
+
+<select onchange="changeType(this.value)">
+<option value="normal">Platform</option>
+<option value="checkpoint">Checkpoint</option>
+<option value="finish">Finish</option>
+</select>
+
+<button onclick="save()">Save</button>
+<button onclick="publish()">Publish</button>
+</div>
+
+<div id="world">
+<canvas id="canvas"></canvas>
+
+<div id="controls" hidden>
+<div id="joystick">
+<div id="stick"></div>
+</div>
+<button id="jump">Jump</button>
+</div>
+</div>
+
+<div id="status">Editor ready!</div>
+</section>
+
+<section id="explore" class="page" hidden>
+<button onclick="home()">Back</button>
+<h1>Explore</h1>
+<input id="search" placeholder="Search games"
+oninput="showGames()">
+<div id="games"></div>
+</section>
+
+<section id="publish" class="page" hidden>
+<button onclick="openEditor()">Back</button>
+<h1>Publish your game</h1>
+
+<input id="gameName"
+placeholder="Game name" maxlength="40">
+
+<input id="description"
+placeholder="Description" maxlength="150">
+
+<button onclick="finishPublish()">
+Create Share Link
 </button>
 
-<p>&copy; 2026 KH Games</p>
+<p id="publishStatus"></p>
 
+<input id="shareLink" readonly
+style="width:95%" hidden>
+
+<button id="copyLink"
+onclick="copyShare()" hidden>
+Copy Link
+</button>
+</section>
+
+<section id="library" class="page" hidden>
+<button onclick="home()">Back</button>
+<h1>My Games</h1>
+<div id="savedGames"></div>
+</section>
+
+<footer>&copy; 2026 KH Games</footer>
+
+<script>
+const $=id=>document.getElementById(id);
+const canvas=$("canvas");
+const ctx=canvas.getContext("2d");
+
+let blocks=[];
+let selected=0;
+let playing=false;
+let angle=.65;
+let pitch=.45;
+let zoom=1;
+let checkpoint=0;
+let grounded=false;
+let faces=[];
+let dx=0,dz=0;
+let direction=0;
+let walk=0;
+let cameraX=0,cameraY=0,cameraZ=0;
+let p={x:0,y:0,z:0,v:0};
+
+function starter(){
+return Array.from({length:12},(_,i)=>({
+x:Math.sin(i)*.8,
+y:Math.floor(i/4)*.35,
+z:i*2.8,
+type:i===11?"finish":
+i===5?"checkpoint":"normal",
+color:i===11?"#ffcc33":
+i===5?"#22dd88":"#3388ee"
+}));
+}
+
+blocks=starter();
+
+function page(id){
+document.querySelectorAll(".page")
+.forEach(el=>el.hidden=true);
+$(id).hidden=false;
+}
+
+function say(text){
+$("status").textContent=text;
+}
+
+function home(){
+stop();
+page("home");
+}
+
+function openEditor(){
+page("editor");
+}
+
+function resetCamera(){
+angle=.65;
+pitch=.45;
+zoom=1;
+}
+
+function respawn(){
+let b=blocks[checkpoint]||blocks[0];
+p={x:b.x,y:b.y,z:b.z,v:0};
+cameraX=p.x;
+cameraY=p.y;
+cameraZ=p.z;
+grounded=true;
+}
+
+function play(){
+openEditor();
+playing=true;
+checkpoint=0;
+$("controls").hidden=false;
+respawn();
+say("Reach the gold platform!");
+}
+
+function stop(){
+playing=false;
+$("controls").hidden=true;
+resetJoystick();
+say("Edit mode");
+}
+
+function add(){
+if(playing)return;
+let b=blocks[blocks.length-1];
+
+blocks.push({
+x:b.x,y:b.y,z:b.z+2.8,
+type:"normal",
+color:"#ff8844"
+});
+
+selected=blocks.length-1;
+say("Platform added!");
+}
+
+function remove(){
+if(playing||blocks.length<=1)return;
+blocks.splice(selected,1);
+selected=0;
+}
+
+function edit(axis,n){
+if(!playing&&blocks[selected]){
+blocks[selected][axis]+=n;
+}
+}
+
+function changeColor(){
+if(!playing&&blocks[selected]){
+blocks[selected].color=$("color").value;
+}
+}
+
+function changeType(type){
+if(playing)return;
+blocks[selected].type=type;
+blocks[selected].color=
+type==="finish"?"#ffcc33":
+type==="checkpoint"?"#22dd88":
+"#3388ee";
+}
+
+function jump(){
+if(playing&&grounded){
+p.v=7.5;
+grounded=false;
+}
+}
+
+$("jump").onpointerdown=e=>{
+e.preventDefault();
+jump();
+};
+
+function joystick(e){
+let r=$("joystick").getBoundingClientRect();
+
+let x=e.clientX-r.left-r.width/2;
+let y=e.clientY-r.top-r.height/2;
+
+let length=Math.hypot(x,y);
+let scale=Math.min(1,35/(length||1));
+
+x*=scale;
+y*=scale;
+
+$("stick").style.transform=
+"translate("+x+"px,"+y+"px)";
+
+dx=x/35;
+dz=-y/35;
+}
+
+function resetJoystick(){
+dx=0;
+dz=0;
+$("stick").style.transform="translate(0,0)";
+}
+
+$("joystick").onpointerdown=e=>{
+e.preventDefault();
+$("joystick").setPointerCapture(e.pointerId);
+joystick(e);
+};
+
+$("joystick").onpointermove=e=>{
+if($("joystick").hasPointerCapture(e.pointerId)){
+joystick(e);
+}
+};
+
+$("joystick").onpointerup=resetJoystick;
+$("joystick").onpointercancel=resetJoystick;
+$("joystick").onlostpointercapture=resetJoystick;
+
+// CAMERA
+
+const fingers=new Map();
+let dragged=false;
+
+function distance(){
+let a=[...fingers.values()];
+if(a.length<2)return 0;
+return Math.hypot(
+a[0].x-a[1].x,
+a[0].y-a[1].y
+);
+}
+
+canvas.onpointerdown=e=>{
+e.preventDefault();
+canvas.setPointerCapture(e.pointerId);
+if(!fingers.size)dragged=false;
+else dragged=true;
+
+fingers.set(e.pointerId,{
+x:e.clientX,y:e.clientY
+});
+};
+
+canvas.onpointermove=e=>{
+if(!fingers.has(e.pointerId))return;
+
+let old=fingers.get(e.pointerId);
+let before=distance();
+
+let mx=e.clientX-old.x;
+let my=e.clientY-old.y;
+
+fingers.set(e.pointerId,{
+x:e.clientX,y:e.clientY
+});
+
+if(fingers.size===1){
+if(Math.abs(mx)+Math.abs(my)>2)dragged=true;
+
+if(dragged){
+angle+=mx*.012;
+pitch=Math.max(.12,
+Math.min(.95,pitch+my*.005));
+}
+}
+
+if(fingers.size===2&&before>0){
+dragged=true;
+zoom=Math.max(.3,
+Math.min(3,zoom*distance()/before));
+}
+};
+
+canvas.onpointerup=e=>{
+fingers.delete(e.pointerId);
+
+if(!dragged&&!playing&&!fingers.size){
+selectPlatform(e);
+}
+};
+
+canvas.onpointercancel=e=>{
+fingers.delete(e.pointerId);
+dragged=true;
+};
+
+canvas.onlostpointercapture=e=>{
+fingers.delete(e.pointerId);
+};
+
+// RENDERER
+
+function project(x,y,z){
+let a=x-(playing?cameraX:0);
+let b=z-(playing?cameraZ:15);
+let h=y-(playing?cameraY:0);
+
+let s=(playing?55:
+Math.min(canvas.width/20,
+canvas.height/20))*zoom;
+
+let rx=a*Math.cos(angle)-b*Math.sin(angle);
+let rz=a*Math.sin(angle)+b*Math.cos(angle);
+
+return [
+canvas.width/2+rx*s,
+canvas.height*.58-rz*s*pitch-h*s,
+rz-h*pitch,
+s
+];
+}
+
+function box(x,y,z,w,h,d,color,id){
+
+let v=[
+[-1,0,-1],[1,0,-1],
+[1,0,1],[-1,0,1],
+[-1,1,-1],[1,1,-1],
+[1,1,1],[-1,1,1]
+].map(a=>project(
+x+a[0]*w/2,
+y+a[1]*h,
+z+a[2]*d/2
+));
+
+[
+[4,5,6,7],
+[0,1,5,4],
+[1,2,6,5],
+[2,3,7,6],
+[3,0,4,7]
+].forEach((f,i)=>{
+let pts=f.map(j=>v[j]);
+
+faces.push({
+pts,color,id,
+shade:i*.1,
+depth:pts.reduce((s,q)=>s+q[2],0)/4
+});
+});
+}
+
+function rounded(x,y,z,w,h,color){
+let q=project(x,y,z);
+
+faces.push({
+ellipse:true,
+x:q[0],y:q[1],
+rx:w*q[3]/2,
+ry:h*q[3]/2,
+color,
+depth:q[2],
+id:-1
+});
+}
+
+function player(){
+let moving=Math.hypot(dx,dz)>.1;
+let swing=moving?Math.sin(walk)*.17:0;
+let bob=moving?Math.abs(Math.sin(walk))*.035:0;
+
+function part(x,y,z,w,h,color){
+let rx=x*Math.cos(direction)+z*Math.sin(direction);
+let rz=-x*Math.sin(direction)+z*Math.cos(direction);
+
+rounded(p.x+rx,p.y+y+bob,p.z+rz,w,h,color);
+}
+
+part(-.16,.12,swing,.30,.23,"#ff8811");
+part(.16,.12,-swing,.30,.23,"#ff8811");
+
+part(-.16,.35,swing,.23,.43,"#25334a");
+part(.16,.35,-swing,.23,.43,"#25334a");
+
+part(0,.79,0,.65,.68,"#168aff");
+
+part(-.40,.77,-swing,.24,.52,"#ffd0a5");
+part(.40,.77,swing,.24,.52,"#ffd0a5");
+
+part(0,1.10,0,.24,.24,"#ffd0a5");
+part(0,1.39,0,.69,.70,"#ffd0a5");
+part(0,1.66,0,.65,.22,"#473025");
+
+part(-.13,1.43,-.32,.10,.14,"#20242e");
+part(.13,1.43,-.32,.10,.14,"#20242e");
+part(0,1.28,-.32,.16,.05,"#a35b45");
+}
+
+function path(f){
+ctx.beginPath();
+
+if(f.ellipse){
+ctx.ellipse(
+f.x,f.y,f.rx,f.ry,
+0,0,Math.PI*2
+);
+}else{
+f.pts.forEach((q,i)=>{
+if(i)ctx.lineTo(q[0],q[1]);
+else ctx.moveTo(q[0],q[1]);
+});
+ctx.closePath();
+}
+}
+
+function selectPlatform(e){
+let r=canvas.getBoundingClientRect();
+
+for(let i=faces.length-1;i>=0;i--){
+path(faces[i]);
+
+if(ctx.isPointInPath(
+e.clientX-r.left,
+e.clientY-r.top
+)){
+selected=faces[i].id;
+say("Platform "+(selected+1)+" selected");
+break;
+}
+}
+}
+
+function draw(){
+if($("editor").hidden)return;
+
+if(canvas.width!==canvas.clientWidth||
+canvas.height!==canvas.clientHeight){
+canvas.width=canvas.clientWidth;
+canvas.height=canvas.clientHeight;
+}
+
+if(!canvas.width||!canvas.height)return;
+
+ctx.clearRect(0,0,canvas.width,canvas.height);
+faces=[];
+
+blocks.forEach((b,i)=>{
+box(b.x,b.y-.35,b.z,
+2.2,.35,2.2,b.color,i);
+});
+
+if(playing)player();
+
+faces.sort((a,b)=>b.depth-a.depth);
+
+faces.forEach(f=>{
+path(f);
+
+if(f.ellipse){
+let gradient=ctx.createRadialGradient(
+f.x-f.rx*.3,
+f.y-f.ry*.3,
+0,
+f.x,f.y,
+Math.max(f.rx,f.ry)
+);
+
+gradient.addColorStop(0,f.color);
+gradient.addColorStop(.65,f.color);
+gradient.addColorStop(1,"#394052");
+ctx.fillStyle=gradient;
+}else{
+ctx.fillStyle=f.color;
+}
+
+ctx.fill();
+
+if(!f.ellipse){
+ctx.fillStyle="rgba(0,0,0,"+f.shade+")";
+ctx.fill();
+ctx.strokeStyle=
+!playing&&f.id===selected?
+"white":"#0004";
+ctx.stroke();
+}
+});
+}
+
+// GAME PHYSICS
+
+let last=0;
+
+function loop(t){
+let dt=Math.min(.033,(t-last)/1000||.016);
+last=t;
+
+if(playing){
+
+let mx=dx*Math.cos(angle)+dz*Math.sin(angle);
+let mz=-dx*Math.sin(angle)+dz*Math.cos(angle);
+
+p.x+=mx*4.5*dt;
+p.z+=mz*4.5*dt;
+
+if(Math.hypot(mx,mz)>.1){
+direction=Math.atan2(-mx,-mz);
+walk+=dt*12;
+}
+
+let old=p.y;
+p.v-=15*dt;
+p.y+=p.v*dt;
+grounded=false;
+
+blocks.forEach((b,i)=>{
+if(
+Math.abs(p.x-b.x)<1.2&&
+Math.abs(p.z-b.z)<1.2&&
+old>=b.y-.02&&
+p.y<=b.y&&
+p.v<=0
+){
+p.y=b.y;
+p.v=0;
+grounded=true;
+
+if(b.type==="checkpoint"){
+checkpoint=i;
+say("Checkpoint saved!");
+}
+
+if(b.type==="finish"){
+say("OBBY COMPLETED!");
+}
+}
+});
+
+if(p.y< -6){
+respawn();
+say("Respawned!");
+}
+
+cameraX+=(p.x-cameraX)*.12;
+cameraY+=(p.y-cameraY)*.08;
+cameraZ+=(p.z-cameraZ)*.12;
+}
+
+draw();
+requestAnimationFrame(loop);
+}
+
+// SAVING
+
+function readGames(){
+try{
+return JSON.parse(
+localStorage.getItem("kcreatorGames")||"[]"
+);
+}catch(e){
+return [];
+}
+}
+
+function storeGames(games){
+try{
+localStorage.setItem(
+"kcreatorGames",JSON.stringify(games)
+);
+return true;
+}catch(e){
+return false;
+}
+}
+
+function save(){
+let name=prompt("Name your game","My Obby");
+if(!name)return;
+
+let games=readGames();
+
+games.push({
+name:name.slice(0,40),
+description:"",
+blocks:JSON.parse(JSON.stringify(blocks))
+});
+
+say(storeGames(games)?
+"Game saved!":"Save failed");
+}
+
+function makeCard(game,parent){
+let card=document.createElement("div");
+card.className="card";
+
+let title=document.createElement("h2");
+title.textContent=game.name;
+
+let desc=document.createElement("p");
+desc.textContent=game.description||"Obby game";
+
+let button=document.createElement("button");
+button.textContent="Play";
+
+button.onclick=()=>{
+blocks=JSON.parse(JSON.stringify(game.blocks));
+selected=0;
+play();
+};
+
+card.append(title,desc,button);
+parent.appendChild(card);
+}
+
+function myGames(){
+stop();
+page("library");
+
+let list=$("savedGames");
+list.replaceChildren();
+
+let games=readGames();
+
+if(!games.length){
+list.textContent="No saved games yet.";
+}
+
+games.forEach(game=>makeCard(game,list));
+}
+
+function explore(){
+stop();
+page("explore");
+showGames();
+}
+
+function showGames(){
+let list=$("games");
+list.replaceChildren();
+
+let q=$("search").value.toLowerCase();
+
+let games=[
+{
+name:"Starter Obby",
+description:"Official Kcreator! sample game",
+blocks:starter()
+},
+...readGames()
+];
+
+games.filter(game=>
+game.name.toLowerCase().includes(q)
+).forEach(game=>makeCard(game,list));
+}
+
+// SHARE LINKS
+
+function publish(){
+stop();
+page("publish");
+}
+
+function finishPublish(){
+let name=$("gameName").value.trim();
+
+if(!name){
+$("publishStatus").textContent=
+"Enter a game name first.";
+return;
+}
+
+let game={
+name:name.slice(0,40),
+description:$("description").value.slice(0,150),
+blocks:blocks
+};
+
+let link=location.href.split("#")[0]+
+"#game="+encodeURIComponent(JSON.stringify(game));
+
+$("shareLink").value=link;
+$("shareLink").hidden=false;
+$("copyLink").hidden=false;
+
+$("publishStatus").textContent=
+"Share this link with someone to let them play.";
+}
+
+async function copyShare(){
+try{
+await navigator.clipboard.writeText(
+$("shareLink").value
+);
+
+$("publishStatus").textContent="Link copied!";
+}catch(e){
+$("shareLink").select();
+$("publishStatus").textContent=
+"Select and copy the link.";
+}
+}
+
+function loadShared(){
+if(!location.hash.startsWith("#game="))return;
+
+try{
+let game=JSON.parse(
+decodeURIComponent(location.hash.slice(6))
+);
+
+if(!Array.isArray(game.blocks)||
+!game.blocks.length||
+game.blocks.length>500)return;
+
+blocks=game.blocks.map(b=>{
+let x=Number(b.x);
+let y=Number(b.y);
+let z=Number(b.z);
+
+if(![x,y,z].every(Number.isFinite)){
+throw Error("Invalid game");
+}
+
+return {
+x:Math.max(-1000,Math.min(1000,x)),
+y:Math.max(-1000,Math.min(1000,y)),
+z:Math.max(-1000,Math.min(1000,z)),
+color:/^#[0-9a-f]{6}$/i.test(b.color)?
+b.color:"#3388ee",
+type:["normal","checkpoint","finish"]
+.includes(b.type)?b.type:"normal"
+};
+});
+
+play();
+}catch(e){
+home();
+alert("Invalid game link.");
+}
+}
+
+requestAnimationFrame(loop);
+loadShared();
+
+</script>
 </body>
 </html>
