@@ -1,1 +1,59 @@
 
+<!-- CLERK AUTHENTICATION -->
+
+<script defer crossorigin="anonymous"
+src="https://alive-marmot-8665.clerk.accounts.dev/npm/@clerk/ui@1/dist/ui.browser.js">
+</script>
+
+<script defer crossorigin="anonymous"
+data-clerk-publishable-key="pk_test_YWxpdmUtbWFybW90LTg2NjUuY2xlcmsuYWNjb3VudHMuZGV2JA"
+src="https://alive-marmot-8665.clerk.accounts.dev/npm/@clerk/clerk-js@6/dist/clerk.browser.js">
+</script>
+
+<script>
+window.addEventListener("load", async () => {
+const account = document.getElementById("account");
+
+try {
+await Clerk.load({
+ui: {
+ClerkUI: window.__internal_ClerkUICtor
+}
+});
+
+let previous;
+
+function update() {
+let id = Clerk.user?.id || "guest";
+if (previous === id) return;
+previous = id;
+
+account.replaceChildren();
+
+if (Clerk.user) {
+Clerk.mountUserButton(account);
+} else {
+let login = document.createElement("button");
+login.textContent = "Log In";
+login.onclick = () => Clerk.openSignIn();
+
+let signup = document.createElement("button");
+signup.textContent = "Sign Up";
+signup.onclick = () => Clerk.openSignUp();
+
+account.append(login, signup);
+}
+}
+
+update();
+Clerk.addListener(update);
+
+} catch (error) {
+account.textContent = "Login unavailable";
+console.error(error);
+}
+});
+</script>
+
+</body>
+</html>
