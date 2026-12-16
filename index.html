@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Kcreator! V2.4</title>
+<title>Kcreator! V2.5</title>
 <style>
 :root{color-scheme:dark;font:16px system-ui,-apple-system,sans-serif;--glass:rgba(255,255,255,.10);--line:rgba(255,255,255,.19);--orange:#ffad72;--blue:#79b7fe}
 *{box-sizing:border-box}body{margin:0;min-height:100dvh;height:100dvh;display:flex;flex-direction:column;overflow:hidden;color:#f7faff;background:radial-gradient(ellipse at 5% 5%,#265f9a,transparent 57%),radial-gradient(ellipse at 100% 100%,#8c4d36,transparent 60%),#101d32}
@@ -12,7 +12,7 @@ button,input,select{font:inherit}button{border:1px solid var(--line);border-radi
 </style>
 </head>
 <body>
-<header><div class="brand">Kcreator! <small>V2.4</small></div><div id="account"><button id="accountButton">Account</button></div></header>
+<header><div class="brand">Kcreator! <small>V2.5</small></div><div id="account"><button id="accountButton">Account</button></div></header>
 <main>
 <section class="page" id="home">
   <div class="hero"><h1>Make your<br>own world.</h1><p class="sub">Build a 3D Obby, play it, or invite friends.</p></div>
@@ -44,8 +44,8 @@ button,input,select{font:inherit}button{border:1px solid var(--line);border-radi
  <button class="backBtn">Back</button><h2 style="margin-top:20px">Multiplayer</h2>
  <p class="sub">Up to 20 players per server. No chat or real names.</p>
  <div class="card stack">
-   <div class="field"><span>Server address (set once by the developer)</span><input id="serverAddress" placeholder="https://your-server.partykit.dev" autocomplete="off" spellcheck="false"></div>
-   <p class="muted">A deployed PartyKit server is required for online play. Local testing can use localhost:1999.</p>
+   <div class="field"><span>Server address (set once by the developer)</span><input id="serverAddress" placeholder="https://your-multiplayer-server.example" autocomplete="off" spellcheck="false"></div>
+   <p class="muted">A deployed WebSocket server is required for online play. Local testing can use localhost:1999.</p>
    <button class="accent" id="hostBtn">Host private room</button>
    <div class="field"><span>Enter a friend's room code (for the same game), or invite link</span><input id="joinLink" placeholder="Room code or invite link" autocomplete="off" spellcheck="false"></div>
    <button id="joinBtn">Join room</button><p id="onlineStatus" role="status"></p>
@@ -167,13 +167,13 @@ function physics(dt){let ix=joystickX+(inputKeys.has("d")||inputKeys.has("arrowr
 let network={socket:null,connected:false,selfId:"",name:"",peers:new Map(),room:"",fingerprint:"",shard:1,count:0,lastSend:0,attempt:0,invite:"",host:""};
 function updateCount(n){network.count=clamp(Number(n)||0,0,LIMIT);$("countBadge").textContent="Server "+network.shard+" · "+network.count+"/"+LIMIT+" players";}
 function disconnect(){network.attempt++;const s=network.socket;network.socket=null;network.connected=false;if(s)try{s.close()}catch{};network.peers.clear();network.count=0;network.selfId="";syncControls();}
-function endpoint(value){const u=new URL(value.includes("://")?value:"https://"+value);const local=["localhost","127.0.0.1"].includes(u.hostname);if(u.username||u.password||u.search||u.hash||u.pathname!=="/"||(!local&&(u.protocol!=="https:"||!u.hostname.endsWith(".partykit.dev")))||(local&&!["http:","https:"].includes(u.protocol)))throw Error("Use your PartyKit server address");return u.origin;}
+function endpoint(value){const u=new URL(value.includes("://")?value:"https://"+value);const local=["localhost","127.0.0.1"].includes(u.hostname);if(u.username||u.password||u.search||u.hash||u.pathname!=="/"||(!local&&(u.protocol!=="https:"))||(local&&!["http:","https:"].includes(u.protocol)))throw Error("Use your HTTPS multiplayer server address");return u.origin;}
 function encodeGame(game){return location.href.split("#")[0]+"#game="+encodeURIComponent(JSON.stringify(game))}
 function decodeHash(hash){if(hash.length>75000)throw Error("Link too long");if(!hash.startsWith("#game=")&&!hash.startsWith("#room="))throw Error("Not a Kcreator! link");const v=JSON.parse(decodeURIComponent(hash.slice(6)));return {room:hash.startsWith("#room=")?v.room:null,name:String(v.name||"My Obby").slice(0,40),blocks:normalizedWorld(v.blocks)};}
 function randomRoom(){return Array.from(crypto.getRandomValues(new Uint8Array(16)),n=>n.toString(16).padStart(2,"0")).join("");}
 async function fingerprint(world){const buffer=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(JSON.stringify(world)));return Array.from(new Uint8Array(buffer).slice(0,16),n=>n.toString(16).padStart(2,"0")).join("");}
 function inviteLink(){return location.href.split("#")[0]+"#room="+encodeURIComponent(JSON.stringify({name:currentName,blocks,room:network.room}));}
-function setup(from){setupFrom=from;$("serverAddress").value=loadStored("kcreatorServer",DEFAULT_SERVER)||DEFAULT_SERVER;setupSay("");page("setup");}
+function setup(from){setupFrom=from;$("serverAddress").value=loadStored("kcreatorServerV25",DEFAULT_SERVER)||DEFAULT_SERVER;setupSay("");page("setup");}
 $("multiBtn").onclick=()=>{stopPlay();page("explore");renderExplore()};$("cornerCode").onclick=()=>{useWorld(starter(),"Starter Obby");setup("explore");$("joinLink").focus()};$("onlineBtn").onclick=()=>instantJoin();
 document.querySelectorAll(".backBtn").forEach(b=>b.onclick=()=>{if(activePage==="setup"){disconnect();page(setupFrom)}else home()});
 async function instantJoin(){
@@ -182,12 +182,12 @@ async function instantJoin(){
  try{const code=await fingerprint(normalizedWorld(blocks));await startOnline(code,blocks,currentName);}catch(e){setupSay("Could not join online.");}
 }
 async function startOnline(code,world,name){disconnect();let host;
- try{const value=$("serverAddress").value.trim();if(!value)throw Error("Enter the deployed server address first.");host=endpoint(value);if(!/^[a-f0-9]{32}$/.test(code))throw Error("Invalid invite code");useWorld(world,name);network.room=code;network.host=host;store("kcreatorServer",host);setupSay("Connecting…");const attempt=network.attempt;network.fingerprint=await fingerprint(blocks);if(attempt!==network.attempt)return;network.invite=inviteLink();connectShard(1,attempt);}
+ try{const value=$("serverAddress").value.trim();if(!value)throw Error("Enter the deployed server address first.");host=endpoint(value);if(!/^[a-f0-9]{32}$/.test(code))throw Error("Invalid invite code");useWorld(world,name);network.room=code;network.host=host;store("kcreatorServerV25",host);setupSay("Connecting…");const attempt=network.attempt;network.fingerprint=await fingerprint(blocks);if(attempt!==network.attempt)return;network.invite=inviteLink();connectShard(1,attempt);}
  catch(e){setupSay(e.message||"Could not open room.");}
 }
 $("hostBtn").onclick=()=>startOnline(randomRoom(),blocks,currentName);
 $("joinBtn").onclick=()=>{try{const value=$("joinLink").value.trim();if(/^[a-f0-9]{32}$/i.test(value)){startOnline(value.toLowerCase(),blocks,currentName);return;}const link=new URL(value);if(link.origin!==location.origin||link.pathname!==location.pathname)throw Error("Use an invite from this Kcreator! website.");const game=decodeHash(link.hash);if(!game.room)throw Error("This is a solo game link.");startOnline(game.room,game.blocks,game.name);}catch(e){setupSay(e.message||"Invalid invite link");}};
-function connectShard(shard,attempt){if(attempt!==network.attempt)return;if(shard>50){setupSay("All servers are busy. Try again.");return;}network.shard=shard;network.peers.clear();network.connected=false;const host=new URL(network.host);host.protocol=host.protocol==="https:"?"wss:":"ws:";host.pathname="/parties/main/"+network.room+"-"+network.fingerprint+"-"+shard;const socket=new WebSocket(host);network.socket=socket;let accepted=false,full=false;const timeout=setTimeout(()=>{if(!accepted&&!full&&network.socket===socket){setupSay("Server did not respond. Check its address and deployment.");socket.close();}},7000);
+function connectShard(shard,attempt){if(attempt!==network.attempt)return;if(shard>50){setupSay("All servers are busy. Try again.");return;}network.shard=shard;network.peers.clear();network.connected=false;const host=new URL(network.host);host.protocol=host.protocol==="https:"?"wss:":"ws:";host.pathname="/rooms/"+network.room+"-"+network.fingerprint+"-"+shard;const socket=new WebSocket(host);network.socket=socket;let accepted=false,full=false;const timeout=setTimeout(()=>{if(!accepted&&!full&&network.socket===socket){setupSay("Server did not respond. Check its address and deployment.");socket.close();}},7000);
  socket.onmessage=e=>{if(network.socket!==socket||attempt!==network.attempt)return;let m;try{m=JSON.parse(e.data)}catch{return;}if(m.type==="full"){full=true;clearTimeout(timeout);setupSay("Server "+shard+" full — trying "+(shard+1));socket.close();connectShard(shard+1,attempt);return;}
  if(m.type==="welcome"){accepted=true;clearTimeout(timeout);network.connected=true;network.selfId=m.selfId;network.name=m.name;network.peers.clear();for(const p of m.players||[])receivePlayer(p);updateCount(m.count);beginPlay("online");network.lastSend=0;syncControls();say("Online! Tap Room Code to copy your room code.");return;}
  if(m.type==="joined"){receivePlayer(m.player);updateCount(m.count);}
