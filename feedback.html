@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kcreator! Live Feedback</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: system-ui, sans-serif;
+    background: linear-gradient(135deg, #205a94, #101c30, #874b32);
+    min-height: 100vh;
+    margin: 0;
+    padding: 20px;
+    color: white;
+}
+
+button {
+    background: #ffffff20;
+    border: 1px solid #ffffff40;
+    border-radius: 15px;
+    padding: 14px;
+    color: white;
+    font-size: 16px;
+    margin: 5px;
+}
+
+.card {
+    background: #ffffff15;
+    border: 1px solid #ffffff30;
+    border-radius: 20px;
+    padding: 20px;
+    margin-top: 12px;
+}
+
+#verified {
+    color: #79b7ff;
+}
+
+#status {
+    color: #ffbc80;
+}
+
+a {
+    color: #79b7ff;
+}
+
+[hidden] {
+    display: none !important;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Kcreator! Live Feedback</h1>
+
+<h3 id="verified" hidden>
+    khalidkh ✓
+</h3>
+
+<div id="account"></div>
+
+<button id="login">Sign In</button>
+
+<div class="card">
+    <h2>Owner Inbox</h2>
+
+    <p id="status">Sign in first.</p>
+    <p id="count">Feedback: —</p>
+    <p id="unread">Unread: —</p>
+
+    <button id="refresh">
+        Refresh
+    </button>
+</div>
+
+<div id="messages"></div>
+
+<a href="./index.html">
+    Back to Kcreator!
+</a>
+
+<center>
+    <p>© 2026 KH Games</p>
+</center>
+
+<script>
+const SERVER =
+    "https://kcreator-feedback-kh.toughlake1.chatgpt.site";
+
+const CLERK_URL =
+    "https://alive-marmot-8665.clerk.accounts.dev";
+
+const PUBLIC_KEY =
+    "pk_test_YWxpdmUtbWFybW90LTg2NjUuY2xlcmsuYWNjb3VudHMuZGV2JA";
+
+const OWNER =
+    "user_3NXpiNBQlGrC008KxDLwGDnB6Su";
+
+const $ = id => document.getElementById(id);
+
+let loading = false;
+let ready = false;
+
+function loadScript(url, attributes = {}) {
+    return new Promise((resolve, reject) => {
+        const script = document.createElement("script");
+
+        script.src = url;
+        script.crossOrigin = "anonymous";
+
+        for (const [key, value] of Object.entries(attributes)) {
+            script.setAttribute(key, value);
+        }
+
+        script.onload = resolve;
+        script.onerror = reject;
+
+        document.head.appendChild(script);
+    });
+}
+
+async function login() {
+    try {
+        if (!ready) {
+            $("status").textContent = "Connecting...";
+
+            await loadScript(
+                CLERK_URL + "/npm/@clerk/ui@1/dist/ui.browser.js"
+            );
+
+            await loadScript(
+                CLERK_URL + "/npm/@clerk/clerk-js@6/dist/clerk.browser.js",
+                {"data-clerk-publishable-key": PUBLIC_KEY}
+            );
+
+            await Clerk.load({
+                ui: {
+                    ClerkUI: window.__internal_ClerkUICtor
+                }
+            });
+
+            ready = true;
+
+            Clerk.addListener(updateAccount);
+        }
+
+        if (!Clerk.isSignedIn) {
+            Clerk.openSignIn();
+        }
+
+        await updateAccount();
+
+    } catch (error) {
+        $("status").textContent = "Sign in failed. Try again.";
+    }
+}
+
+async function updateAccount() {
+    $("verified").hidden = true;
+    $("messages").replaceChildren();
+
+    if (!Clerk.isSignedIn) {
+        $("login").hidden = false;
+        $("account").replaceChildren();
+        $("count").textContent = "Feedback: —";
+        $("unread").textContent = "Unread: —";
+        $("status").textContent = "Please sign in.";
+        return;
+    }
+
+    $("login").hidden = true;
+
+    if (!$("account").hasChildNodes()) {
+        const mount = document.createElement("div");
+        $("account").appendChild(mount);
+        Clerk.mountUserButton(mount);
+    }
+
+    if (Clerk.user.id !== OWNER) {
+        $("status").textContent = "Owner access only.";
+        return;
+    }
+
+    await refreshFeedback();
+}
+
+async function request(path, method = "GET", body) {
+
+    if (window.Clerk?.user?.id !== OWNER) {
+        throw new Error("Owner access only.");
+    }
+
+    const token = await Clerk.session.getToken();
+
+    const response = await fetch(SERVER + "/feedback" + path, {
+        method,
+        headers: {
+            Authorization: "Bearer " + token,
+            "Content-Type": "application/json"
+        },
+        body: body ? JSON.stringify(body) : undefined,
+        cache: "no-store",
+        redirect: "error",
+        signal: AbortSignal.timeout(12000)
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+        throw new Error(data.error || "Server error.");
+    }
+
+    return data;
+}
+
+async function refreshFeedback() {
+    if (!ready || loading || document.hidden) return;
+    if (!Clerk.isSignedIn || Clerk.user.id !== OWNER) return;
+
+    loading = true;
+
+    try {
+        const verified = await request("/owner");
+
+        if (!verified.owner) {
+            throw new Error("Owner not verified.");
+        }
+
+        const data = await request("");
+
+        if (Clerk.user?.id !== OWNER) return;
+
+        $("verified").hidden = false;
+        $("status").textContent = "🟢 Live Feedback";
+
+        $("count").textContent =
+            "Feedback: " + data.items.length;
+
+        $("unread").textContent =
+            "Unread: " + data.items.filter(item => !item.read).length;
+
+        $("messages").replaceChildren();
+
+        for (const item of data.items) {
+
+            const card = document.createElement("div");
+            card.className = "card";
+
+            const title = document.createElement("h2");
+            title.textContent = item.kind;
+
+            const message = document.createElement("p");
+            message.textContent = item.text;
+
+            const date = document.createElement("small");
+            date.textContent = new Date(item.time).toLocaleString();
+
+            const read = document.createElement("button");
+            read.textContent = "Mark as Read";
+
+            read.onclick = async () => {
+                await request("/" + item.id, "POST", {
+                    action: "read"
+                });
+                refreshFeedback();
+            };
+
+            const remove = document.createElement("button");
+            remove.textContent = "Delete";
+
+            remove.onclick = async () => {
+                if (confirm("Delete feedback?")) {
+                    await request("/" + item.id, "POST", {
+                        action: "delete"
+                    });
+                    refreshFeedback();
+                }
+            };
+
+            card.append(title, message, date, read, remove);
+
+            $("messages").appendChild(card);
+        }
+
+    } catch (error) {
+        $("status").textContent = error.message;
+    } finally {
+        loading = false;
+    }
+}
+
+$("login").onclick = login;
+$("refresh").onclick = refreshFeedback;
+
+// Automatically refresh every 5 seconds.
+setInterval(refreshFeedback, 5000);
+
+</script>
+</body>
+</html>
