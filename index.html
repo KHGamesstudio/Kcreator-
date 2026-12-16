@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Kcreator! V2.7</title>
+<title>Kcreator! V2.8</title>
 <style>
 :root{color-scheme:dark;font:16px system-ui,-apple-system,sans-serif;--glass:rgba(255,255,255,.10);--line:rgba(255,255,255,.19);--orange:#ffad72;--blue:#79b7fe}
 *{box-sizing:border-box}body{margin:0;min-height:100dvh;height:100dvh;display:flex;flex-direction:column;overflow:hidden;color:#f7faff;background:radial-gradient(ellipse at 5% 5%,#265f9a,transparent 57%),radial-gradient(ellipse at 100% 100%,#8c4d36,transparent 60%),#101d32}
@@ -12,7 +12,7 @@ button,input,select{font:inherit}button{border:1px solid var(--line);border-radi
 </style>
 </head>
 <body>
-<header><div class="brand">Kcreator! <small>V2.7</small></div><span id="ownerBadge" hidden style="color:#8ed4ff">Khalidkh ✓</span><div id="account"><button id="accountButton">Account</button></div></header>
+<header><div class="brand">Kcreator! <small>V2.8</small></div><span id="ownerBadge" hidden style="color:#8ed4ff">khalidkh ✓</span><div id="account"><button id="accountButton">Account</button></div></header>
 <main>
 <section class="page" id="home">
   <div class="hero"><h1>Make your<br>own world.</h1><p class="sub">Build a 3D Obby, play it, or invite friends.</p></div>
@@ -199,7 +199,7 @@ function connectShard(shard,attempt){if(attempt!==network.attempt)return;if(shar
  socket.onerror=()=>{if(!accepted&&!full&&network.socket===socket)setupSay("Connection failed. Check that the server is deployed.");};
  socket.onclose=()=>{clearTimeout(timeout);if(network.socket!==socket||attempt!==network.attempt||full)return;network.connected=false;network.peers.clear();network.socket=null;updateCount(0);if(accepted){playing=false;mode="solo";syncControls();say("Disconnected. Tap Play Online to join again.");page("editor");}else setupSay("Couldn't join. Check the server address.");};
 }
-function receivePlayer(remote){if(!remote||remote.id===network.selfId||typeof remote.id!=="string"||! /^(Player \d{2}|Khalidkh)$/.test(remote.name))return;if(!remote.motion)return;const m=remote.motion;if(![m.x,m.y,m.z,m.rotation].every(Number.isFinite)||[m.x,m.y,m.z].some(v=>Math.abs(v)>1000))return;const old=network.peers.get(remote.id);const target={x:m.x,y:m.y,z:m.z,rotation:m.rotation,moving:m.moving===true,name:remote.name};if(!old){network.peers.set(remote.id,{target,motion:{...target,walk:0}})}else old.target=target;}
+function receivePlayer(remote){if(!remote||remote.id===network.selfId||typeof remote.id!=="string"||! /^(Player \d{2}|khalidkh)$/.test(remote.name))return;if(!remote.motion)return;const m=remote.motion;if(![m.x,m.y,m.z,m.rotation].every(Number.isFinite)||[m.x,m.y,m.z].some(v=>Math.abs(v)>1000))return;const old=network.peers.get(remote.id);const target={x:m.x,y:m.y,z:m.z,rotation:m.rotation,moving:m.moving===true,name:remote.name};if(!old){network.peers.set(remote.id,{target,motion:{...target,walk:0}})}else old.target=target;}
 function networkTick(t,dt){if(network.connected&&network.socket?.readyState===WebSocket.OPEN&&t-network.lastSend>=100){network.lastSend=t;try{network.socket.send(JSON.stringify({type:"motion",x:player.x,y:player.y,z:player.z,rotation:player.rotation,moving:player.moving}))}catch{}}
  for(const p of network.peers.values()){const a=p.motion,b=p.target;if(!a||!b)continue;const speed=Math.min(1,dt*15);a.x=lerp(a.x,b.x,speed);a.y=lerp(a.y,b.y,speed);a.z=lerp(a.z,b.z,speed);a.rotation=wrap(a.rotation+wrap(b.rotation-a.rotation)*speed);a.moving=b.moving;if(a.moving)a.walk+=dt*13;}
 }
