@@ -1,9 +1,10 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Kcreator! V3.4</title>
+<title>Kcreator! V3.5</title>
 <style>
 :root{color-scheme:dark;font:16px system-ui,-apple-system,sans-serif;--glass:rgba(255,255,255,.10);--line:rgba(255,255,255,.19);--orange:#ffad72;--blue:#79b7fe}
 *{box-sizing:border-box}body{margin:0;min-height:100dvh;height:100dvh;display:flex;flex-direction:column;overflow:hidden;color:#f7faff;background:radial-gradient(ellipse at 5% 5%,#265f9a,transparent 57%),radial-gradient(ellipse at 100% 100%,#8c4d36,transparent 60%),#101d32}
@@ -24,11 +25,11 @@ body{display:block}
 #kcreator-app #feedbackKind{max-width:100%;width:100%}
 #kcreator-app textarea{font:inherit;color:inherit;background:#131e32;border:1px solid var(--line);border-radius:12px;padding:12px;resize:vertical;width:100%}
 @media(max-height:550px){#kcreator-app .page{padding:12px 16px}#kcreator-app #editor{padding:0}#kcreator-app #home .hero{padding:6px 0 12px}#kcreator-app #home h1 br{display:none}#kcreator-app #home .home-card{min-height:76px;padding:10px 14px}}
-</style>
+#toolbox .block-slider{display:flex;align-items:center;gap:6px;font-size:12px;padding:4px 8px;border:1px solid var(--line);border-radius:12px}#toolbox .block-slider input{width:82px;padding:0;accent-color:#ffae74;min-height:32px;touch-action:manipulation}#toolbox .block-slider[hidden]{display:none!important}#toolbox output{min-width:34px;font-variant-numeric:tabular-nums}#collisionBtn[aria-pressed="false"]{color:#ffae74}</style>
 </head>
 <body>
 <div id="kcreator-app" data-kcreator-root>
-<header><div class="brand">Kcreator! <small>V3.4</small></div><span id="ownerBadge" hidden style="color:#8ed4ff">khalidkh ✓</span><div id="account"><button id="accountButton">Account</button></div></header>
+<header><div class="brand">Kcreator! <small>V3.5</small></div><span id="ownerBadge" hidden style="color:#8ed4ff">khalidkh ✓</span><div id="account"><button id="accountButton">Account</button></div></header>
 <main>
 <section class="page" id="home">
   <div class="hero"><h1>Make your<br>own world.</h1><p class="sub">Build a 3D Obby, play it, or invite friends.</p></div>
@@ -41,12 +42,15 @@ body{display:block}
 <section class="page" id="editor" hidden>
  <div id="toolbox">
   <button id="homeBtn">Home</button><button class="primary" id="playBtn">Play</button><button id="stopBtn" hidden>Stop</button><button class="accent" id="onlineBtn">Play Online Public</button><button id="privateOnlineBtn">Play Online Private</button><button id="hostPrivateBtn">Host Private Server</button><button id="inviteBtn" hidden>Room Code</button>
-  <button class="edit-only" id="addBtn">+ Platform</button><button class="edit-only" id="deleteBtn">Delete</button>
+  <button class="edit-only" id="addBtn">+ Block</button><button class="edit-only" id="deleteBtn">Delete</button>
   <button class="edit-only" data-axis="x" data-d="1">X+</button><button class="edit-only" data-axis="x" data-d="-1">X−</button>
   <button class="edit-only" data-axis="z" data-d="1">Z+</button><button class="edit-only" data-axis="z" data-d="-1">Z−</button>
   <button class="edit-only" data-axis="y" data-d=".35">Raise</button><button class="edit-only" data-axis="y" data-d="-.35">Lower</button>
   <select class="edit-only" id="blockType" aria-label="Platform type"><option value="normal">Platform</option><option value="checkpoint">Checkpoint</option><option value="finish">Finish</option></select>
   <input class="edit-only" id="blockColor" type="color" value="#468fea" aria-label="Platform color">
+  <button class="edit-only" id="collisionBtn" aria-pressed="true">Collision: ON</button>
+  <label class="edit-only block-slider">Opacity <input id="blockOpacity" aria-label="Block opacity" type="range" min="0" max="100" step="1" value="100"><output id="opacityValue">100%</output></label>
+  <label class="edit-only block-slider">Size <input id="blockSize" aria-label="Block size" type="range" min="0.5" max="3" step="0.1" value="1"><output id="sizeValue">1.0×</output></label>
   <button class="edit-only" id="saveBtn">Save</button><button class="edit-only" id="publishBtn">Publish</button>
   <button id="rotateBtn">Rotate</button><button id="resetBtn">Reset camera</button><button id="zoomPlus">Zoom +</button><button id="zoomMinus">Zoom −</button>
  </div>
@@ -94,18 +98,24 @@ const LIMIT=20,MAX_BLOCKS=150;
 function starter(){return Array.from({length:12},(_,i)=>({x:Math.sin(i)*.7,y:Math.floor(i/4)*.35,z:i*2.65,type:i===11?"finish":i===5?"checkpoint":"normal",color:i===11?colors.finish:i===5?colors.checkpoint:colors.normal}));}
 function loadStored(k,fallback){try{return JSON.parse(localStorage.getItem(k)||"null")??fallback}catch{return fallback}}
 function store(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}}
-function normalizedWorld(data){if(!Array.isArray(data)||!data.length||data.length>MAX_BLOCKS)throw Error("Invalid game");return data.map(b=>{if(!b||![b.x,b.y,b.z].every(v=>typeof v==="number"&&Number.isFinite(v)&&Math.abs(v)<=900))throw Error("Invalid platform");return{x:b.x,y:b.y,z:b.z,type:Object.hasOwn(colors,b.type)?b.type:"normal",color:/^#[0-9a-f]{6}$/i.test(b.color)?b.color:colors.normal};});}
-let blocks=starter(), selected=0, playing=false, finished=false, mode="solo", checkpoint=0, grounded=false;
+const blockOpacity=b=>Number.isFinite(b.opacity)?Math.round(clamp(b.opacity,0,100)):100;
+const blockSize=b=>Number.isFinite(b.size)?Math.round(clamp(b.size,.5,3)*10)/10:1;
+function normalizedWorld(data){if(!Array.isArray(data)||!data.length||data.length>MAX_BLOCKS)throw Error("Invalid game");return data.map(b=>{if(!b||![b.x,b.y,b.z].every(v=>typeof v==="number"&&Number.isFinite(v)&&Math.abs(v)<=900))throw Error("Invalid platform");return{x:b.x,y:b.y,z:b.z,type:Object.hasOwn(colors,b.type)?b.type:"normal",color:/^#[0-9a-f]{6}$/i.test(b.color)?b.color:colors.normal,collision:b.collision!==false,opacity:blockOpacity(b),size:blockSize(b)};});}
+let blocks=normalizedWorld(starter()), selected=0, playing=false, finished=false, mode="solo", checkpoint=0, grounded=false;
 let player={x:0,y:0,z:0,rotation:0,v:0,moving:false,walk:0,name:"You"};
 let camera={x:0,y:0,z:0,angle:.22,pitch:.53,zoom:1}, joystickX=0,joystickZ=0, inputKeys=new Set(),faces=[],cssW=1,cssH=1;
 let activePage="home",currentName="Starter Obby",setupFrom="home";
 function page(id){activePage=id;root.querySelectorAll(".page").forEach(el=>el.hidden=el.id!==id);}
 function say(t){$("status").textContent=t}
 function setupSay(t){$("onlineStatus").textContent=t}
-function choose(i){selected=clamp(i,0,blocks.length-1);const b=blocks[selected];$("blockType").value=b.type;$("blockColor").value=b.color;say("Platform "+(selected+1)+" selected");}
+function syncBlockSettings(){const b=blocks[selected];$("blockType").value=b.type;$("blockColor").value=b.color;
+$("collisionBtn").textContent="Collision: "+(b.collision!==false?"ON":"OFF");$("collisionBtn").setAttribute("aria-pressed",String(b.collision!==false));
+$("blockOpacity").value=blockOpacity(b);$("opacityValue").textContent=blockOpacity(b)+"%";
+$("blockSize").value=blockSize(b);$("sizeValue").textContent=blockSize(b).toFixed(1)+"×";}
+function choose(i){selected=clamp(i,0,blocks.length-1);syncBlockSettings();say("Block "+(selected+1)+" selected");}
 function useWorld(data,name="My Obby"){blocks=normalizedWorld(data);currentName=String(name).slice(0,40);choose(0);resetCamera();}
 function resetCamera(){camera.angle=.22;camera.pitch=.53;camera.zoom=1;}
-function respawn(){const b=blocks[checkpoint]||blocks[0];Object.assign(player,{x:b.x,y:b.y,z:b.z,v:0,rotation:0,moving:false,walk:0});grounded=true;camera.x=player.x;camera.y=player.y;camera.z=player.z;}
+function respawn(){const b=(blocks[checkpoint]?.collision!==false?blocks[checkpoint]:null)||blocks.find(b=>b.collision!==false)||blocks[0];Object.assign(player,{x:b.x,y:b.y,z:b.z,v:0,rotation:0,moving:false,walk:0});grounded=b.collision!==false;camera.x=player.x;camera.y=player.y;camera.z=player.z;}
 function syncControls(){
  $("controls").hidden=!playing;$("playBtn").hidden=playing;$("stopBtn").hidden=!playing;
  for(const id of ["onlineBtn","privateOnlineBtn","hostPrivateBtn"]){$(id).hidden=playing;$(id).disabled=network.connecting}
@@ -117,13 +127,16 @@ function syncControls(){
 function beginPlay(nextMode="solo"){mode=nextMode;playing=true;finished=false;checkpoint=0;player.name=nextMode==="online"?network.name:"You";respawn();page("editor");syncControls();say("Reach the gold platform!");}
 function stopPlay(){disconnect();playing=false;finished=false;mode="solo";resetJoy();inputKeys.clear();syncControls();say("Tap a platform to edit. Drag to rotate.");}
 function home(){stopPlay();page("home")}
-function editor(){stopPlay();page("editor")}
+function editor(){stopPlay();syncBlockSettings();page("editor")}
 $("createBtn").onclick=editor;$("homeBtn").onclick=home;$("playBtn").onclick=()=>{disconnect();beginPlay("solo")};$("stopBtn").onclick=stopPlay;
-$("addBtn").onclick=()=>{if(playing||blocks.length>=MAX_BLOCKS)return;const b=blocks.at(-1);blocks.push({x:b.x,y:b.y,z:clamp(b.z+2.65,-900,900),type:"normal",color:colors.normal});choose(blocks.length-1)};
+$("addBtn").onclick=()=>{if(playing||blocks.length>=MAX_BLOCKS)return;const b=blocks.at(-1);blocks.push({x:b.x,y:b.y,z:clamp(b.z+1.1*blockSize(b)+1.55,-900,900),type:"normal",color:colors.normal,collision:true,opacity:100,size:1});choose(blocks.length-1)};
 $("deleteBtn").onclick=()=>{if(!playing&&blocks.length>1){blocks.splice(selected,1);choose(Math.min(selected,blocks.length-1));}};
 document.querySelectorAll("[data-axis]").forEach(b=>b.onclick=()=>{if(!playing){const axis=b.dataset.axis;blocks[selected][axis]=clamp(blocks[selected][axis]+Number(b.dataset.d),-900,900)}});
 $("blockType").onchange=e=>{if(!playing){blocks[selected].type=e.target.value;blocks[selected].color=colors[e.target.value];$("blockColor").value=blocks[selected].color;}};
 $("blockColor").oninput=e=>{if(!playing)blocks[selected].color=e.target.value};
+$("collisionBtn").onclick=()=>{if(!playing){blocks[selected].collision=blocks[selected].collision===false;syncBlockSettings()}};
+$("blockOpacity").oninput=e=>{if(!playing){blocks[selected].opacity=Math.round(clamp(Number(e.target.value),0,100));syncBlockSettings()}};
+$("blockSize").oninput=e=>{if(!playing){blocks[selected].size=Math.round(clamp(Number(e.target.value),.5,3)*10)/10;syncBlockSettings()}};
 $("rotateBtn").onclick=()=>camera.angle=wrap(camera.angle+.4);$("resetBtn").onclick=resetCamera;
 $("zoomPlus").onclick=()=>camera.zoom=clamp(camera.zoom*1.2,.35,3);$("zoomMinus").onclick=()=>camera.zoom=clamp(camera.zoom/1.2,.35,3);
 function resetJoy(){joystickX=joystickZ=0;$("stick").style.transform="translate(0,0)"}
@@ -140,10 +153,10 @@ canvas.onpointerdown=e=>{e.preventDefault();if(!pointerMap.size){dragged=false;s
 canvas.onpointermove=e=>{if(!pointerMap.has(e.pointerId))return;const old=pointerMap.get(e.pointerId),before=pinchDistance();pointerMap.set(e.pointerId,{x:e.clientX,y:e.clientY});if(pointerMap.size===1){if(Math.hypot(e.clientX-start.x,e.clientY-start.y)>4)dragged=true;if(dragged){camera.angle=wrap(camera.angle+(e.clientX-old.x)*.012);camera.pitch=clamp(camera.pitch+(e.clientY-old.y)*.006,.15,1.2)}}else if(before){dragged=true;camera.zoom=clamp(camera.zoom*pinchDistance()/before,.35,3);}};
 canvas.onpointerup=e=>{pointerMap.delete(e.pointerId);if(!dragged&&!playing&&!pointerMap.size){const r=canvas.getBoundingClientRect();for(let i=faces.length-1;i>=0;i--){const f=faces[i];if(f.kind==="box"){path(f.points);if(ctx.isPointInPath((e.clientX-r.left)*devicePixelRatio,(e.clientY-r.top)*devicePixelRatio)){choose(f.id);break}}}}};
 canvas.onpointercancel=canvas.onlostpointercapture=e=>{pointerMap.delete(e.pointerId)};canvas.onwheel=e=>{e.preventDefault();camera.zoom=clamp(camera.zoom*Math.exp(-e.deltaY*.001),.35,3)};
-function editorBounds(){const xs=blocks.map(b=>b.x),zs=blocks.map(b=>b.z),ys=blocks.map(b=>b.y);const range=Math.max(5,Math.max(...xs)-Math.min(...xs)+4,Math.max(...zs)-Math.min(...zs)+4,Math.max(...ys)-Math.min(...ys)+4);return {x:(Math.max(...xs)+Math.min(...xs))/2,z:(Math.max(...zs)+Math.min(...zs))/2,y:(Math.max(...ys)+Math.min(...ys))/2,range};}
+function editorBounds(){const xs=blocks.flatMap(b=>[b.x-1.1*blockSize(b),b.x+1.1*blockSize(b)]),zs=blocks.flatMap(b=>[b.z-1.1*blockSize(b),b.z+1.1*blockSize(b)]),ys=blocks.flatMap(b=>[b.y-.32*blockSize(b),b.y]);const range=Math.max(5,Math.max(...xs)-Math.min(...xs)+4,Math.max(...zs)-Math.min(...zs)+4,Math.max(...ys)-Math.min(...ys)+4);return {x:(Math.max(...xs)+Math.min(...xs))/2,z:(Math.max(...zs)+Math.min(...zs))/2,y:(Math.max(...ys)+Math.min(...ys))/2,range};}
 let view={x:0,y:0,z:0,s:40};
 function project(x,y,z){x-=view.x;y-=view.y;z-=view.z;const a=x*Math.cos(camera.angle)-z*Math.sin(camera.angle),b=x*Math.sin(camera.angle)+z*Math.cos(camera.angle);return [cssW/2+a*view.s,cssH*(playing?.57:.5)-(b*Math.sin(camera.pitch)+y*Math.cos(camera.pitch))*view.s,b*Math.cos(camera.pitch)-y*Math.sin(camera.pitch)];}
-function box(b,id){const points=[[-1,0,-1],[1,0,-1],[1,0,1],[-1,0,1],[-1,1,-1],[1,1,-1],[1,1,1],[-1,1,1]].map(v=>project(b.x+v[0]*1.1,b.y-.32+v[1]*.32,b.z+v[2]*1.1));[[4,5,6,7],[0,1,5,4],[1,2,6,5],[2,3,7,6],[3,0,4,7]].forEach((indices,i)=>{const pts=indices.map(j=>points[j]);faces.push({kind:"box",id,points:pts,color:b.color,shade:i?(.12+(i%3)*.09):0,depth:pts.reduce((a,p)=>a+p[2],0)/4})});}
+function box(b,id){const scale=blockSize(b);const points=[[-1,0,-1],[1,0,-1],[1,0,1],[-1,0,1],[-1,1,-1],[1,1,-1],[1,1,1],[-1,1,1]].map(v=>project(b.x+v[0]*1.1*scale,b.y-.32*scale+v[1]*.32*scale,b.z+v[2]*1.1*scale));[[4,5,6,7],[0,1,5,4],[1,2,6,5],[2,3,7,6],[3,0,4,7]].forEach((indices,i)=>{const pts=indices.map(j=>points[j]);faces.push({kind:"box",id,points:pts,color:b.color,opacity:blockOpacity(b)/100,collision:b.collision!==false,shade:i?(.12+(i%3)*.09):0,depth:pts.reduce((a,p)=>a+p[2],0)/4})});}
 function path(points){ctx.beginPath();points.forEach((pt,i)=>i?ctx.lineTo(pt[0],pt[1]):ctx.moveTo(pt[0],pt[1]));ctx.closePath();}
 function ellipse(q,w,h,color,light=true){const rx=Math.max(1,w*view.s/2),ry=Math.max(1,h*view.s/2);ctx.beginPath();ctx.ellipse(q[0],q[1],rx,ry,0,0,Math.PI*2);if(light){const grad=ctx.createRadialGradient(q[0]-rx*.33,q[1]-ry*.32,0,q[0],q[1],Math.max(rx,ry));grad.addColorStop(0,color);grad.addColorStop(.72,color);grad.addColorStop(1,"#172337");ctx.fillStyle=grad;}else ctx.fillStyle=color;ctx.fill();}
 function avatar(a,remote=false){const center=project(a.x,a.y,a.z);faces.push({kind:"avatar",a,remote,depth:center[2]-.35});}
@@ -181,13 +194,13 @@ function draw(){if(activePage!=="editor")return;cssW=canvas.clientWidth;cssH=can
  const grid=Math.min(36,Math.max(10,Math.ceil(playing?12:editorBounds().range)));const ox=Math.floor(view.x),oz=Math.floor(view.z);
  ctx.strokeStyle="#b9d9ff15";ctx.lineWidth=1;for(let i=-grid;i<=grid;i+=2){for(const pair of [[project(ox+i,-.6,oz-grid),project(ox+i,-.6,oz+grid)],[project(ox-grid,-.6,oz+i),project(ox+grid,-.6,oz+i)]]){ctx.beginPath();ctx.moveTo(pair[0][0],pair[0][1]);ctx.lineTo(pair[1][0],pair[1][1]);ctx.stroke();}}
  faces=[];blocks.forEach(box);const avatars=[];if(playing){avatars.push([player,false]);for(const r of network.peers.values())if(r.motion)avatars.push([r.motion,true]);avatars.forEach(([a,r])=>avatar(a,r));}
- faces.sort((a,b)=>b.depth-a.depth);for(const f of faces){if(f.kind==="avatar"){drawAvatar(f.a,f.remote);continue;}path(f.points);ctx.fillStyle=f.color;ctx.fill();if(f.shade){ctx.fillStyle="rgba(6,20,42,"+f.shade+")";ctx.fill()}ctx.strokeStyle=!playing&&f.id===selected?"#fafcff":"#162b4670";ctx.lineWidth=!playing&&f.id===selected?2:1;ctx.stroke();}
+ faces.sort((a,b)=>b.depth-a.depth);for(const f of faces){if(f.kind==="avatar"){drawAvatar(f.a,f.remote);continue;}path(f.points);ctx.globalAlpha=f.opacity;ctx.fillStyle=f.color;ctx.fill();if(f.shade){ctx.fillStyle="rgba(6,20,42,"+f.shade+")";ctx.fill()}const chosen=!playing&&f.id===selected;ctx.globalAlpha=chosen?1:!playing?Math.max(.28,f.opacity):f.opacity;ctx.strokeStyle=chosen?"#fafcff":!playing&&!f.collision?"#ffae74":"#162b4670";ctx.lineWidth=chosen?2:1;ctx.stroke();ctx.globalAlpha=1;}
  drawNametags(avatars);
 }
 function physics(dt){let ix=joystickX+(inputKeys.has("d")||inputKeys.has("arrowright")?1:0)-(inputKeys.has("a")||inputKeys.has("arrowleft")?1:0),iz=joystickZ+(inputKeys.has("w")||inputKeys.has("arrowup")?1:0)-(inputKeys.has("s")||inputKeys.has("arrowdown")?1:0);const mag=Math.max(1,Math.hypot(ix,iz));ix/=mag;iz/=mag;const mx=ix*Math.cos(camera.angle)+iz*Math.sin(camera.angle),mz=-ix*Math.sin(camera.angle)+iz*Math.cos(camera.angle);
  player.moving=Math.hypot(mx,mz)>.08;if(player.moving){player.x+=mx*4.4*dt;player.z+=mz*4.4*dt;const target=Math.atan2(mx,mz);player.rotation=wrap(player.rotation+wrap(target-player.rotation)*Math.min(1,dt*15));player.walk+=dt*13;}
  const old=player.y;player.v-=17*dt;player.y+=player.v*dt;grounded=false;let landing=-1;
- for(let i=0;i<blocks.length;i++){const b=blocks[i];if(Math.abs(player.x-b.x)<1.17&&Math.abs(player.z-b.z)<1.17&&old>=b.y-.02&&player.y<=b.y&&player.v<=0&&(landing<0||b.y>blocks[landing].y))landing=i;}
+ for(let i=0;i<blocks.length;i++){const b=blocks[i];if(b.collision!==false&&Math.abs(player.x-b.x)<1.1*blockSize(b)+.07&&Math.abs(player.z-b.z)<1.1*blockSize(b)+.07&&old>=b.y-.02&&player.y<=b.y&&player.v<=0&&(landing<0||b.y>blocks[landing].y))landing=i;}
  if(landing>=0){const b=blocks[landing];player.y=b.y;player.v=0;grounded=true;if(b.type==="checkpoint"&&checkpoint!==landing){checkpoint=landing;say("Checkpoint saved!")}if(b.type==="finish"&&!finished){finished=true;say("OBBY COMPLETED!")}}
  if(player.y<Math.min(...blocks.map(b=>b.y))-7||Math.abs(player.x)>950||Math.abs(player.z)>950){respawn();say("Respawned!")}
  camera.x=lerp(camera.x,player.x,Math.min(1,dt*10));camera.y=lerp(camera.y,player.y,Math.min(1,dt*7));camera.z=lerp(camera.z,player.z,Math.min(1,dt*10));
