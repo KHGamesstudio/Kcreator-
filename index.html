@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Kcreator! V3.3</title>
+<title>Kcreator! V3.4</title>
 <style>
 :root{color-scheme:dark;font:16px system-ui,-apple-system,sans-serif;--glass:rgba(255,255,255,.10);--line:rgba(255,255,255,.19);--orange:#ffad72;--blue:#79b7fe}
 *{box-sizing:border-box}body{margin:0;min-height:100dvh;height:100dvh;display:flex;flex-direction:column;overflow:hidden;color:#f7faff;background:radial-gradient(ellipse at 5% 5%,#265f9a,transparent 57%),radial-gradient(ellipse at 100% 100%,#8c4d36,transparent 60%),#101d32}
@@ -28,7 +28,7 @@ body{display:block}
 </head>
 <body>
 <div id="kcreator-app" data-kcreator-root>
-<header><div class="brand">Kcreator! <small>V3.3</small></div><span id="ownerBadge" hidden style="color:#8ed4ff">khalidkh ✓</span><div id="account"><button id="accountButton">Account</button></div></header>
+<header><div class="brand">Kcreator! <small>V3.4</small></div><span id="ownerBadge" hidden style="color:#8ed4ff">khalidkh ✓</span><div id="account"><button id="accountButton">Account</button></div></header>
 <main>
 <section class="page" id="home">
   <div class="hero"><h1>Make your<br>own world.</h1><p class="sub">Build a 3D Obby, play it, or invite friends.</p></div>
@@ -40,7 +40,7 @@ body{display:block}
 </section>
 <section class="page" id="editor" hidden>
  <div id="toolbox">
-  <button id="homeBtn">Home</button><button class="primary" id="playBtn">Play</button><button id="stopBtn" hidden>Stop</button><button class="accent" id="onlineBtn">Play Online Public</button><button id="privateOnlineBtn">Play Online Private</button><button id="inviteBtn" hidden>Room Code</button><button id="inviteLinkBtn" hidden>Invite Link</button>
+  <button id="homeBtn">Home</button><button class="primary" id="playBtn">Play</button><button id="stopBtn" hidden>Stop</button><button class="accent" id="onlineBtn">Play Online Public</button><button id="privateOnlineBtn">Play Online Private</button><button id="hostPrivateBtn">Host Private Server</button><button id="inviteBtn" hidden>Room Code</button>
   <button class="edit-only" id="addBtn">+ Platform</button><button class="edit-only" id="deleteBtn">Delete</button>
   <button class="edit-only" data-axis="x" data-d="1">X+</button><button class="edit-only" data-axis="x" data-d="-1">X−</button>
   <button class="edit-only" data-axis="z" data-d="1">Z+</button><button class="edit-only" data-axis="z" data-d="-1">Z−</button>
@@ -51,22 +51,12 @@ body{display:block}
   <button id="rotateBtn">Rotate</button><button id="resetBtn">Reset camera</button><button id="zoomPlus">Zoom +</button><button id="zoomMinus">Zoom −</button>
  </div>
  <div id="world"><canvas id="canvas" aria-label="3D game world"></canvas>
-  <div id="hud"><span class="chip" id="modeBadge">EDIT MODE</span><span class="chip" id="countBadge" hidden></span><span class="chip" id="rotationBadge" hidden></span></div>
+  <div id="hud"><span class="chip" id="modeBadge">EDIT MODE</span><span class="chip" id="countBadge" hidden></span><span class="chip" id="roomCodeBadge" style="overflow-wrap:anywhere" hidden></span><span class="chip" id="rotationBadge" hidden></span></div>
   <div id="controls" hidden><div id="joystick" aria-label="Movement joystick"><div id="stick"></div></div><button id="jump">Jump</button></div>
  </div>
  <div id="status" role="status">Tap a platform to edit. Drag to rotate.</div>
 </section>
-<section class="page" id="setup" hidden>
- <button class="backBtn">Back</button><h2 style="margin-top:20px">Multiplayer</h2>
- <p class="sub">Public rooms match players on the same game. Private rooms require an invite code or link. Up to 20 players per server.</p>
- <div class="card stack">
-   <div class="field"><span>Server address (set once by the developer)</span><input id="serverAddress" placeholder="https://your-multiplayer-server.example" autocomplete="off" spellcheck="false"></div>
-   <p class="muted">A deployed WebSocket server is required for online play. Local testing can use localhost:1999.</p>
-   <div class="row"><button class="accent" id="publicJoinBtn">Play Online Public</button><button id="hostBtn">Play Online Private</button></div>
-   <div class="field"><span>Enter a friend's room code (for the same game), or invite link</span><input id="joinLink" placeholder="Room code or invite link" autocomplete="off" spellcheck="false"></div>
-   <button id="joinBtn">Join room</button><p id="onlineStatus" role="status"></p>
- </div>
-</section>
+<section class="page" id="setup" hidden><button class="backBtn">Back</button><h2 style="margin-top:20px">Play Online Private</h2><div class="card stack"><label for="joinLink">Room code</label><input id="joinLink" maxlength="32" placeholder="Enter room code" autocomplete="off" spellcheck="false" autocapitalize="none"><button id="joinBtn" class="accent">Join Private Server</button><p id="onlineStatus" role="status"></p></div></section>
 <section class="page" id="explore" hidden><div class="row" style="justify-content:space-between"><button class="backBtn">Back</button><button class="accent" id="cornerCode">Join Code</button></div><h2 style="margin-top:20px">Games</h2><p class="sub">Choose a game or join a private room with a friend.</p><input id="search" placeholder="Search games"><div id="games"></div></section>
 <section class="page" id="library" hidden><button class="backBtn">Back</button><h2 style="margin-top:20px">My Games</h2><div id="saved"></div></section>
 <section class="page" id="publish" hidden><button id="publishBack">Back</button><h2 style="margin-top:20px">Share your game</h2><p class="sub">Create a link to your Obby. Send it only to someone you know.</p><div class="card stack"><input id="gameName" maxlength="40" placeholder="Game name"><button id="makeLink" class="primary">Create share link</button><input id="shareLink" class="link-field" readonly placeholder="Share link"><button id="copyShare">Copy link</button><p id="shareStatus" role="status"></p></div></section>
@@ -92,7 +82,6 @@ function boot(){
  }
 
 // Change this once to the real deployed server URL before publishing to GitHub Pages.
-const DEFAULT_SERVER = ""; // Multiplayer hosting is separate.
 const FEEDBACK_SERVER = "https://kcreator-feedback-kh.toughlake1.chatgpt.site";
 const CLERK_FRONTEND = "https://alive-marmot-8665.clerk.accounts.dev";
 const CLERK_PUBLIC_KEY = "pk_test_YWxpdmUtbWFybW90LTg2NjUuY2xlcmsuYWNjb3VudHMuZGV2JA";
@@ -117,7 +106,14 @@ function choose(i){selected=clamp(i,0,blocks.length-1);const b=blocks[selected];
 function useWorld(data,name="My Obby"){blocks=normalizedWorld(data);currentName=String(name).slice(0,40);choose(0);resetCamera();}
 function resetCamera(){camera.angle=.22;camera.pitch=.53;camera.zoom=1;}
 function respawn(){const b=blocks[checkpoint]||blocks[0];Object.assign(player,{x:b.x,y:b.y,z:b.z,v:0,rotation:0,moving:false,walk:0});grounded=true;camera.x=player.x;camera.y=player.y;camera.z=player.z;}
-function syncControls(){ $("controls").hidden=!playing;$("playBtn").hidden=playing;$("stopBtn").hidden=!playing;$("onlineBtn").hidden=playing;$("privateOnlineBtn").hidden=playing;$("inviteLinkBtn").hidden=!(playing&&mode==="online"&&network.connected&&network.privateRoom);$("inviteBtn").hidden=!(playing&&mode==="online"&&network.connected);document.querySelectorAll(".edit-only").forEach(el=>el.hidden=playing);$("modeBadge").textContent=playing?(mode==="online"?(network.privateRoom?"PRIVATE ROOM":"PUBLIC ROOM"):"SOLO PLAY"):"EDIT MODE";$("countBadge").hidden=!(playing&&mode==="online");$("rotationBadge").hidden=!playing;}
+function syncControls(){
+ $("controls").hidden=!playing;$("playBtn").hidden=playing;$("stopBtn").hidden=!playing;
+ for(const id of ["onlineBtn","privateOnlineBtn","hostPrivateBtn"]){$(id).hidden=playing;$(id).disabled=network.connecting}
+ $("inviteBtn").hidden=$("roomCodeBadge").hidden=!(playing&&mode==="online"&&network.connected&&network.privateRoom);
+ root.querySelectorAll(".edit-only").forEach(el=>el.hidden=playing);
+ $("modeBadge").textContent=playing?(mode==="online"?(network.privateRoom?"PRIVATE ROOM":"PUBLIC ROOM"):"SOLO PLAY"):"EDIT MODE";
+ $("countBadge").hidden=!(playing&&mode==="online");$("rotationBadge").hidden=!playing;
+}
 function beginPlay(nextMode="solo"){mode=nextMode;playing=true;finished=false;checkpoint=0;player.name=nextMode==="online"?network.name:"You";respawn();page("editor");syncControls();say("Reach the gold platform!");}
 function stopPlay(){disconnect();playing=false;finished=false;mode="solo";resetJoy();inputKeys.clear();syncControls();say("Tap a platform to edit. Drag to rotate.");}
 function home(){stopPlay();page("home")}
@@ -197,56 +193,95 @@ function physics(dt){let ix=joystickX+(inputKeys.has("d")||inputKeys.has("arrowr
  camera.x=lerp(camera.x,player.x,Math.min(1,dt*10));camera.y=lerp(camera.y,player.y,Math.min(1,dt*7));camera.z=lerp(camera.z,player.z,Math.min(1,dt*10));
  $("rotationBadge").textContent="Rotation "+((Math.round(player.rotation*180/Math.PI)+360)%360)+"°";
 }
-// Real WebSocket multiplayer. Each server enforces the 20-player cap.
-let network={socket:null,connected:false,selfId:"",name:"",peers:new Map(),room:"",fingerprint:"",shard:1,count:0,lastSend:0,attempt:0,invite:"",host:"",privateRoom:false};
+// Multiplayer via the hosted HTTPS service. Anonymous movement, no chat.
+const MULTIPLAYER_SERVER=FEEDBACK_SERVER;
+let network={connected:false,connecting:false,syncing:false,selfId:"",secret:"",name:"",peers:new Map(),room:"",privateRoom:false,shard:1,count:0,lastSend:0,attempt:0,failures:0};
 function updateCount(n){network.count=clamp(Number(n)||0,0,LIMIT);$("countBadge").textContent="Server "+network.shard+" · "+network.count+"/"+LIMIT+" players";}
-function disconnect(){network.attempt++;const s=network.socket;network.socket=null;network.connected=false;if(s)try{s.close()}catch{};network.peers.clear();network.count=0;network.selfId="";syncControls();}
-function endpoint(value){const u=new URL(value.includes("://")?value:"https://"+value);const local=["localhost","127.0.0.1"].includes(u.hostname);if(u.username||u.password||u.search||u.hash||u.pathname!=="/"||(!local&&(u.protocol!=="https:"))||(local&&!["http:","https:"].includes(u.protocol)))throw Error("Use your HTTPS multiplayer server address");return u.origin;}
+async function multiplayerApi(path,payload,keepalive=false){
+ const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),10000);
+ try{
+  const r=await fetch(MULTIPLAYER_SERVER+"/multiplayer/"+path,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload),signal:controller.signal,keepalive,cache:"no-store",redirect:"error"});
+  const data=await r.json().catch(()=>({}));
+  if(!r.ok){const e=Error(data.error||"Online server unavailable. Try again.");e.status=r.status;throw e}
+  return data;
+ }catch(e){if(e.name==="AbortError")throw Error("Server took too long. Try again.");throw e}finally{clearTimeout(timer)}
+}
+function leaveRemote(id,secret){if(id&&secret)multiplayerApi("leave",{id,secret},true).catch(()=>{})}
+function disconnect(){
+ const id=network.selfId,secret=network.secret;
+ network.attempt++;network.connected=false;network.connecting=false;network.syncing=false;network.peers.clear();network.count=0;network.selfId="";network.secret="";network.room="";network.privateRoom=false;network.failures=0;
+ leaveRemote(id,secret);syncControls();
+}
 function encodeGame(game){return location.href.split("#")[0]+"#game="+encodeURIComponent(JSON.stringify(game))}
 function decodeHash(hash){if(hash.length>75000)throw Error("Link too long");if(!hash.startsWith("#game=")&&!hash.startsWith("#room="))throw Error("Not a Kcreator! link");const v=JSON.parse(decodeURIComponent(hash.slice(6)));return {room:hash.startsWith("#room=")?v.room:null,name:String(v.name||"My Obby").slice(0,40),blocks:normalizedWorld(v.blocks)};}
-function randomRoom(){return Array.from(crypto.getRandomValues(new Uint8Array(16)),n=>n.toString(16).padStart(2,"0")).join("");}
-async function fingerprint(world){const buffer=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(JSON.stringify(world)));return Array.from(new Uint8Array(buffer).slice(0,16),n=>n.toString(16).padStart(2,"0")).join("");}
-function inviteLink(){return location.href.split("#")[0]+"#room="+encodeURIComponent(JSON.stringify({name:currentName,blocks,room:network.room}));}
-function setup(from){setupFrom=from;$("serverAddress").value=loadStored("kcreatorServerV25",DEFAULT_SERVER)||DEFAULT_SERVER;setupSay("");page("setup");}
-$("multiBtn").onclick=()=>{stopPlay();page("explore");renderExplore()};$("cornerCode").onclick=()=>{useWorld(starter(),"Starter Obby");setup("explore");$("joinLink").focus()};$("onlineBtn").onclick=()=>instantJoin(false);$("privateOnlineBtn").onclick=()=>instantJoin(true);
-root.querySelectorAll(".backBtn").forEach(b=>b.onclick=()=>{if(activePage==="setup"){disconnect();page(setupFrom)}else home()});
-async function instantJoin(privateRoom=false,from=activePage){
- setup(from);
- if(!$("serverAddress").value.trim()){setupSay("Enter the multiplayer server address, then tap "+(privateRoom?"Play Online Private.":"Play Online Public."));return;}
- await joinChosenRoom(privateRoom);
+function setup(from=activePage){
+ disconnect();setupFrom=from;$("joinLink").value="";setupSay("");page("setup");$("joinLink").focus();
 }
-async function joinChosenRoom(privateRoom){
- try{const code=privateRoom?randomRoom():await fingerprint(normalizedWorld(blocks));await startOnline(code,blocks,currentName);}catch(e){setupSay("Could not join online.");}
+function onlineMessage(message){if(activePage==="setup")setupSay(message);else say(message)}
+function showPeers(players){
+ if(!Array.isArray(players))return;
+ const seen=new Set();
+ for(const p of players){if(p&&typeof p.id==="string"){seen.add(p.id);receivePlayer(p)}}
+ for(const id of network.peers.keys())if(!seen.has(id))network.peers.delete(id);
 }
-async function startOnline(code,world,name){disconnect();let host;
- try{const value=$("serverAddress").value.trim();if(!value)throw Error("Enter the deployed server address first.");host=endpoint(value);if(!/^[a-f0-9]{32}$/.test(code))throw Error("Invalid invite code");useWorld(world,name);network.room=code;network.host=host;store("kcreatorServerV25",host);setupSay("Connecting…");const attempt=network.attempt;network.fingerprint=await fingerprint(blocks);if(attempt!==network.attempt)return;network.privateRoom=network.room!==network.fingerprint;network.invite=inviteLink();connectShard(1,attempt);}
- catch(e){setupSay(e.message||"Could not open room.");}
+async function startOnline(joinMode,code=""){
+ disconnect();
+ // Public and Host skip the code screen; Private stays on it until the code succeeds.
+ if(joinMode!=="private")page("editor");
+ if(joinMode==="private"&&!/^[a-f0-9]{32}$/i.test(code)){setupSay("Enter the 32-character room code.");return;}
+ const attempt=network.attempt;network.connecting=true;syncControls();$("joinBtn").disabled=true;
+ onlineMessage(joinMode==="host"?"Creating private server…":"Joining server…");
+ try{
+  const request=joinMode==="private"?{mode:"private",code:code.toLowerCase()}:{mode:joinMode,world:normalizedWorld(blocks)};
+  const result=await multiplayerApi("join",request);
+  if(attempt!==network.attempt){leaveRemote(result.id,result.secret);return}
+  if(typeof result.id!=="string"||typeof result.secret!=="string"||!["private","public"].includes(result.kind))throw Error("Invalid server response.");
+  useWorld(result.world,joinMode==="private"?"Private Obby":currentName);
+  Object.assign(network,{connected:true,connecting:false,selfId:result.id,secret:result.secret,name:result.name,room:result.code||"",privateRoom:result.kind==="private",shard:result.shard,lastSend:0,failures:0});
+  showPeers(result.players);updateCount(result.count);beginPlay("online");
+  $("roomCodeBadge").textContent="Code: "+network.room;
+  syncControls();say(network.privateRoom?"Private server joined! Tap Room Code to copy your code.":"Public server joined!");
+ }catch(e){if(attempt===network.attempt){network.connecting=false;network.connected=false;onlineMessage(e.message||"Could not join online.");syncControls()}}
+ finally{if(attempt===network.attempt)$("joinBtn").disabled=false}
 }
-$("hostBtn").onclick=()=>joinChosenRoom(true);$("publicJoinBtn").onclick=()=>joinChosenRoom(false);
-$("joinBtn").onclick=()=>{try{const value=$("joinLink").value.trim();if(/^[a-f0-9]{32}$/i.test(value)){startOnline(value.toLowerCase(),blocks,currentName);return;}const link=new URL(value);if(link.origin!==location.origin||link.pathname!==location.pathname)throw Error("Use an invite from this Kcreator! website.");const game=decodeHash(link.hash);if(!game.room)throw Error("This is a solo game link.");startOnline(game.room,game.blocks,game.name);}catch(e){setupSay(e.message||"Invalid invite link");}};
-function connectShard(shard,attempt){if(attempt!==network.attempt)return;if(shard>50){setupSay("All servers are busy. Try again.");return;}network.shard=shard;network.peers.clear();network.connected=false;const host=new URL(network.host);host.protocol=host.protocol==="https:"?"wss:":"ws:";host.pathname="/rooms/"+network.room+"-"+network.fingerprint+"-"+shard;const socket=new WebSocket(host);network.socket=socket;let accepted=false,full=false;const timeout=setTimeout(()=>{if(!accepted&&!full&&network.socket===socket){setupSay("Server did not respond. Check its address and deployment.");socket.close();}},7000);
- socket.onmessage=e=>{if(network.socket!==socket||attempt!==network.attempt)return;let m;try{m=JSON.parse(e.data)}catch{return;}if(m.type==="full"){full=true;clearTimeout(timeout);socket.close();if(network.privateRoom){setupSay("Private room is full (20/20). Try again later or create a new room.");return;}setupSay("Server "+shard+" full — trying "+(shard+1));connectShard(shard+1,attempt);return;}
- if(m.type==="welcome"){accepted=true;clearTimeout(timeout);network.connected=true;network.selfId=m.selfId;network.name=m.name;network.peers.clear();for(const p of m.players||[])receivePlayer(p);updateCount(m.count);beginPlay("online");network.lastSend=0;syncControls();if(DEFAULT_SERVER&&network.host===endpoint(DEFAULT_SERVER)&&window.Clerk?.isSignedIn)window.Clerk.session.getToken().then(token=>{if(socket.readyState===1)socket.send(JSON.stringify({type:"identity",token}));}).catch(()=>{});say(network.privateRoom?"Private room! Copy the room code or invite link for someone you know.":"Public room joined!");return;}
- if(m.type==="identity"){network.name=m.name;player.name=m.name;return;}
- if(m.type==="joined"){receivePlayer(m.player);updateCount(m.count);}
- if(m.type==="motion")receivePlayer(m.player);
- if(m.type==="left"){network.peers.delete(m.id);updateCount(m.count);}
- if(m.type==="error")setupSay(String(m.message||"Server error"));
- };
- socket.onerror=()=>{if(!accepted&&!full&&network.socket===socket)setupSay("Connection failed. Check that the server is deployed.");};
- socket.onclose=()=>{clearTimeout(timeout);if(network.socket!==socket||attempt!==network.attempt||full)return;network.connected=false;network.peers.clear();network.socket=null;updateCount(0);if(accepted){playing=false;mode="solo";syncControls();say("Disconnected. Choose Public or Private to join again.");page("editor");}else setupSay("Couldn't join. Check the server address.");};
+$("multiBtn").onclick=()=>{stopPlay();page("explore");renderExplore()};
+$("cornerCode").onclick=()=>setup("explore");
+$("onlineBtn").onclick=()=>startOnline("public");
+$("privateOnlineBtn").onclick=()=>setup(activePage);
+$("hostPrivateBtn").onclick=()=>startOnline("host");
+$("joinBtn").onclick=()=>startOnline("private",$("joinLink").value.trim());
+root.querySelectorAll(".backBtn").forEach(b=>b.onclick=()=>{if(activePage==="setup"){disconnect();$("joinBtn").disabled=false;page(setupFrom)}else home()});
+function receivePlayer(remote){
+ if(!remote||remote.id===network.selfId||typeof remote.id!=="string"||!/^Player \d{2}$/.test(remote.name)||!remote.motion)return;
+ const m=remote.motion;if(![m.x,m.y,m.z,m.rotation].every(Number.isFinite)||[m.x,m.y,m.z].some(v=>Math.abs(v)>1000))return;
+ const old=network.peers.get(remote.id),target={x:m.x,y:m.y,z:m.z,rotation:m.rotation,moving:m.moving===true,name:remote.name};
+ if(!old)network.peers.set(remote.id,{target,motion:{...target,walk:0}});else old.target=target;
 }
-function receivePlayer(remote){if(!remote||remote.id===network.selfId||typeof remote.id!=="string"||! /^(Player \d{2}|khalidkh)$/.test(remote.name))return;if(!remote.motion)return;const m=remote.motion;if(![m.x,m.y,m.z,m.rotation].every(Number.isFinite)||[m.x,m.y,m.z].some(v=>Math.abs(v)>1000))return;const old=network.peers.get(remote.id);const target={x:m.x,y:m.y,z:m.z,rotation:m.rotation,moving:m.moving===true,name:remote.name};if(!old){network.peers.set(remote.id,{target,motion:{...target,walk:0}})}else old.target=target;}
-function networkTick(t,dt){if(network.connected&&network.socket?.readyState===WebSocket.OPEN&&t-network.lastSend>=100){network.lastSend=t;try{network.socket.send(JSON.stringify({type:"motion",x:player.x,y:player.y,z:player.z,rotation:player.rotation,moving:player.moving}))}catch{}}
- for(const p of network.peers.values()){const a=p.motion,b=p.target;if(!a||!b)continue;const speed=Math.min(1,dt*15);a.x=lerp(a.x,b.x,speed);a.y=lerp(a.y,b.y,speed);a.z=lerp(a.z,b.z,speed);a.rotation=wrap(a.rotation+wrap(b.rotation-a.rotation)*speed);a.moving=b.moving;if(a.moving)a.walk+=dt*13;}
+async function pollRoom(){
+ const attempt=network.attempt;network.syncing=true;
+ try{
+  const result=await multiplayerApi("sync",{id:network.selfId,secret:network.secret,motion:{x:player.x,y:player.y,z:player.z,rotation:player.rotation,moving:player.moving}});
+  if(attempt!==network.attempt)return;
+  network.failures=0;showPeers(result.players);updateCount(result.count);
+ }catch(e){
+  if(attempt!==network.attempt)return;
+  if(e.status===429)return;
+  network.failures++;
+  if(e.status===401||network.failures>=3){disconnect();playing=false;mode="solo";syncControls();say("Disconnected. Choose Public or Private to join again.");page("editor")}
+ }finally{if(attempt===network.attempt)network.syncing=false}
 }
+function networkTick(t,dt){
+ if(network.connected&&!network.syncing&&t-network.lastSend>=400){network.lastSend=t;pollRoom()}
+ for(const p of network.peers.values()){const a=p.motion,b=p.target;if(!a||!b)continue;const speed=Math.min(1,dt*12);a.x=lerp(a.x,b.x,speed);a.y=lerp(a.y,b.y,speed);a.z=lerp(a.z,b.z,speed);a.rotation=wrap(a.rotation+wrap(b.rotation-a.rotation)*speed);a.moving=b.moving;if(a.moving)a.walk+=dt*13;}
+}
+window.addEventListener("pagehide",()=>leaveRemote(network.selfId,network.secret));
 async function copyText(value,status){if(!value)return;try{await navigator.clipboard.writeText(value);status("Copied!")}catch{const text=prompt("Copy this",value);if(text!==null)status("Invite link ready.");}}
-$("inviteBtn").onclick=()=>copyText(network.room,()=>say("Room code copied! Share with a friend using the same game."));$("inviteLinkBtn").onclick=()=>copyText(network.invite,()=>say("Invite link copied. Share only with someone you know."));
+$("inviteBtn").onclick=()=>copyText(network.room,()=>say("Room code copied! Share only with a friend you know."));
 let last=0;function loop(t){const dt=last?Math.min(.034,(t-last)/1000):.016;last=t;if(playing){physics(dt);networkTick(t,dt);}draw();requestAnimationFrame(loop)}requestAnimationFrame(loop);
 // Local saving, game cards and share links remain available.
 function savedGames(){const g=loadStored("kcreatorGames",[]);return Array.isArray(g)?g.filter(x=>x&&typeof x.name==="string"&&Array.isArray(x.blocks)):[];}
 $("saveBtn").onclick=()=>{const name=prompt("Name your game",currentName);if(!name)return;const games=savedGames();games.push({name:name.slice(0,40),blocks:normalizedWorld(blocks)});currentName=name.slice(0,40);say(store("kcreatorGames",games)?"Game saved!":"Save unavailable.")};
-function cards(target,games){const root=$(target);root.replaceChildren();if(!games.length){root.textContent="No games yet.";return;}for(const game of games){const item=document.createElement("div");item.className="card";const title=document.createElement("h3");title.textContent=game.name;const desc=document.createElement("p");desc.className="muted";desc.textContent=game.blocks.length+" platforms";const row=document.createElement("div");row.className="row";for(const [label,act] of [["Play",()=>{useWorld(game.blocks,game.name);beginPlay()}],["Edit",()=>{useWorld(game.blocks,game.name);editor()}],["Play Online Public",()=>{useWorld(game.blocks,game.name);instantJoin(false)}],["Play Online Private",()=>{useWorld(game.blocks,game.name);instantJoin(true)}]]){const b=document.createElement("button");b.textContent=label;b.onclick=()=>{try{act()}catch{alert("This game could not be loaded.");}};row.append(b);}item.append(title,desc,row);root.append(item);}}
+function cards(target,games){const root=$(target);root.replaceChildren();if(!games.length){root.textContent="No games yet.";return;}for(const game of games){const item=document.createElement("div");item.className="card";const title=document.createElement("h3");title.textContent=game.name;const desc=document.createElement("p");desc.className="muted";desc.textContent=game.blocks.length+" platforms";const row=document.createElement("div");row.className="row";for(const [label,act] of [["Play",()=>{useWorld(game.blocks,game.name);beginPlay()}],["Edit",()=>{useWorld(game.blocks,game.name);editor()}],["Play Online Public",()=>{useWorld(game.blocks,game.name);startOnline("public")}],["Play Online Private",()=>setup(activePage)],["Host Private Server",()=>{useWorld(game.blocks,game.name);startOnline("host")}]]){const b=document.createElement("button");b.textContent=label;b.onclick=()=>{try{act()}catch{alert("This game could not be loaded.");}};row.append(b);}item.append(title,desc,row);root.append(item);}}
 function renderExplore(){const query=$("search").value.toLowerCase();cards("games",[{name:"Starter Obby",blocks:starter()},...savedGames()].filter(g=>g.name.toLowerCase().includes(query)));}
 $("search").oninput=renderExplore;$("libraryBtn").onclick=()=>{stopPlay();page("library");cards("saved",savedGames())};
 $("publishBtn").onclick=()=>{$("gameName").value=currentName;$("shareLink").value="";$("shareStatus").textContent="";page("publish")};$("publishBack").onclick=()=>page("editor");$("makeLink").onclick=()=>{const name=$("gameName").value.trim();if(!name){$("shareStatus").textContent="Enter a game name.";return;}$("shareLink").value=encodeGame({name:name.slice(0,40),blocks:normalizedWorld(blocks)});$("shareStatus").textContent="Game link ready.";};$("copyShare").onclick=()=>copyText($("shareLink").value,t=>$("shareStatus").textContent=t);
@@ -255,7 +290,7 @@ let clerkLoading=false,clerkLoaded=false;
 function script(src,attrs={}){return new Promise((resolve,reject)=>{const s=document.createElement("script");s.src=src;s.crossOrigin="anonymous";for(const [k,v] of Object.entries(attrs))s.setAttribute(k,v);s.onload=resolve;s.onerror=()=>reject(Error("Login service unavailable"));document.head.append(s)});}
 async function openAccount(){if(clerkLoading||clerkLoaded)return;clerkLoading=true;const account=$("account");const button=$("accountButton");button.disabled=true;button.textContent="Connecting…";try{await script(CLERK_FRONTEND+"/npm/@clerk/ui@1/dist/ui.browser.js");await script(CLERK_FRONTEND+"/npm/@clerk/clerk-js@6/dist/clerk.browser.js",{"data-clerk-publishable-key":CLERK_PUBLIC_KEY});await window.Clerk.load({ui:{ClerkUI:window.__internal_ClerkUICtor}});clerkLoaded=true;let lastId=null;const update=()=>{const id=window.Clerk.isSignedIn?window.Clerk.user?.id:"guest";if(id===lastId)return;lastId=id;account.replaceChildren();if(window.Clerk.isSignedIn){const mount=document.createElement("div");account.append(mount);window.Clerk.mountUserButton(mount);refreshOwner();}else{$("inboxBtn").hidden=true;$("ownerBadge").hidden=true;const login=document.createElement("button"),signup=document.createElement("button");login.textContent="Log In";signup.textContent="Sign Up";login.onclick=()=>window.Clerk.openSignIn();signup.onclick=()=>window.Clerk.openSignUp();account.append(login,signup);}};update();window.Clerk.addListener(update);}catch{button.disabled=false;button.textContent="Retry account";}finally{clerkLoading=false;}}
 $("accountButton").onclick=openAccount;
-try{if(location.hash){const game=decodeHash(location.hash);useWorld(game.blocks,game.name);if(game.room){setup("editor");$("joinLink").value=location.href;setupSay("Tap Join room to play together.");}else beginPlay("solo");}}catch{page("home")}
+try{if(location.hash){const game=decodeHash(location.hash);useWorld(game.blocks,game.name);if(game.room){setup("editor");$("joinLink").value=String(game.room).slice(0,32);setupSay("Tap Join Private Server.");}else beginPlay("solo");}}catch{page("home")}
 syncControls();
 
 async function feedbackApi(path,method="GET",body){
