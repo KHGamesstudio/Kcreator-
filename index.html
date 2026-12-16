@@ -1,10 +1,9 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Kcreator! V2.2</title>
+<title>Kcreator! V2.3</title>
 <style>
 :root{color-scheme:dark;font:16px system-ui,-apple-system,sans-serif;--glass:rgba(255,255,255,.10);--line:rgba(255,255,255,.19);--orange:#ffad72;--blue:#79b7fe}
 *{box-sizing:border-box}body{margin:0;min-height:100dvh;height:100dvh;display:flex;flex-direction:column;overflow:hidden;color:#f7faff;background:radial-gradient(ellipse at 5% 5%,#265f9a,transparent 57%),radial-gradient(ellipse at 100% 100%,#8c4d36,transparent 60%),#101d32}
@@ -13,20 +12,19 @@ button,input,select{font:inherit}button{border:1px solid var(--line);border-radi
 </style>
 </head>
 <body>
-<header><div class="brand">Kcreator! <small>V2.2</small></div><div id="account"><button id="accountButton">Account</button></div></header>
+<header><div class="brand">Kcreator! <small>V2.3</small></div><div id="account"><button id="accountButton">Account</button></div></header>
 <main>
 <section class="page" id="home">
   <div class="hero"><h1>Make your<br>own world.</h1><p class="sub">Build a 3D Obby, play it, or invite friends.</p></div>
   <div class="home-grid">
     <button class="home-card primary" id="createBtn"><strong>Create</strong><small>Build and edit platforms</small></button>
-    <button class="home-card accent" id="multiBtn"><strong>Multiplayer</strong><small>Play with friends · 20 per server</small></button>
-    <button class="home-card" id="exploreBtn"><strong>Explore</strong><small>Play sample and saved games</small></button>
+    <button class="home-card accent" id="multiBtn"><strong>Play</strong><small>Find games and join friends</small></button>
     <button class="home-card" id="libraryBtn"><strong>My Games</strong><small>Open local projects</small></button>
   </div>
 </section>
 <section class="page" id="editor" hidden>
  <div id="toolbox">
-  <button id="homeBtn">Home</button><button class="primary" id="playBtn">Play</button><button id="stopBtn" hidden>Stop</button><button class="accent" id="onlineBtn">Play Online</button><button id="inviteBtn" hidden>Invite</button>
+  <button id="homeBtn">Home</button><button class="primary" id="playBtn">Play</button><button id="stopBtn" hidden>Stop</button><button class="accent" id="onlineBtn">Play Online</button><button id="inviteBtn" hidden>Room Code</button>
   <button class="edit-only" id="addBtn">+ Platform</button><button class="edit-only" id="deleteBtn">Delete</button>
   <button class="edit-only" data-axis="x" data-d="1">X+</button><button class="edit-only" data-axis="x" data-d="-1">X−</button>
   <button class="edit-only" data-axis="z" data-d="1">Z+</button><button class="edit-only" data-axis="z" data-d="-1">Z−</button>
@@ -49,11 +47,11 @@ button,input,select{font:inherit}button{border:1px solid var(--line);border-radi
    <div class="field"><span>Server address (set once by the developer)</span><input id="serverAddress" placeholder="https://your-server.partykit.dev" autocomplete="off" spellcheck="false"></div>
    <p class="muted">A deployed PartyKit server is required for online play. Local testing can use localhost:1999.</p>
    <button class="accent" id="hostBtn">Host private room</button>
-   <div class="field"><span>Or paste a friend's invite link</span><input id="joinLink" placeholder="Kcreator! invite link" autocomplete="off" spellcheck="false"></div>
+   <div class="field"><span>Enter a friend's room code (for the same game), or invite link</span><input id="joinLink" placeholder="Room code or invite link" autocomplete="off" spellcheck="false"></div>
    <button id="joinBtn">Join room</button><p id="onlineStatus" role="status"></p>
  </div>
 </section>
-<section class="page" id="explore" hidden><button class="backBtn">Back</button><h2 style="margin-top:20px">Explore</h2><p class="sub">Sample and locally saved games.</p><input id="search" placeholder="Search games"><div id="games"></div></section>
+<section class="page" id="explore" hidden><div class="row" style="justify-content:space-between"><button class="backBtn">Back</button><button class="accent" id="cornerCode">Join Code</button></div><h2 style="margin-top:20px">Games</h2><p class="sub">Choose a game or join a private room with a friend.</p><input id="search" placeholder="Search games"><div id="games"></div></section>
 <section class="page" id="library" hidden><button class="backBtn">Back</button><h2 style="margin-top:20px">My Games</h2><div id="saved"></div></section>
 <section class="page" id="publish" hidden><button id="publishBack">Back</button><h2 style="margin-top:20px">Share your game</h2><p class="sub">Create a link to your Obby. Send it only to someone you know.</p><div class="card stack"><input id="gameName" maxlength="40" placeholder="Game name"><button id="makeLink" class="primary">Create share link</button><input id="shareLink" class="link-field" readonly placeholder="Share link"><button id="copyShare">Copy link</button><p id="shareStatus" role="status"></p></div></section>
 </main>
@@ -176,17 +174,17 @@ function randomRoom(){return Array.from(crypto.getRandomValues(new Uint8Array(16
 async function fingerprint(world){const buffer=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(JSON.stringify(world)));return Array.from(new Uint8Array(buffer).slice(0,16),n=>n.toString(16).padStart(2,"0")).join("");}
 function inviteLink(){return location.href.split("#")[0]+"#room="+encodeURIComponent(JSON.stringify({name:currentName,blocks,room:network.room}));}
 function setup(from){setupFrom=from;$("serverAddress").value=loadStored("kcreatorServer",DEFAULT_SERVER)||DEFAULT_SERVER;setupSay("");page("setup");}
-$("multiBtn").onclick=()=>setup("home");$("onlineBtn").onclick=()=>setup("editor");
+$("multiBtn").onclick=()=>{stopPlay();page("explore");renderExplore()};$("cornerCode").onclick=()=>{useWorld(starter(),"Starter Obby");setup("explore");$("joinLink").focus()};$("onlineBtn").onclick=()=>setup("editor");
 document.querySelectorAll(".backBtn").forEach(b=>b.onclick=()=>{if(activePage==="setup"){disconnect();page(setupFrom)}else home()});
 async function startOnline(code,world,name){disconnect();let host;
  try{const value=$("serverAddress").value.trim();if(!value)throw Error("Enter the deployed server address first.");host=endpoint(value);if(!/^[a-f0-9]{32}$/.test(code))throw Error("Invalid invite code");useWorld(world,name);network.room=code;network.host=host;store("kcreatorServer",host);setupSay("Connecting…");const attempt=network.attempt;network.fingerprint=await fingerprint(blocks);if(attempt!==network.attempt)return;network.invite=inviteLink();connectShard(1,attempt);}
  catch(e){setupSay(e.message||"Could not open room.");}
 }
 $("hostBtn").onclick=()=>startOnline(randomRoom(),blocks,currentName);
-$("joinBtn").onclick=()=>{try{const link=new URL($("joinLink").value);if(link.origin!==location.origin||link.pathname!==location.pathname)throw Error("Use an invite from this Kcreator! website.");const game=decodeHash(link.hash);if(!game.room)throw Error("This is a solo game link.");startOnline(game.room,game.blocks,game.name);}catch(e){setupSay(e.message||"Invalid invite link");}};
+$("joinBtn").onclick=()=>{try{const value=$("joinLink").value.trim();if(/^[a-f0-9]{32}$/i.test(value)){startOnline(value.toLowerCase(),blocks,currentName);return;}const link=new URL(value);if(link.origin!==location.origin||link.pathname!==location.pathname)throw Error("Use an invite from this Kcreator! website.");const game=decodeHash(link.hash);if(!game.room)throw Error("This is a solo game link.");startOnline(game.room,game.blocks,game.name);}catch(e){setupSay(e.message||"Invalid invite link");}};
 function connectShard(shard,attempt){if(attempt!==network.attempt)return;if(shard>50){setupSay("All servers are busy. Try again.");return;}network.shard=shard;network.peers.clear();network.connected=false;const host=new URL(network.host);host.protocol=host.protocol==="https:"?"wss:":"ws:";host.pathname="/parties/main/"+network.room+"-"+network.fingerprint+"-"+shard;const socket=new WebSocket(host);network.socket=socket;let accepted=false,full=false;const timeout=setTimeout(()=>{if(!accepted&&!full&&network.socket===socket){setupSay("Server did not respond. Check its address and deployment.");socket.close();}},7000);
  socket.onmessage=e=>{if(network.socket!==socket||attempt!==network.attempt)return;let m;try{m=JSON.parse(e.data)}catch{return;}if(m.type==="full"){full=true;clearTimeout(timeout);setupSay("Server "+shard+" full — trying "+(shard+1));socket.close();connectShard(shard+1,attempt);return;}
- if(m.type==="welcome"){accepted=true;clearTimeout(timeout);network.connected=true;network.selfId=m.selfId;network.name=m.name;network.peers.clear();for(const p of m.players||[])receivePlayer(p);updateCount(m.count);beginPlay("online");network.lastSend=0;syncControls();say("Online! Invite friends to this private room.");return;}
+ if(m.type==="welcome"){accepted=true;clearTimeout(timeout);network.connected=true;network.selfId=m.selfId;network.name=m.name;network.peers.clear();for(const p of m.players||[])receivePlayer(p);updateCount(m.count);beginPlay("online");network.lastSend=0;syncControls();say("Online! Tap Room Code to copy your private code.");return;}
  if(m.type==="joined"){receivePlayer(m.player);updateCount(m.count);}
  if(m.type==="motion")receivePlayer(m.player);
  if(m.type==="left"){network.peers.delete(m.id);updateCount(m.count);}
@@ -199,15 +197,15 @@ function receivePlayer(remote){if(!remote||remote.id===network.selfId||typeof re
 function networkTick(t,dt){if(network.connected&&network.socket?.readyState===WebSocket.OPEN&&t-network.lastSend>=100){network.lastSend=t;try{network.socket.send(JSON.stringify({type:"motion",x:player.x,y:player.y,z:player.z,rotation:player.rotation,moving:player.moving}))}catch{}}
  for(const p of network.peers.values()){const a=p.motion,b=p.target;if(!a||!b)continue;const speed=Math.min(1,dt*15);a.x=lerp(a.x,b.x,speed);a.y=lerp(a.y,b.y,speed);a.z=lerp(a.z,b.z,speed);a.rotation=wrap(a.rotation+wrap(b.rotation-a.rotation)*speed);a.moving=b.moving;if(a.moving)a.walk+=dt*13;}
 }
-async function copyText(value,status){if(!value)return;try{await navigator.clipboard.writeText(value);status("Link copied!")}catch{const text=prompt("Copy this link",value);if(text!==null)status("Invite link ready.");}}
-$("inviteBtn").onclick=()=>copyText(network.invite,say);
+async function copyText(value,status){if(!value)return;try{await navigator.clipboard.writeText(value);status("Copied!")}catch{const text=prompt("Copy this",value);if(text!==null)status("Invite link ready.");}}
+$("inviteBtn").onclick=()=>copyText(network.room,()=>say("Room code copied! Share privately with a friend using the same game."));
 let last=0;function loop(t){const dt=last?Math.min(.034,(t-last)/1000):.016;last=t;if(playing){physics(dt);networkTick(t,dt);}draw();requestAnimationFrame(loop)}requestAnimationFrame(loop);
 // Local saving, game cards and share links remain available.
 function savedGames(){const g=loadStored("kcreatorGames",[]);return Array.isArray(g)?g.filter(x=>x&&typeof x.name==="string"&&Array.isArray(x.blocks)):[];}
 $("saveBtn").onclick=()=>{const name=prompt("Name your game",currentName);if(!name)return;const games=savedGames();games.push({name:name.slice(0,40),blocks:normalizedWorld(blocks)});currentName=name.slice(0,40);say(store("kcreatorGames",games)?"Game saved!":"Save unavailable.")};
 function cards(target,games){const root=$(target);root.replaceChildren();if(!games.length){root.textContent="No games yet.";return;}for(const game of games){const item=document.createElement("div");item.className="card";const title=document.createElement("h3");title.textContent=game.name;const desc=document.createElement("p");desc.className="muted";desc.textContent=game.blocks.length+" platforms";const row=document.createElement("div");row.className="row";for(const [label,act] of [["Play",()=>{useWorld(game.blocks,game.name);beginPlay()}],["Edit",()=>{useWorld(game.blocks,game.name);editor()}],["Play Online",()=>{useWorld(game.blocks,game.name);setup("editor")} ]]){const b=document.createElement("button");b.textContent=label;b.onclick=()=>{try{act()}catch{alert("This game could not be loaded.");}};row.append(b);}item.append(title,desc,row);root.append(item);}}
 function renderExplore(){const query=$("search").value.toLowerCase();cards("games",[{name:"Starter Obby",blocks:starter()},...savedGames()].filter(g=>g.name.toLowerCase().includes(query)));}
-$("exploreBtn").onclick=()=>{stopPlay();page("explore");renderExplore()};$("search").oninput=renderExplore;$("libraryBtn").onclick=()=>{stopPlay();page("library");cards("saved",savedGames())};
+$("search").oninput=renderExplore;$("libraryBtn").onclick=()=>{stopPlay();page("library");cards("saved",savedGames())};
 $("publishBtn").onclick=()=>{$("gameName").value=currentName;$("shareLink").value="";$("shareStatus").textContent="";page("publish")};$("publishBack").onclick=()=>page("editor");$("makeLink").onclick=()=>{const name=$("gameName").value.trim();if(!name){$("shareStatus").textContent="Enter a game name.";return;}$("shareLink").value=encodeGame({name:name.slice(0,40),blocks:normalizedWorld(blocks)});$("shareStatus").textContent="Game link ready.";};$("copyShare").onclick=()=>copyText($("shareLink").value,t=>$("shareStatus").textContent=t);
 // Clerk Core 3: load only when Account is tapped so offline play does not require internet.
 let clerkLoading=false,clerkLoaded=false;
