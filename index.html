@@ -3,16 +3,32 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Kcreator! V3.0</title>
+<title>Kcreator! V3.1</title>
 <style>
 :root{color-scheme:dark;font:16px system-ui,-apple-system,sans-serif;--glass:rgba(255,255,255,.10);--line:rgba(255,255,255,.19);--orange:#ffad72;--blue:#79b7fe}
 *{box-sizing:border-box}body{margin:0;min-height:100dvh;height:100dvh;display:flex;flex-direction:column;overflow:hidden;color:#f7faff;background:radial-gradient(ellipse at 5% 5%,#265f9a,transparent 57%),radial-gradient(ellipse at 100% 100%,#8c4d36,transparent 60%),#101d32}
 button,input,select{font:inherit}button{border:1px solid var(--line);border-radius:13px;min-height:42px;padding:9px 15px;color:inherit;background:var(--glass);cursor:pointer;touch-action:manipulation}button:hover{background:#ffffff25}button:active{transform:scale(.98)}button:disabled{opacity:.45;cursor:default}.primary{background:#d5e8ff;color:#122b4d;border-color:#e6f0ff;font-weight:750}.accent{background:#ffae74;color:#2d1d17;font-weight:700;border-color:#ffe0c9}input,select{color:inherit;background:#131e32b0;border:1px solid var(--line);border-radius:12px;padding:11px;min-width:0;max-width:100%}input::placeholder{color:#adc0ce}input[type=color]{width:45px;height:43px;padding:5px}select{max-width:145px}header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px max(16px,env(safe-area-inset-left));background:#101a2b55;border-bottom:1px solid var(--line);backdrop-filter:blur(20px);z-index:2}.brand{font-size:22px;letter-spacing:-1px;font-weight:850}.brand small{font-size:11px;color:var(--blue);letter-spacing:0;font-weight:700;margin-left:5px}#account{display:flex;gap:4px;align-items:center}main{flex:1;min-height:0;display:flex;flex-direction:column}.page{flex:1;min-height:0;overflow-y:auto;padding:24px;max-width:980px;width:100%;margin:auto}[hidden]{display:none!important}h1,h2,p{margin:0 0 12px}h1{font-size:clamp(36px,7vw,66px);letter-spacing:-.06em;line-height:1.02}h2{font-size:26px;letter-spacing:-.04em}.sub{color:#cad9e9;line-height:1.5}.hero{padding:40px 0 24px}.home-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.home-card{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;padding:19px;min-height:110px;border-radius:20px;background:linear-gradient(140deg,#ffffff1c,#ffffff08);border:1px solid var(--line)}.home-card strong{font-size:21px}.home-card small{color:#cbdaeb;font-weight:400}.home-card.primary{background:#d8eaff;color:#153d67}.home-card.primary small{color:#355574}.home-card.accent{background:#f5a66b;color:#37271e}.home-card.accent small{color:#5c3f2c}.card{padding:17px;margin:12px 0;border:1px solid var(--line);background:var(--glass);border-radius:20px}.card h3{margin:0 0 6px}.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.stack{display:grid;gap:12px}.field{display:grid;gap:6px}.field>span{font-size:13px;color:#c6d6e7}footer{text-align:center;font-size:11px;color:#b7c8d9;padding:8px 12px max(8px,env(safe-area-inset-bottom))}#editor{display:flex;flex-direction:column;max-width:none;padding:0;overflow:hidden}#toolbox{display:flex;align-items:center;flex-wrap:wrap;gap:6px;padding:8px 12px;border-bottom:1px solid var(--line);background:#12223765}#toolbox button{min-height:37px;padding:7px 11px;font-size:13px}#toolbox input,#toolbox select{height:37px;padding:5px;font-size:13px}#world{flex:1;min-height:0;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 18%,#76a4d64c,transparent 70%)}canvas{width:100%;height:100%;display:block;touch-action:none}#hud{position:absolute;left:12px;top:12px;right:12px;display:flex;gap:7px;flex-wrap:wrap;pointer-events:none;font-size:12px}.chip{border:1px solid var(--line);background:#13213ab7;border-radius:10px;padding:7px 10px;backdrop-filter:blur(10px)}#controls{position:absolute;left:20px;right:20px;bottom:20px;display:flex;align-items:flex-end;justify-content:space-between;pointer-events:none}#joystick{width:112px;height:112px;position:relative;border:1px solid #ffffff80;background:#0b1a3270;border-radius:50%;touch-action:none;pointer-events:auto;box-shadow:inset 0 0 25px #0003}#stick{position:absolute;inset:33px;background:#d5eaffc7;border-radius:50%;pointer-events:none;box-shadow:0 5px 10px #0004}#jump{width:80px;height:80px;border-radius:50%;font-weight:800;pointer-events:auto;touch-action:none;background:#ffba83eb;color:#30291e;box-shadow:0 5px 20px #0004}#status{min-height:35px;padding:8px 12px;text-align:center;font-size:13px;background:#101b2b6b;color:#cfe2f6}#onlineStatus,#accountStatus{font-size:13px;color:#c9d9e8}#setup{max-width:680px}.link-field{width:100%}.muted{color:#bdcce0;font-size:13px;line-height:1.5}#toolbox .edit-only[hidden]{display:none!important}
 @media(max-width:500px){.page{padding:16px}.home-grid{gap:8px}.home-card{min-height:105px;padding:14px}.home-card strong{font-size:18px}header{padding:9px 12px}#account button{min-height:32px;padding:5px 8px;font-size:12px}#toolbox{gap:4px;padding:6px}#toolbox button{min-height:32px;padding:6px 8px;font-size:12px}.hero{padding-top:24px}#controls{left:12px;right:12px;bottom:12px}}
+
+/* Keep a single app within the visible screen, including iPad safe areas. */
+html,body{width:100%;height:100%;margin:0;overflow:hidden}
+body{display:block}
+#kcreator-app{position:fixed;inset:0;display:flex;flex-direction:column;min-width:0;min-height:0;overflow:hidden}
+#kcreator-app>header,#kcreator-app>footer{flex:0 0 auto}
+#kcreator-app>main{flex:1 1 0;min-height:0;min-width:0;overflow:hidden}
+#kcreator-app .page{margin:0 auto;min-height:0;flex:1 1 0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+#kcreator-app #editor{overflow:hidden}
+#kcreator-app #home .hero{padding:clamp(12px,3vh,32px) 0 20px}
+#kcreator-app #home h1{font-size:clamp(32px,5vw,60px)}
+#kcreator-app #home .home-card{min-height:92px}
+#kcreator-app #feedbackKind{max-width:100%;width:100%}
+#kcreator-app textarea{font:inherit;color:inherit;background:#131e32;border:1px solid var(--line);border-radius:12px;padding:12px;resize:vertical;width:100%}
+@media(max-height:550px){#kcreator-app .page{padding:12px 16px}#kcreator-app #editor{padding:0}#kcreator-app #home .hero{padding:6px 0 12px}#kcreator-app #home h1 br{display:none}#kcreator-app #home .home-card{min-height:76px;padding:10px 14px}}
 </style>
 </head>
 <body>
-<header><div class="brand">Kcreator! <small>V3.0</small></div><span id="ownerBadge" hidden style="color:#8ed4ff">khalidkh ✓</span><div id="account"><button id="accountButton">Account</button></div></header>
+<div id="kcreator-app" data-kcreator-root>
+<header><div class="brand">Kcreator! <small>V3.1</small></div><span id="ownerBadge" hidden style="color:#8ed4ff">khalidkh ✓</span><div id="account"><button id="accountButton">Account</button></div></header>
 <main>
 <section class="page" id="home">
   <div class="hero"><h1>Make your<br>own world.</h1><p class="sub">Build a 3D Obby, play it, or invite friends.</p></div>
@@ -56,13 +72,30 @@ button,input,select{font:inherit}button{border:1px solid var(--line);border-radi
 <section class="page" id="publish" hidden><button id="publishBack">Back</button><h2 style="margin-top:20px">Share your game</h2><p class="sub">Create a link to your Obby. Send it only to someone you know.</p><div class="card stack"><input id="gameName" maxlength="40" placeholder="Game name"><button id="makeLink" class="primary">Create share link</button><input id="shareLink" class="link-field" readonly placeholder="Share link"><button id="copyShare">Copy link</button><p id="shareStatus" role="status"></p></div></section>
 <section class="page" id="feedback" hidden><button class="backBtn">Back</button><h2>Feedback</h2><div class="card stack"><select id="feedbackKind"><option>Bug: Controls</option><option>Bug: Login</option><option>Bug: Multiplayer</option><option>Suggestion: More levels</option><option>Suggestion: More blocks</option><option>Suggestion: Better graphics</option><option>Feature Request</option><option>Performance Issues</option><option>Others</option></select><label for="feedbackText">Describe your game feedback (no personal information)</label><textarea id="feedbackText" maxlength="400" rows="5" placeholder="Describe a bug or suggest a feature"></textarea><button id="sendFeedback">Send feedback</button><p id="feedbackStatus" role="status"></p></div></section><section class="page" id="inbox" hidden><button class="backBtn">Back</button><h2>Owner Inbox</h2><p id="inboxStatus"></p><div id="inboxItems"></div></section><section class="page" id="friends" hidden><button class="backBtn">Back</button><h2>Friends</h2><p>Save room codes from friends you know. Codes are stored on this device only.</p><input id="friendCode" placeholder="Private room code" maxlength="80"><button id="addFriend">Add friend code</button><div id="friendList"></div></section></main>
 <footer>&copy; 2026 KH Games</footer>
+</div>
 <script>
+(() => {
 "use strict";
+function boot(){
+ const roots=[...document.querySelectorAll('[data-kcreator-root]')];
+ const root=roots[0];
+ if(!root)return;
+ for(const duplicate of roots.slice(1))duplicate.remove();
+ if(root.dataset.started==="yes")return;
+ root.dataset.started="yes";
+ // Remove only extra copies of the known legacy Kcreator layout.
+ for(const child of [...document.body.children]){
+   if(child===root)continue;
+   if((child.tagName==="HEADER"&&child.querySelector(".brand")?.textContent.includes("Kcreator!"))||
+      (child.tagName==="MAIN"&&child.querySelector("#home #createBtn"))||
+      (child.tagName==="FOOTER"&&child.textContent.trim()==="© 2026 KH Games"))child.remove();
+ }
+
 // Change this once to the real deployed server URL before publishing to GitHub Pages.
 const DEFAULT_SERVER = "";
 const CLERK_FRONTEND = "https://alive-marmot-8665.clerk.accounts.dev";
 const CLERK_PUBLIC_KEY = "pk_test_YWxpdmUtbWFybW90LTg2NjUuY2xlcmsuYWNjb3VudHMuZGV2JA";
-const $=id=>document.getElementById(id), canvas=$("canvas"), ctx=canvas.getContext("2d");
+const $=id=>root.querySelector("#"+id), canvas=$("canvas"), ctx=canvas.getContext("2d");
 const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
 const lerp=(a,b,t)=>a+(b-a)*t;
 const wrap=a=>Math.atan2(Math.sin(a),Math.cos(a));
@@ -76,7 +109,7 @@ let blocks=starter(), selected=0, playing=false, finished=false, mode="solo", ch
 let player={x:0,y:0,z:0,rotation:0,v:0,moving:false,walk:0,name:"You"};
 let camera={x:0,y:0,z:0,angle:.22,pitch:.53,zoom:1}, joystickX=0,joystickZ=0, inputKeys=new Set(),faces=[],cssW=1,cssH=1;
 let activePage="home",currentName="Starter Obby",setupFrom="home";
-function page(id){activePage=id;document.querySelectorAll(".page").forEach(el=>el.hidden=el.id!==id);}
+function page(id){activePage=id;root.querySelectorAll(".page").forEach(el=>el.hidden=el.id!==id);}
 function say(t){$("status").textContent=t}
 function setupSay(t){$("onlineStatus").textContent=t}
 function choose(i){selected=clamp(i,0,blocks.length-1);const b=blocks[selected];$("blockType").value=b.type;$("blockColor").value=b.color;say("Platform "+(selected+1)+" selected");}
@@ -175,7 +208,7 @@ async function fingerprint(world){const buffer=await crypto.subtle.digest("SHA-2
 function inviteLink(){return location.href.split("#")[0]+"#room="+encodeURIComponent(JSON.stringify({name:currentName,blocks,room:network.room}));}
 function setup(from){setupFrom=from;$("serverAddress").value=loadStored("kcreatorServerV25",DEFAULT_SERVER)||DEFAULT_SERVER;setupSay("");page("setup");}
 $("multiBtn").onclick=()=>{stopPlay();page("explore");renderExplore()};$("cornerCode").onclick=()=>{useWorld(starter(),"Starter Obby");setup("explore");$("joinLink").focus()};$("onlineBtn").onclick=()=>instantJoin();
-document.querySelectorAll(".backBtn").forEach(b=>b.onclick=()=>{if(activePage==="setup"){disconnect();page(setupFrom)}else home()});
+root.querySelectorAll(".backBtn").forEach(b=>b.onclick=()=>{if(activePage==="setup"){disconnect();page(setupFrom)}else home()});
 async function instantJoin(){
  setup("editor");
  if(!$("serverAddress").value.trim()){setupSay("Online server not configured yet. Enter the server address once.");return;}
@@ -189,7 +222,7 @@ $("hostBtn").onclick=()=>startOnline(randomRoom(),blocks,currentName);
 $("joinBtn").onclick=()=>{try{const value=$("joinLink").value.trim();if(/^[a-f0-9]{32}$/i.test(value)){startOnline(value.toLowerCase(),blocks,currentName);return;}const link=new URL(value);if(link.origin!==location.origin||link.pathname!==location.pathname)throw Error("Use an invite from this Kcreator! website.");const game=decodeHash(link.hash);if(!game.room)throw Error("This is a solo game link.");startOnline(game.room,game.blocks,game.name);}catch(e){setupSay(e.message||"Invalid invite link");}};
 function connectShard(shard,attempt){if(attempt!==network.attempt)return;if(shard>50){setupSay("All servers are busy. Try again.");return;}network.shard=shard;network.peers.clear();network.connected=false;const host=new URL(network.host);host.protocol=host.protocol==="https:"?"wss:":"ws:";host.pathname="/rooms/"+network.room+"-"+network.fingerprint+"-"+shard;const socket=new WebSocket(host);network.socket=socket;let accepted=false,full=false;const timeout=setTimeout(()=>{if(!accepted&&!full&&network.socket===socket){setupSay("Server did not respond. Check its address and deployment.");socket.close();}},7000);
  socket.onmessage=e=>{if(network.socket!==socket||attempt!==network.attempt)return;let m;try{m=JSON.parse(e.data)}catch{return;}if(m.type==="full"){full=true;clearTimeout(timeout);setupSay("Server "+shard+" full — trying "+(shard+1));socket.close();connectShard(shard+1,attempt);return;}
- if(m.type==="welcome"){accepted=true;clearTimeout(timeout);network.connected=true;network.selfId=m.selfId;network.name=m.name;network.peers.clear();for(const p of m.players||[])receivePlayer(p);updateCount(m.count);beginPlay("online");network.lastSend=0;syncControls();if(window.Clerk?.isSignedIn)window.Clerk.session.getToken().then(token=>{if(socket.readyState===1)socket.send(JSON.stringify({type:"identity",token}));}).catch(()=>{});say("Online! Tap Room Code to copy your room code.");return;}
+ if(m.type==="welcome"){accepted=true;clearTimeout(timeout);network.connected=true;network.selfId=m.selfId;network.name=m.name;network.peers.clear();for(const p of m.players||[])receivePlayer(p);updateCount(m.count);beginPlay("online");network.lastSend=0;syncControls();if(DEFAULT_SERVER&&network.host===endpoint(DEFAULT_SERVER)&&window.Clerk?.isSignedIn)window.Clerk.session.getToken().then(token=>{if(socket.readyState===1)socket.send(JSON.stringify({type:"identity",token}));}).catch(()=>{});say("Online! Tap Room Code to copy your room code.");return;}
  if(m.type==="identity"){network.name=m.name;return;}
  if(m.type==="joined"){receivePlayer(m.player);updateCount(m.count);}
  if(m.type==="motion")receivePlayer(m.player);
@@ -228,239 +261,10 @@ $("feedbackBtn").onclick=()=>page("feedback");$("sendFeedback").onclick=async()=
 async function inbox(){if(window.Clerk?.user?.id!==OWNER_ID)return;page("inbox");$("inboxItems").replaceChildren();try{const v=await feedbackApi("");$("inboxStatus").textContent=v.items.filter(x=>!x.read).length+" unread";$("inboxItems").replaceChildren();for(const item of v.items){const card=document.createElement("div");card.className="card";const title=document.createElement("p");title.textContent=item.kind;const detail=document.createElement("p");detail.textContent=item.text||"";card.append(title,detail);for(const [label,action] of [["Mark as read","read"],["Delete","delete"]]){const b=document.createElement("button");b.textContent=label;b.onclick=async()=>{try{await feedbackApi("/"+item.id,"POST",{action});inbox();}catch(e){$("inboxStatus").textContent=e.message;}};card.append(b);}$("inboxItems").append(card);}}catch(e){$("inboxStatus").textContent=e.message;}}$("inboxBtn").onclick=inbox;
 function renderFriends(){const root=$("friendList");root.replaceChildren();const list=loadStored("friendCodesV27",[]);for(const code of list){const row=document.createElement("div");row.className="card";const label=document.createElement("p");label.textContent=code;const copy=document.createElement("button");copy.textContent="Copy room code";copy.onclick=()=>copyText(code,()=>{});const remove=document.createElement("button");remove.textContent="Remove";remove.onclick=()=>{store("friendCodesV27",list.filter(x=>x!==code));renderFriends()};row.append(label,copy,remove);root.append(row)}}
 $("friendsBtn").onclick=()=>{page("friends");renderFriends()};$("addFriend").onclick=()=>{const code=$("friendCode").value.trim();if(!/^[a-f0-9]{32}-[a-f0-9]{32}-[1-9][0-9]?$/.test(code)){alert("Enter a valid private room code.");return}const list=loadStored("friendCodesV27",[]);if(!list.includes(code)&&list.length<50)store("friendCodesV27",[...list,code]);$("friendCode").value="";renderFriends()};
-</script>
-</body>
-</html>
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Kcreator! V3.0</title>
-<style>
-:root{color-scheme:dark;font:16px system-ui,-apple-system,sans-serif;--glass:rgba(255,255,255,.10);--line:rgba(255,255,255,.19);--orange:#ffad72;--blue:#79b7fe}
-*{box-sizing:border-box}body{margin:0;min-height:100dvh;height:100dvh;display:flex;flex-direction:column;overflow:hidden;color:#f7faff;background:radial-gradient(ellipse at 5% 5%,#265f9a,transparent 57%),radial-gradient(ellipse at 100% 100%,#8c4d36,transparent 60%),#101d32}
-button,input,select{font:inherit}button{border:1px solid var(--line);border-radius:13px;min-height:42px;padding:9px 15px;color:inherit;background:var(--glass);cursor:pointer;touch-action:manipulation}button:hover{background:#ffffff25}button:active{transform:scale(.98)}button:disabled{opacity:.45;cursor:default}.primary{background:#d5e8ff;color:#122b4d;border-color:#e6f0ff;font-weight:750}.accent{background:#ffae74;color:#2d1d17;font-weight:700;border-color:#ffe0c9}input,select{color:inherit;background:#131e32b0;border:1px solid var(--line);border-radius:12px;padding:11px;min-width:0;max-width:100%}input::placeholder{color:#adc0ce}input[type=color]{width:45px;height:43px;padding:5px}select{max-width:145px}header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px max(16px,env(safe-area-inset-left));background:#101a2b55;border-bottom:1px solid var(--line);backdrop-filter:blur(20px);z-index:2}.brand{font-size:22px;letter-spacing:-1px;font-weight:850}.brand small{font-size:11px;color:var(--blue);letter-spacing:0;font-weight:700;margin-left:5px}#account{display:flex;gap:4px;align-items:center}main{flex:1;min-height:0;display:flex;flex-direction:column}.page{flex:1;min-height:0;overflow-y:auto;padding:24px;max-width:980px;width:100%;margin:auto}[hidden]{display:none!important}h1,h2,p{margin:0 0 12px}h1{font-size:clamp(36px,7vw,66px);letter-spacing:-.06em;line-height:1.02}h2{font-size:26px;letter-spacing:-.04em}.sub{color:#cad9e9;line-height:1.5}.hero{padding:40px 0 24px}.home-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.home-card{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;padding:19px;min-height:110px;border-radius:20px;background:linear-gradient(140deg,#ffffff1c,#ffffff08);border:1px solid var(--line)}.home-card strong{font-size:21px}.home-card small{color:#cbdaeb;font-weight:400}.home-card.primary{background:#d8eaff;color:#153d67}.home-card.primary small{color:#355574}.home-card.accent{background:#f5a66b;color:#37271e}.home-card.accent small{color:#5c3f2c}.card{padding:17px;margin:12px 0;border:1px solid var(--line);background:var(--glass);border-radius:20px}.card h3{margin:0 0 6px}.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.stack{display:grid;gap:12px}.field{display:grid;gap:6px}.field>span{font-size:13px;color:#c6d6e7}footer{text-align:center;font-size:11px;color:#b7c8d9;padding:8px 12px max(8px,env(safe-area-inset-bottom))}#editor{display:flex;flex-direction:column;max-width:none;padding:0;overflow:hidden}#toolbox{display:flex;align-items:center;flex-wrap:wrap;gap:6px;padding:8px 12px;border-bottom:1px solid var(--line);background:#12223765}#toolbox button{min-height:37px;padding:7px 11px;font-size:13px}#toolbox input,#toolbox select{height:37px;padding:5px;font-size:13px}#world{flex:1;min-height:0;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 18%,#76a4d64c,transparent 70%)}canvas{width:100%;height:100%;display:block;touch-action:none}#hud{position:absolute;left:12px;top:12px;right:12px;display:flex;gap:7px;flex-wrap:wrap;pointer-events:none;font-size:12px}.chip{border:1px solid var(--line);background:#13213ab7;border-radius:10px;padding:7px 10px;backdrop-filter:blur(10px)}#controls{position:absolute;left:20px;right:20px;bottom:20px;display:flex;align-items:flex-end;justify-content:space-between;pointer-events:none}#joystick{width:112px;height:112px;position:relative;border:1px solid #ffffff80;background:#0b1a3270;border-radius:50%;touch-action:none;pointer-events:auto;box-shadow:inset 0 0 25px #0003}#stick{position:absolute;inset:33px;background:#d5eaffc7;border-radius:50%;pointer-events:none;box-shadow:0 5px 10px #0004}#jump{width:80px;height:80px;border-radius:50%;font-weight:800;pointer-events:auto;touch-action:none;background:#ffba83eb;color:#30291e;box-shadow:0 5px 20px #0004}#status{min-height:35px;padding:8px 12px;text-align:center;font-size:13px;background:#101b2b6b;color:#cfe2f6}#onlineStatus,#accountStatus{font-size:13px;color:#c9d9e8}#setup{max-width:680px}.link-field{width:100%}.muted{color:#bdcce0;font-size:13px;line-height:1.5}#toolbox .edit-only[hidden]{display:none!important}
-@media(max-width:500px){.page{padding:16px}.home-grid{gap:8px}.home-card{min-height:105px;padding:14px}.home-card strong{font-size:18px}header{padding:9px 12px}#account button{min-height:32px;padding:5px 8px;font-size:12px}#toolbox{gap:4px;padding:6px}#toolbox button{min-height:32px;padding:6px 8px;font-size:12px}.hero{padding-top:24px}#controls{left:12px;right:12px;bottom:12px}}
-</style>
-</head>
-<body>
-<header><div class="brand">Kcreator! <small>V3.0</small></div><span id="ownerBadge" hidden style="color:#8ed4ff">khalidkh ✓</span><div id="account"><button id="accountButton">Account</button></div></header>
-<main>
-<section class="page" id="home">
-  <div class="hero"><h1>Make your<br>own world.</h1><p class="sub">Build a 3D Obby, play it, or invite friends.</p></div>
-  <div class="home-grid">
-    <button class="home-card primary" id="createBtn"><strong>Create</strong><small>Build and edit platforms</small></button>
-    <button class="home-card accent" id="multiBtn"><strong>Play</strong><small>Find games and join friends</small></button>
-    <button class="home-card" id="friendsBtn"><strong>Friends</strong><small>Save private room codes</small></button><button class="home-card" id="feedbackBtn"><strong>Feedback</strong><small>Report bugs or suggest features</small></button><button class="home-card" id="inboxBtn" hidden><strong>Owner Inbox</strong><small>Private feedback</small></button><button class="home-card" id="libraryBtn"><strong>My Games</strong><small>Open local projects</small></button>
-  </div>
-</section>
-<section class="page" id="editor" hidden>
- <div id="toolbox">
-  <button id="homeBtn">Home</button><button class="primary" id="playBtn">Play</button><button id="stopBtn" hidden>Stop</button><button class="accent" id="onlineBtn">Play Online</button><button id="inviteBtn" hidden>Room Code</button>
-  <button class="edit-only" id="addBtn">+ Platform</button><button class="edit-only" id="deleteBtn">Delete</button>
-  <button class="edit-only" data-axis="x" data-d="1">X+</button><button class="edit-only" data-axis="x" data-d="-1">X−</button>
-  <button class="edit-only" data-axis="z" data-d="1">Z+</button><button class="edit-only" data-axis="z" data-d="-1">Z−</button>
-  <button class="edit-only" data-axis="y" data-d=".35">Raise</button><button class="edit-only" data-axis="y" data-d="-.35">Lower</button>
-  <select class="edit-only" id="blockType" aria-label="Platform type"><option value="normal">Platform</option><option value="checkpoint">Checkpoint</option><option value="finish">Finish</option></select>
-  <input class="edit-only" id="blockColor" type="color" value="#468fea" aria-label="Platform color">
-  <button class="edit-only" id="saveBtn">Save</button><button class="edit-only" id="publishBtn">Publish</button>
-  <button id="rotateBtn">Rotate</button><button id="resetBtn">Reset camera</button><button id="zoomPlus">Zoom +</button><button id="zoomMinus">Zoom −</button>
- </div>
- <div id="world"><canvas id="canvas" aria-label="3D game world"></canvas>
-  <div id="hud"><span class="chip" id="modeBadge">EDIT MODE</span><span class="chip" id="countBadge" hidden></span><span class="chip" id="rotationBadge" hidden></span></div>
-  <div id="controls" hidden><div id="joystick" aria-label="Movement joystick"><div id="stick"></div></div><button id="jump">Jump</button></div>
- </div>
- <div id="status" role="status">Tap a platform to edit. Drag to rotate.</div>
-</section>
-<section class="page" id="setup" hidden>
- <button class="backBtn">Back</button><h2 style="margin-top:20px">Multiplayer</h2>
- <p class="sub">Up to 20 players per server. No chat or real names.</p>
- <div class="card stack">
-   <div class="field"><span>Server address (set once by the developer)</span><input id="serverAddress" placeholder="https://your-multiplayer-server.example" autocomplete="off" spellcheck="false"></div>
-   <p class="muted">A deployed WebSocket server is required for online play. Local testing can use localhost:1999.</p>
-   <button class="accent" id="hostBtn">Host private room</button>
-   <div class="field"><span>Enter a friend's room code (for the same game), or invite link</span><input id="joinLink" placeholder="Room code or invite link" autocomplete="off" spellcheck="false"></div>
-   <button id="joinBtn">Join room</button><p id="onlineStatus" role="status"></p>
- </div>
-</section>
-<section class="page" id="explore" hidden><div class="row" style="justify-content:space-between"><button class="backBtn">Back</button><button class="accent" id="cornerCode">Join Code</button></div><h2 style="margin-top:20px">Games</h2><p class="sub">Choose a game or join a private room with a friend.</p><input id="search" placeholder="Search games"><div id="games"></div></section>
-<section class="page" id="library" hidden><button class="backBtn">Back</button><h2 style="margin-top:20px">My Games</h2><div id="saved"></div></section>
-<section class="page" id="publish" hidden><button id="publishBack">Back</button><h2 style="margin-top:20px">Share your game</h2><p class="sub">Create a link to your Obby. Send it only to someone you know.</p><div class="card stack"><input id="gameName" maxlength="40" placeholder="Game name"><button id="makeLink" class="primary">Create share link</button><input id="shareLink" class="link-field" readonly placeholder="Share link"><button id="copyShare">Copy link</button><p id="shareStatus" role="status"></p></div></section>
-<section class="page" id="feedback" hidden><button class="backBtn">Back</button><h2>Feedback</h2><div class="card stack"><select id="feedbackKind"><option>Bug: Controls</option><option>Bug: Login</option><option>Bug: Multiplayer</option><option>Suggestion: More levels</option><option>Suggestion: More blocks</option><option>Suggestion: Better graphics</option><option>Feature Request</option><option>Performance Issues</option><option>Others</option></select><label for="feedbackText">Describe your game feedback (no personal information)</label><textarea id="feedbackText" maxlength="400" rows="5" placeholder="Describe a bug or suggest a feature"></textarea><button id="sendFeedback">Send feedback</button><p id="feedbackStatus" role="status"></p></div></section><section class="page" id="inbox" hidden><button class="backBtn">Back</button><h2>Owner Inbox</h2><p id="inboxStatus"></p><div id="inboxItems"></div></section><section class="page" id="friends" hidden><button class="backBtn">Back</button><h2>Friends</h2><p>Save room codes from friends you know. Codes are stored on this device only.</p><input id="friendCode" placeholder="Private room code" maxlength="80"><button id="addFriend">Add friend code</button><div id="friendList"></div></section></main>
-<footer>&copy; 2026 KH Games</footer>
-<script>
-"use strict";
-// Change this once to the real deployed server URL before publishing to GitHub Pages.
-const DEFAULT_SERVER = "";
-const CLERK_FRONTEND = "https://alive-marmot-8665.clerk.accounts.dev";
-const CLERK_PUBLIC_KEY = "pk_test_YWxpdmUtbWFybW90LTg2NjUuY2xlcmsuYWNjb3VudHMuZGV2JA";
-const $=id=>document.getElementById(id), canvas=$("canvas"), ctx=canvas.getContext("2d");
-const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
-const lerp=(a,b,t)=>a+(b-a)*t;
-const wrap=a=>Math.atan2(Math.sin(a),Math.cos(a));
-const colors={normal:"#468fea",checkpoint:"#47d9a0",finish:"#ffc95c"};
-const LIMIT=20,MAX_BLOCKS=150;
-function starter(){return Array.from({length:12},(_,i)=>({x:Math.sin(i)*.7,y:Math.floor(i/4)*.35,z:i*2.65,type:i===11?"finish":i===5?"checkpoint":"normal",color:i===11?colors.finish:i===5?colors.checkpoint:colors.normal}));}
-function loadStored(k,fallback){try{return JSON.parse(localStorage.getItem(k)||"null")??fallback}catch{return fallback}}
-function store(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}}
-function normalizedWorld(data){if(!Array.isArray(data)||!data.length||data.length>MAX_BLOCKS)throw Error("Invalid game");return data.map(b=>{if(!b||![b.x,b.y,b.z].every(v=>typeof v==="number"&&Number.isFinite(v)&&Math.abs(v)<=900))throw Error("Invalid platform");return{x:b.x,y:b.y,z:b.z,type:Object.hasOwn(colors,b.type)?b.type:"normal",color:/^#[0-9a-f]{6}$/i.test(b.color)?b.color:colors.normal};});}
-let blocks=starter(), selected=0, playing=false, finished=false, mode="solo", checkpoint=0, grounded=false;
-let player={x:0,y:0,z:0,rotation:0,v:0,moving:false,walk:0,name:"You"};
-let camera={x:0,y:0,z:0,angle:.22,pitch:.53,zoom:1}, joystickX=0,joystickZ=0, inputKeys=new Set(),faces=[],cssW=1,cssH=1;
-let activePage="home",currentName="Starter Obby",setupFrom="home";
-function page(id){activePage=id;document.querySelectorAll(".page").forEach(el=>el.hidden=el.id!==id);}
-function say(t){$("status").textContent=t}
-function setupSay(t){$("onlineStatus").textContent=t}
-function choose(i){selected=clamp(i,0,blocks.length-1);const b=blocks[selected];$("blockType").value=b.type;$("blockColor").value=b.color;say("Platform "+(selected+1)+" selected");}
-function useWorld(data,name="My Obby"){blocks=normalizedWorld(data);currentName=String(name).slice(0,40);choose(0);resetCamera();}
-function resetCamera(){camera.angle=.22;camera.pitch=.53;camera.zoom=1;}
-function respawn(){const b=blocks[checkpoint]||blocks[0];Object.assign(player,{x:b.x,y:b.y,z:b.z,v:0,rotation:0,moving:false,walk:0});grounded=true;camera.x=player.x;camera.y=player.y;camera.z=player.z;}
-function syncControls(){ $("controls").hidden=!playing;$("playBtn").hidden=playing;$("stopBtn").hidden=!playing;$("onlineBtn").hidden=playing;$("inviteBtn").hidden=!(playing&&mode==="online"&&network.connected);document.querySelectorAll(".edit-only").forEach(el=>el.hidden=playing);$("modeBadge").textContent=playing?(mode==="online"?"MULTIPLAYER":"SOLO PLAY"):"EDIT MODE";$("countBadge").hidden=!(playing&&mode==="online");$("rotationBadge").hidden=!playing;}
-function beginPlay(nextMode="solo"){mode=nextMode;playing=true;finished=false;checkpoint=0;player.name=nextMode==="online"?network.name:"You";respawn();page("editor");syncControls();say("Reach the gold platform!");}
-function stopPlay(){disconnect();playing=false;finished=false;mode="solo";resetJoy();inputKeys.clear();syncControls();say("Tap a platform to edit. Drag to rotate.");}
-function home(){stopPlay();page("home")}
-function editor(){stopPlay();page("editor")}
-$("createBtn").onclick=editor;$("homeBtn").onclick=home;$("playBtn").onclick=()=>{disconnect();beginPlay("solo")};$("stopBtn").onclick=stopPlay;
-$("addBtn").onclick=()=>{if(playing||blocks.length>=MAX_BLOCKS)return;const b=blocks.at(-1);blocks.push({x:b.x,y:b.y,z:clamp(b.z+2.65,-900,900),type:"normal",color:colors.normal});choose(blocks.length-1)};
-$("deleteBtn").onclick=()=>{if(!playing&&blocks.length>1){blocks.splice(selected,1);choose(Math.min(selected,blocks.length-1));}};
-document.querySelectorAll("[data-axis]").forEach(b=>b.onclick=()=>{if(!playing){const axis=b.dataset.axis;blocks[selected][axis]=clamp(blocks[selected][axis]+Number(b.dataset.d),-900,900)}});
-$("blockType").onchange=e=>{if(!playing){blocks[selected].type=e.target.value;blocks[selected].color=colors[e.target.value];$("blockColor").value=blocks[selected].color;}};
-$("blockColor").oninput=e=>{if(!playing)blocks[selected].color=e.target.value};
-$("rotateBtn").onclick=()=>camera.angle=wrap(camera.angle+.4);$("resetBtn").onclick=resetCamera;
-$("zoomPlus").onclick=()=>camera.zoom=clamp(camera.zoom*1.2,.35,3);$("zoomMinus").onclick=()=>camera.zoom=clamp(camera.zoom/1.2,.35,3);
-function resetJoy(){joystickX=joystickZ=0;$("stick").style.transform="translate(0,0)"}
-const joy=$("joystick");
-function moveJoy(e){const r=joy.getBoundingClientRect(),x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height/2,scale=Math.min(1,34/(Math.hypot(x,y)||1));joystickX=x*scale/34;joystickZ=-y*scale/34;$("stick").style.transform="translate("+x*scale+"px,"+y*scale+"px)";}
-joy.onpointerdown=e=>{e.preventDefault();joy.setPointerCapture(e.pointerId);moveJoy(e)};joy.onpointermove=e=>{if(joy.hasPointerCapture(e.pointerId))moveJoy(e)};joy.onpointerup=joy.onpointercancel=joy.onlostpointercapture=resetJoy;
-function jump(){if(playing&&grounded){player.v=7.8;grounded=false}}
-$("jump").onpointerdown=e=>{e.preventDefault();jump()};
-window.addEventListener("keydown",e=>{if(!playing||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;const k=e.key.toLowerCase();if(["arrowleft","arrowright","arrowup","arrowdown","w","a","s","d"," "].includes(k)){e.preventDefault();inputKeys.add(k);if(k===" "&&!e.repeat)jump();}});
-window.addEventListener("keyup",e=>inputKeys.delete(e.key.toLowerCase()));window.addEventListener("blur",()=>{inputKeys.clear();resetJoy()});
-let pointerMap=new Map(),dragged=false,start={x:0,y:0};
-function pinchDistance(){const p=[...pointerMap.values()];return p.length===2?Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y):0;}
-canvas.onpointerdown=e=>{e.preventDefault();if(!pointerMap.size){dragged=false;start={x:e.clientX,y:e.clientY};}else dragged=true;canvas.setPointerCapture(e.pointerId);pointerMap.set(e.pointerId,{x:e.clientX,y:e.clientY});};
-canvas.onpointermove=e=>{if(!pointerMap.has(e.pointerId))return;const old=pointerMap.get(e.pointerId),before=pinchDistance();pointerMap.set(e.pointerId,{x:e.clientX,y:e.clientY});if(pointerMap.size===1){if(Math.hypot(e.clientX-start.x,e.clientY-start.y)>4)dragged=true;if(dragged){camera.angle=wrap(camera.angle+(e.clientX-old.x)*.012);camera.pitch=clamp(camera.pitch+(e.clientY-old.y)*.006,.15,1.2)}}else if(before){dragged=true;camera.zoom=clamp(camera.zoom*pinchDistance()/before,.35,3);}};
-canvas.onpointerup=e=>{pointerMap.delete(e.pointerId);if(!dragged&&!playing&&!pointerMap.size){const r=canvas.getBoundingClientRect();for(let i=faces.length-1;i>=0;i--){const f=faces[i];if(f.kind==="box"){path(f.points);if(ctx.isPointInPath((e.clientX-r.left)*devicePixelRatio,(e.clientY-r.top)*devicePixelRatio)){choose(f.id);break}}}}};
-canvas.onpointercancel=canvas.onlostpointercapture=e=>{pointerMap.delete(e.pointerId)};canvas.onwheel=e=>{e.preventDefault();camera.zoom=clamp(camera.zoom*Math.exp(-e.deltaY*.001),.35,3)};
-function editorBounds(){const xs=blocks.map(b=>b.x),zs=blocks.map(b=>b.z),ys=blocks.map(b=>b.y);const range=Math.max(5,Math.max(...xs)-Math.min(...xs)+4,Math.max(...zs)-Math.min(...zs)+4,Math.max(...ys)-Math.min(...ys)+4);return {x:(Math.max(...xs)+Math.min(...xs))/2,z:(Math.max(...zs)+Math.min(...zs))/2,y:(Math.max(...ys)+Math.min(...ys))/2,range};}
-let view={x:0,y:0,z:0,s:40};
-function project(x,y,z){x-=view.x;y-=view.y;z-=view.z;const a=x*Math.cos(camera.angle)-z*Math.sin(camera.angle),b=x*Math.sin(camera.angle)+z*Math.cos(camera.angle);return [cssW/2+a*view.s,cssH*(playing?.57:.5)-(b*Math.sin(camera.pitch)+y*Math.cos(camera.pitch))*view.s,b*Math.cos(camera.pitch)-y*Math.sin(camera.pitch)];}
-function box(b,id){const points=[[-1,0,-1],[1,0,-1],[1,0,1],[-1,0,1],[-1,1,-1],[1,1,-1],[1,1,1],[-1,1,1]].map(v=>project(b.x+v[0]*1.1,b.y-.32+v[1]*.32,b.z+v[2]*1.1));[[4,5,6,7],[0,1,5,4],[1,2,6,5],[2,3,7,6],[3,0,4,7]].forEach((indices,i)=>{const pts=indices.map(j=>points[j]);faces.push({kind:"box",id,points:pts,color:b.color,shade:i?(.12+(i%3)*.09):0,depth:pts.reduce((a,p)=>a+p[2],0)/4})});}
-function path(points){ctx.beginPath();points.forEach((pt,i)=>i?ctx.lineTo(pt[0],pt[1]):ctx.moveTo(pt[0],pt[1]));ctx.closePath();}
-function ellipse(q,w,h,color,light=true){const rx=Math.max(1,w*view.s/2),ry=Math.max(1,h*view.s/2);ctx.beginPath();ctx.ellipse(q[0],q[1],rx,ry,0,0,Math.PI*2);if(light){const grad=ctx.createRadialGradient(q[0]-rx*.33,q[1]-ry*.32,0,q[0],q[1],Math.max(rx,ry));grad.addColorStop(0,color);grad.addColorStop(.72,color);grad.addColorStop(1,"#172337");ctx.fillStyle=grad;}else ctx.fillStyle=color;ctx.fill();}
-function avatar(a,remote=false){const center=project(a.x,a.y,a.z);faces.push({kind:"avatar",a,remote,depth:center[2]-.35});}
-function drawAvatar(a,remote){const parts=[],rot=a.rotation,walk=a.walk||0,swing=a.moving?Math.sin(walk)*.16:0,bob=a.moving?Math.abs(Math.sin(walk))*.035:0;
- function part(x,y,z,w,h,color,lit=true){const rx=x*Math.cos(rot)+z*Math.sin(rot),rz=-x*Math.sin(rot)+z*Math.cos(rot);const q=project(a.x+rx,a.y+y+bob,a.z+rz);parts.push({q,w,h,color,lit});}
- part(-.17,.11,swing,.29,.19,"#ff9b3d");part(.17,.11,-swing,.29,.19,"#ff9b3d");part(-.16,.34,swing,.24,.42,"#253750");part(.16,.34,-swing,.24,.42,"#253750");
- part(0,.79,0,.66,.65,remote?"#61d7b0":"#338fff");
- part(-.4,.76,-swing,.23,.51,"#ffd6ad");part(.4,.76,swing,.23,.51,"#ffd6ad");
- part(0,1.10,0,.25,.26,"#ffd6ad");part(0,1.40,0,.69,.69,"#ffd6ad");part(0,1.67,0,.63,.22,"#4b3024");
- // The front of the head faces the direction of movement, not the camera.
- if(Math.cos(rot-camera.angle)<-.15){part(-.13,1.44,.31,.065,.105,"#172337",false);part(.13,1.44,.31,.065,.105,"#172337",false);part(0,1.29,.32,.14,.045,"#975c45",false);}
- parts.sort((a,b)=>b.q[2]-a.q[2]);parts.forEach(p=>ellipse(p.q,p.w,p.h,p.color,p.lit));
 }
-function drawNametags(avatars){
- const taken=[];
- for(const [a,remote] of avatars){
-  const q=project(a.x,a.y+2.02,a.z), label=String(a.name||"Player").slice(0,14);
-  if(q[0]<-30||q[0]>cssW+30||q[1]<-30||q[1]>cssH+30)continue;
-  ctx.font="600 12px system-ui";ctx.textAlign="center";ctx.textBaseline="middle";
-  const w=ctx.measureText(label).width+18,h=22;
-  let x=clamp(q[0],w/2+3,cssW-w/2-3),y=clamp(q[1],h/2+3,cssH-h/2-3);
-  const overlaps=(x,y)=>taken.some(t=>Math.abs(t.x-x)<(t.w+w)/2+3&&Math.abs(t.y-y)<h+3);
-  const preferred=[0,-25,25,-50,50,-75,75,-100,100];
-  let found=false;
-  for(const dy of preferred){for(const dx of [0,-w-5,w+5]){const nx=clamp(x+dx,w/2+3,cssW-w/2-3),ny=clamp(y+dy,h/2+3,cssH-h/2-3);if(!overlaps(nx,ny)){x=nx;y=ny;found=true;break;}}if(found)break;}
-  taken.push({x,y,w});
-  if(Math.hypot(x-q[0],y-q[1])>12){ctx.strokeStyle="#c9e7ff88";ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(q[0],q[1]);ctx.lineTo(x,y);ctx.stroke();}
-  ctx.fillStyle="#101b2ce8";ctx.beginPath();ctx.roundRect(x-w/2,y-h/2,w,h,7);ctx.fill();
-  ctx.fillStyle=remote?"#b6ffe4":"#fff";ctx.fillText(label,x,y);
- }
-}
-function draw(){if(activePage!=="editor")return;cssW=canvas.clientWidth;cssH=canvas.clientHeight;if(!cssW||!cssH)return;const d=devicePixelRatio||1;if(canvas.width!==Math.round(cssW*d)||canvas.height!==Math.round(cssH*d)){canvas.width=Math.round(cssW*d);canvas.height=Math.round(cssH*d);}ctx.setTransform(d,0,0,d,0,0);ctx.clearRect(0,0,cssW,cssH);
- if(playing){view={x:camera.x,y:camera.y,z:camera.z,s:Math.min(62,Math.min(cssW,cssH)/6.7)*camera.zoom};}else{const b=editorBounds();view={x:b.x,y:b.y,z:b.z,s:Math.min(cssW,cssH)*.95/b.range*camera.zoom};}
- // Soft reference grid makes the 3D camera orientation visible.
- const grid=Math.min(36,Math.max(10,Math.ceil(playing?12:editorBounds().range)));const ox=Math.floor(view.x),oz=Math.floor(view.z);
- ctx.strokeStyle="#b9d9ff15";ctx.lineWidth=1;for(let i=-grid;i<=grid;i+=2){for(const pair of [[project(ox+i,-.6,oz-grid),project(ox+i,-.6,oz+grid)],[project(ox-grid,-.6,oz+i),project(ox+grid,-.6,oz+i)]]){ctx.beginPath();ctx.moveTo(pair[0][0],pair[0][1]);ctx.lineTo(pair[1][0],pair[1][1]);ctx.stroke();}}
- faces=[];blocks.forEach(box);const avatars=[];if(playing){avatars.push([player,false]);for(const r of network.peers.values())if(r.motion)avatars.push([r.motion,true]);avatars.forEach(([a,r])=>avatar(a,r));}
- faces.sort((a,b)=>b.depth-a.depth);for(const f of faces){if(f.kind==="avatar"){drawAvatar(f.a,f.remote);continue;}path(f.points);ctx.fillStyle=f.color;ctx.fill();if(f.shade){ctx.fillStyle="rgba(6,20,42,"+f.shade+")";ctx.fill()}ctx.strokeStyle=!playing&&f.id===selected?"#fafcff":"#162b4670";ctx.lineWidth=!playing&&f.id===selected?2:1;ctx.stroke();}
- drawNametags(avatars);
-}
-function physics(dt){let ix=joystickX+(inputKeys.has("d")||inputKeys.has("arrowright")?1:0)-(inputKeys.has("a")||inputKeys.has("arrowleft")?1:0),iz=joystickZ+(inputKeys.has("w")||inputKeys.has("arrowup")?1:0)-(inputKeys.has("s")||inputKeys.has("arrowdown")?1:0);const mag=Math.max(1,Math.hypot(ix,iz));ix/=mag;iz/=mag;const mx=ix*Math.cos(camera.angle)+iz*Math.sin(camera.angle),mz=-ix*Math.sin(camera.angle)+iz*Math.cos(camera.angle);
- player.moving=Math.hypot(mx,mz)>.08;if(player.moving){player.x+=mx*4.4*dt;player.z+=mz*4.4*dt;const target=Math.atan2(mx,mz);player.rotation=wrap(player.rotation+wrap(target-player.rotation)*Math.min(1,dt*15));player.walk+=dt*13;}
- const old=player.y;player.v-=17*dt;player.y+=player.v*dt;grounded=false;let landing=-1;
- for(let i=0;i<blocks.length;i++){const b=blocks[i];if(Math.abs(player.x-b.x)<1.17&&Math.abs(player.z-b.z)<1.17&&old>=b.y-.02&&player.y<=b.y&&player.v<=0&&(landing<0||b.y>blocks[landing].y))landing=i;}
- if(landing>=0){const b=blocks[landing];player.y=b.y;player.v=0;grounded=true;if(b.type==="checkpoint"&&checkpoint!==landing){checkpoint=landing;say("Checkpoint saved!")}if(b.type==="finish"&&!finished){finished=true;say("OBBY COMPLETED!")}}
- if(player.y<Math.min(...blocks.map(b=>b.y))-7||Math.abs(player.x)>950||Math.abs(player.z)>950){respawn();say("Respawned!")}
- camera.x=lerp(camera.x,player.x,Math.min(1,dt*10));camera.y=lerp(camera.y,player.y,Math.min(1,dt*7));camera.z=lerp(camera.z,player.z,Math.min(1,dt*10));
- $("rotationBadge").textContent="Rotation "+((Math.round(player.rotation*180/Math.PI)+360)%360)+"°";
-}
-// Real WebSocket multiplayer. Each server enforces the 20-player cap.
-let network={socket:null,connected:false,selfId:"",name:"",peers:new Map(),room:"",fingerprint:"",shard:1,count:0,lastSend:0,attempt:0,invite:"",host:""};
-function updateCount(n){network.count=clamp(Number(n)||0,0,LIMIT);$("countBadge").textContent="Server "+network.shard+" · "+network.count+"/"+LIMIT+" players";}
-function disconnect(){network.attempt++;const s=network.socket;network.socket=null;network.connected=false;if(s)try{s.close()}catch{};network.peers.clear();network.count=0;network.selfId="";syncControls();}
-function endpoint(value){const u=new URL(value.includes("://")?value:"https://"+value);const local=["localhost","127.0.0.1"].includes(u.hostname);if(u.username||u.password||u.search||u.hash||u.pathname!=="/"||(!local&&(u.protocol!=="https:"))||(local&&!["http:","https:"].includes(u.protocol)))throw Error("Use your HTTPS multiplayer server address");return u.origin;}
-function encodeGame(game){return location.href.split("#")[0]+"#game="+encodeURIComponent(JSON.stringify(game))}
-function decodeHash(hash){if(hash.length>75000)throw Error("Link too long");if(!hash.startsWith("#game=")&&!hash.startsWith("#room="))throw Error("Not a Kcreator! link");const v=JSON.parse(decodeURIComponent(hash.slice(6)));return {room:hash.startsWith("#room=")?v.room:null,name:String(v.name||"My Obby").slice(0,40),blocks:normalizedWorld(v.blocks)};}
-function randomRoom(){return Array.from(crypto.getRandomValues(new Uint8Array(16)),n=>n.toString(16).padStart(2,"0")).join("");}
-async function fingerprint(world){const buffer=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(JSON.stringify(world)));return Array.from(new Uint8Array(buffer).slice(0,16),n=>n.toString(16).padStart(2,"0")).join("");}
-function inviteLink(){return location.href.split("#")[0]+"#room="+encodeURIComponent(JSON.stringify({name:currentName,blocks,room:network.room}));}
-function setup(from){setupFrom=from;$("serverAddress").value=loadStored("kcreatorServerV25",DEFAULT_SERVER)||DEFAULT_SERVER;setupSay("");page("setup");}
-$("multiBtn").onclick=()=>{stopPlay();page("explore");renderExplore()};$("cornerCode").onclick=()=>{useWorld(starter(),"Starter Obby");setup("explore");$("joinLink").focus()};$("onlineBtn").onclick=()=>instantJoin();
-document.querySelectorAll(".backBtn").forEach(b=>b.onclick=()=>{if(activePage==="setup"){disconnect();page(setupFrom)}else home()});
-async function instantJoin(){
- setup("editor");
- if(!$("serverAddress").value.trim()){setupSay("Online server not configured yet. Enter the server address once.");return;}
- try{const code=await fingerprint(normalizedWorld(blocks));await startOnline(code,blocks,currentName);}catch(e){setupSay("Could not join online.");}
-}
-async function startOnline(code,world,name){disconnect();let host;
- try{const value=$("serverAddress").value.trim();if(!value)throw Error("Enter the deployed server address first.");host=endpoint(value);if(!/^[a-f0-9]{32}$/.test(code))throw Error("Invalid invite code");useWorld(world,name);network.room=code;network.host=host;store("kcreatorServerV25",host);setupSay("Connecting…");const attempt=network.attempt;network.fingerprint=await fingerprint(blocks);if(attempt!==network.attempt)return;network.invite=inviteLink();connectShard(1,attempt);}
- catch(e){setupSay(e.message||"Could not open room.");}
-}
-$("hostBtn").onclick=()=>startOnline(randomRoom(),blocks,currentName);
-$("joinBtn").onclick=()=>{try{const value=$("joinLink").value.trim();if(/^[a-f0-9]{32}$/i.test(value)){startOnline(value.toLowerCase(),blocks,currentName);return;}const link=new URL(value);if(link.origin!==location.origin||link.pathname!==location.pathname)throw Error("Use an invite from this Kcreator! website.");const game=decodeHash(link.hash);if(!game.room)throw Error("This is a solo game link.");startOnline(game.room,game.blocks,game.name);}catch(e){setupSay(e.message||"Invalid invite link");}};
-function connectShard(shard,attempt){if(attempt!==network.attempt)return;if(shard>50){setupSay("All servers are busy. Try again.");return;}network.shard=shard;network.peers.clear();network.connected=false;const host=new URL(network.host);host.protocol=host.protocol==="https:"?"wss:":"ws:";host.pathname="/rooms/"+network.room+"-"+network.fingerprint+"-"+shard;const socket=new WebSocket(host);network.socket=socket;let accepted=false,full=false;const timeout=setTimeout(()=>{if(!accepted&&!full&&network.socket===socket){setupSay("Server did not respond. Check its address and deployment.");socket.close();}},7000);
- socket.onmessage=e=>{if(network.socket!==socket||attempt!==network.attempt)return;let m;try{m=JSON.parse(e.data)}catch{return;}if(m.type==="full"){full=true;clearTimeout(timeout);setupSay("Server "+shard+" full — trying "+(shard+1));socket.close();connectShard(shard+1,attempt);return;}
- if(m.type==="welcome"){accepted=true;clearTimeout(timeout);network.connected=true;network.selfId=m.selfId;network.name=m.name;network.peers.clear();for(const p of m.players||[])receivePlayer(p);updateCount(m.count);beginPlay("online");network.lastSend=0;syncControls();if(window.Clerk?.isSignedIn)window.Clerk.session.getToken().then(token=>{if(socket.readyState===1)socket.send(JSON.stringify({type:"identity",token}));}).catch(()=>{});say("Online! Tap Room Code to copy your room code.");return;}
- if(m.type==="identity"){network.name=m.name;return;}
- if(m.type==="joined"){receivePlayer(m.player);updateCount(m.count);}
- if(m.type==="motion")receivePlayer(m.player);
- if(m.type==="left"){network.peers.delete(m.id);updateCount(m.count);}
- if(m.type==="error")setupSay(String(m.message||"Server error"));
- };
- socket.onerror=()=>{if(!accepted&&!full&&network.socket===socket)setupSay("Connection failed. Check that the server is deployed.");};
- socket.onclose=()=>{clearTimeout(timeout);if(network.socket!==socket||attempt!==network.attempt||full)return;network.connected=false;network.peers.clear();network.socket=null;updateCount(0);if(accepted){playing=false;mode="solo";syncControls();say("Disconnected. Tap Play Online to join again.");page("editor");}else setupSay("Couldn't join. Check the server address.");};
-}
-function receivePlayer(remote){if(!remote||remote.id===network.selfId||typeof remote.id!=="string"||! /^(Player \d{2}|khalidkh)$/.test(remote.name))return;if(!remote.motion)return;const m=remote.motion;if(![m.x,m.y,m.z,m.rotation].every(Number.isFinite)||[m.x,m.y,m.z].some(v=>Math.abs(v)>1000))return;const old=network.peers.get(remote.id);const target={x:m.x,y:m.y,z:m.z,rotation:m.rotation,moving:m.moving===true,name:remote.name};if(!old){network.peers.set(remote.id,{target,motion:{...target,walk:0}})}else old.target=target;}
-function networkTick(t,dt){if(network.connected&&network.socket?.readyState===WebSocket.OPEN&&t-network.lastSend>=100){network.lastSend=t;try{network.socket.send(JSON.stringify({type:"motion",x:player.x,y:player.y,z:player.z,rotation:player.rotation,moving:player.moving}))}catch{}}
- for(const p of network.peers.values()){const a=p.motion,b=p.target;if(!a||!b)continue;const speed=Math.min(1,dt*15);a.x=lerp(a.x,b.x,speed);a.y=lerp(a.y,b.y,speed);a.z=lerp(a.z,b.z,speed);a.rotation=wrap(a.rotation+wrap(b.rotation-a.rotation)*speed);a.moving=b.moving;if(a.moving)a.walk+=dt*13;}
-}
-async function copyText(value,status){if(!value)return;try{await navigator.clipboard.writeText(value);status("Copied!")}catch{const text=prompt("Copy this",value);if(text!==null)status("Invite link ready.");}}
-$("inviteBtn").onclick=()=>copyText(network.room,()=>say("Room code copied! Share with a friend using the same game."));
-let last=0;function loop(t){const dt=last?Math.min(.034,(t-last)/1000):.016;last=t;if(playing){physics(dt);networkTick(t,dt);}draw();requestAnimationFrame(loop)}requestAnimationFrame(loop);
-// Local saving, game cards and share links remain available.
-function savedGames(){const g=loadStored("kcreatorGames",[]);return Array.isArray(g)?g.filter(x=>x&&typeof x.name==="string"&&Array.isArray(x.blocks)):[];}
-$("saveBtn").onclick=()=>{const name=prompt("Name your game",currentName);if(!name)return;const games=savedGames();games.push({name:name.slice(0,40),blocks:normalizedWorld(blocks)});currentName=name.slice(0,40);say(store("kcreatorGames",games)?"Game saved!":"Save unavailable.")};
-function cards(target,games){const root=$(target);root.replaceChildren();if(!games.length){root.textContent="No games yet.";return;}for(const game of games){const item=document.createElement("div");item.className="card";const title=document.createElement("h3");title.textContent=game.name;const desc=document.createElement("p");desc.className="muted";desc.textContent=game.blocks.length+" platforms";const row=document.createElement("div");row.className="row";for(const [label,act] of [["Play",()=>{useWorld(game.blocks,game.name);beginPlay()}],["Edit",()=>{useWorld(game.blocks,game.name);editor()}],["Play Online",()=>{useWorld(game.blocks,game.name);instantJoin()} ]]){const b=document.createElement("button");b.textContent=label;b.onclick=()=>{try{act()}catch{alert("This game could not be loaded.");}};row.append(b);}item.append(title,desc,row);root.append(item);}}
-function renderExplore(){const query=$("search").value.toLowerCase();cards("games",[{name:"Starter Obby",blocks:starter()},...savedGames()].filter(g=>g.name.toLowerCase().includes(query)));}
-$("search").oninput=renderExplore;$("libraryBtn").onclick=()=>{stopPlay();page("library");cards("saved",savedGames())};
-$("publishBtn").onclick=()=>{$("gameName").value=currentName;$("shareLink").value="";$("shareStatus").textContent="";page("publish")};$("publishBack").onclick=()=>page("editor");$("makeLink").onclick=()=>{const name=$("gameName").value.trim();if(!name){$("shareStatus").textContent="Enter a game name.";return;}$("shareLink").value=encodeGame({name:name.slice(0,40),blocks:normalizedWorld(blocks)});$("shareStatus").textContent="Game link ready.";};$("copyShare").onclick=()=>copyText($("shareLink").value,t=>$("shareStatus").textContent=t);
-// Clerk Core 3: load only when Account is tapped so offline play does not require internet.
-let clerkLoading=false,clerkLoaded=false;
-function script(src,attrs={}){return new Promise((resolve,reject)=>{const s=document.createElement("script");s.src=src;s.crossOrigin="anonymous";for(const [k,v] of Object.entries(attrs))s.setAttribute(k,v);s.onload=resolve;s.onerror=()=>reject(Error("Login service unavailable"));document.head.append(s)});}
-async function openAccount(){if(clerkLoading||clerkLoaded)return;clerkLoading=true;const account=$("account");const button=$("accountButton");button.disabled=true;button.textContent="Connecting…";try{await script(CLERK_FRONTEND+"/npm/@clerk/ui@1/dist/ui.browser.js");await script(CLERK_FRONTEND+"/npm/@clerk/clerk-js@6/dist/clerk.browser.js",{"data-clerk-publishable-key":CLERK_PUBLIC_KEY});await window.Clerk.load({ui:{ClerkUI:window.__internal_ClerkUICtor}});clerkLoaded=true;let lastId=null;const update=()=>{const id=window.Clerk.isSignedIn?window.Clerk.user?.id:"guest";if(id===lastId)return;lastId=id;account.replaceChildren();if(window.Clerk.isSignedIn){const mount=document.createElement("div");account.append(mount);window.Clerk.mountUserButton(mount);refreshOwner();}else{$("inboxBtn").hidden=true;$("ownerBadge").hidden=true;const login=document.createElement("button"),signup=document.createElement("button");login.textContent="Log In";signup.textContent="Sign Up";login.onclick=()=>window.Clerk.openSignIn();signup.onclick=()=>window.Clerk.openSignUp();account.append(login,signup);}};update();window.Clerk.addListener(update);}catch{button.disabled=false;button.textContent="Retry account";}finally{clerkLoading=false;}}
-$("accountButton").onclick=openAccount;
-try{if(location.hash){const game=decodeHash(location.hash);useWorld(game.blocks,game.name);if(game.room){setup("editor");$("joinLink").value=location.href;setupSay("Tap Join room to play together.");}else beginPlay("solo");}}catch{page("home")}
-syncControls();
-
-async function feedbackApi(path,method="GET",body){if(!window.Clerk?.isSignedIn)throw Error("Sign in first using Account at the top.");const configured=DEFAULT_SERVER;if(!configured)throw Error("Feedback server not configured. Ask the developer to connect the HTTPS server.");const host=endpoint(configured);const token=await window.Clerk.session.getToken();const r=await fetch(host+"/feedback"+path,{method,headers:{Authorization:"Bearer "+token,"Content-Type":"application/json"},body:body?JSON.stringify(body):undefined});if(!r.ok){const e=await r.json().catch(()=>({}));throw Error(e.error||"Feedback server unavailable. Try again later.");}return r.json();}
-const OWNER_ID="user_3NXpiNBQlGrC008KxDLwGDnB6Su";
-async function refreshOwner(){const id=window.Clerk?.user?.id;$("inboxBtn").hidden=id!==OWNER_ID;$("ownerBadge").hidden=true;if(id!==OWNER_ID)return;try{const v=await feedbackApi("/owner");if(id===window.Clerk?.user?.id && v.owner===true){$("ownerBadge").hidden=false;}}catch{}}
-$("feedbackBtn").onclick=()=>page("feedback");$("sendFeedback").onclick=async()=>{const btn=$("sendFeedback");const msg=$("feedbackText").value.trim();if(!msg){$("feedbackStatus").textContent="Please describe your feedback first.";return;}btn.disabled=true;$("feedbackStatus").textContent="Sending…";try{await feedbackApi("","POST",{kind:$("feedbackKind").value,text:$("feedbackText").value.trim()});$("feedbackStatus").textContent="Feedback submitted for adult review.";$("feedbackText").value="";}catch(e){$("feedbackStatus").textContent=e.message==="Failed to fetch"?"Cannot reach feedback server. Try again later.":e.message;}finally{btn.disabled=false;}};
-async function inbox(){if(window.Clerk?.user?.id!==OWNER_ID)return;page("inbox");$("inboxItems").replaceChildren();try{const v=await feedbackApi("");$("inboxStatus").textContent=v.items.filter(x=>!x.read).length+" unread";$("inboxItems").replaceChildren();for(const item of v.items){const card=document.createElement("div");card.className="card";const title=document.createElement("p");title.textContent=item.kind;const detail=document.createElement("p");detail.textContent=item.text||"";card.append(title,detail);for(const [label,action] of [["Mark as read","read"],["Delete","delete"]]){const b=document.createElement("button");b.textContent=label;b.onclick=async()=>{try{await feedbackApi("/"+item.id,"POST",{action});inbox();}catch(e){$("inboxStatus").textContent=e.message;}};card.append(b);}$("inboxItems").append(card);}}catch(e){$("inboxStatus").textContent=e.message;}}$("inboxBtn").onclick=inbox;
-function renderFriends(){const root=$("friendList");root.replaceChildren();const list=loadStored("friendCodesV27",[]);for(const code of list){const row=document.createElement("div");row.className="card";const label=document.createElement("p");label.textContent=code;const copy=document.createElement("button");copy.textContent="Copy room code";copy.onclick=()=>copyText(code,()=>{});const remove=document.createElement("button");remove.textContent="Remove";remove.onclick=()=>{store("friendCodesV27",list.filter(x=>x!==code));renderFriends()};row.append(label,copy,remove);root.append(row)}}
-$("friendsBtn").onclick=()=>{page("friends");renderFriends()};$("addFriend").onclick=()=>{const code=$("friendCode").value.trim();if(!/^[a-f0-9]{32}-[a-f0-9]{32}-[1-9][0-9]?$/.test(code)){alert("Enter a valid private room code.");return}const list=loadStored("friendCodesV27",[]);if(!list.includes(code)&&list.length<50)store("friendCodesV27",[...list,code]);$("friendCode").value="";renderFriends()};
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot,{once:true});
+else boot();
+})();
 </script>
 </body>
 </html>
