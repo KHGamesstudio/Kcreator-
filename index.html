@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Kcreator! V3.9</title>
+<title>Kcreator! V3.9.1</title>
 <style>
 :root{color-scheme:dark;font:16px system-ui,-apple-system,sans-serif;--glass:rgba(255,255,255,.10);--line:rgba(255,255,255,.19);--orange:#ffad72;--blue:#79b7fe}
 *{box-sizing:border-box}body{margin:0;min-height:100dvh;height:100dvh;display:flex;flex-direction:column;overflow:hidden;color:#f7faff;background:radial-gradient(ellipse at 5% 5%,#265f9a,transparent 57%),radial-gradient(ellipse at 100% 100%,#8c4d36,transparent 60%),#101d32}
@@ -87,7 +87,7 @@ dialog::backdrop{background:#06142b80}
 </head>
 <body>
 <div id="kcreator-app" data-kcreator-root>
-<header><div class="brand">Kcreator! <small>V3.9</small></div><span id="ownerBadge" hidden style="color:#8ed4ff">khalidkh ✓</span><span id="devTag" hidden>★ M2017m</span><button id="coinBtn" aria-label="Kcoins and Avatar Shop"><i>K</i> <span id="balance">0</span> <span>Kcoins</span></button><div id="account"><button id="accountButton">Account</button></div></header>
+<header><div class="brand">Kcreator! <small>V3.9.1</small></div><span id="ownerBadge" hidden style="color:#8ed4ff">👑 OWNER · ✓ Verified · Founder</span><span id="devTag" hidden>★ M2017m</span><button id="coinBtn" aria-label="Kcoins and Avatar Shop"><i>K</i> <span id="balance">0</span> <span>Kcoins</span></button><div id="account"><button id="accountButton">Account</button></div></header>
 <dialog id="welcome"><strong>★ M2017m</strong><div class="shirt" aria-label="Red and yellow T-shirt"></div><h2>Wellcome to the Developers</h2><p>Your red and yellow T-shirt is ready!</p><button id="thanks">Awesome!</button></dialog>
 <dialog id="cinema" aria-label="Kcreator credits"><div id="screenRoll"><div id="teamRoll"><small>A KH Games Production</small><h1>Kcreator!</h1><h2>Leadership</h2><small>Founder</small><b>Khalidkh</b><small>Game Director</small><b>Kh</b><small>Co-Developer</small><b>M2017m</b><small>Creative Director</small><b>Khalidkh</b><h2>Development</h2><small>Lead Developer</small><b>Khalidkh</b><small>Programming</small><b>ChatGPT</b><small>Game Mechanics</small><b>KH Games</b><small>Physics System</small><b>ChatGPT</b><small>Multiplayer Development</small><b>KH Games</b><small>Account System</small><b>Clerk</b><h2>Design</h2><small>Interface Design</small><b>Khalidkh</b><small>Avatar Design</small><b>KH Games</b><small>Color Theme</small><b>Kh</b><small>Visual Effects</small><b>ChatGPT</b><h2>Feature Ideas</h2><small>Scale X, Y, Z</small><b>M2017m</b><small>Rotate X, Y, Z</small><b>M2017m</b><small>Lava Blocks</small><b>M2017m</b><small>Kcoins</small><b>Khalidkh &amp; ChatGPT</b><small>Avatar Shop</small><b>KH Games</b><h2>Testing</h2><small>Lead Tester</small><b>Khalidkh</b><small>Feature Testing</small><b>M2017m</b><small>Bug Fixes</small><b>ChatGPT</b><small>Community Feedback</small><b>Kcreator Players</b><h2>Technology</h2><small>Game Engine</small><b>HTML, CSS &amp; JavaScript</b><small>Website Hosting</small><b>GitHub Pages</b><small>Authentication</small><b>Clerk</b><h2>Special Thanks</h2><b>M2017m</b><b>Every Kcreator player</b><b>Every bug reporter</b><b>Everyone supporting KH Games</b><h2>A Message From KH Games</h2><p>“Every great game starts with an idea. Every great creator starts with imagination.”</p><h2>Thank you for playing!</h2><b>© 2026 KH Games</b><small>All rights reserved. · Version 3.9</small></div></div><div id="words39"></div><div id="filmBar"><button id="scoreBtn">Music off</button><button id="holdBtn">Pause</button><button id="skipBtn">Skip</button></div></dialog><dialog id="wallet" aria-label="Kcoin menu">
 <div id="walletHead"><strong id="totalK"></strong><button id="closeK">Done</button></div>
@@ -707,8 +707,8 @@ async function feedbackApi(path,method="GET",body){
  }catch(e){if(e.name==="AbortError")throw Error("Server took too long. Try again.");throw e;}finally{clearTimeout(timeout)}
 }
 
-const OWNER_ID="user_3NXpiNBQlGrC008KxDLwGDnB6Su";
-async function refreshOwner(){const id=window.Clerk?.user?.id;$("inboxBtn").hidden=id!==OWNER_ID;$("ownerBadge").hidden=true;if(id!==OWNER_ID)return;try{const v=await feedbackApi("/owner");if(id===window.Clerk?.user?.id && v.owner===true){verifiedAdmin=true;$("tools39").hidden=!playing;$("ownerBadge").hidden=false;}}catch{}}
+const OWNER_ID="user_3NbTKTpAhbrbEoT3OuZKeLuk1Lw";
+async function refreshOwner(){const id=window.Clerk?.user?.id;$("inboxBtn").hidden=id!==OWNER_ID;$("ownerBadge").hidden=!(id===OWNER_ID&&window.Clerk?.user?.publicMetadata?.role==="owner");verifiedAdmin=false;if(id!==OWNER_ID)return;try{const v=await feedbackApi("/owner");if(id===window.Clerk?.user?.id && v.owner===true){verifiedAdmin=true;$("tools39").hidden=!playing;$("ownerBadge").hidden=false;}}catch{}}
 const cinema=$("cinema"),roll=$("teamRoll"),screenRoll=$("screenRoll");
 let movieFrame=0,elapsed=0,prior=0,paused=false,musicOn=false;
 const track=new Audio(),rollDuration=109965;
