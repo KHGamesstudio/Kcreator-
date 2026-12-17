@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Kcreator! V3.7</title>
+<title>Kcreator! V3.7.1</title>
 <style>
 :root{color-scheme:dark;font:16px system-ui,-apple-system,sans-serif;--glass:rgba(255,255,255,.10);--line:rgba(255,255,255,.19);--orange:#ffad72;--blue:#79b7fe}
 *{box-sizing:border-box}body{margin:0;min-height:100dvh;height:100dvh;display:flex;flex-direction:column;overflow:hidden;color:#f7faff;background:radial-gradient(ellipse at 5% 5%,#265f9a,transparent 57%),radial-gradient(ellipse at 100% 100%,#8c4d36,transparent 60%),#101d32}
@@ -35,11 +35,16 @@ dialog::backdrop{background:#06142b80}
 #welcome{text-align:center;background:linear-gradient(140deg,#124cb0,#122044 68%,#954119);padding:34px}
 #welcome strong{color:#ffce71;letter-spacing:2px}
 #welcome button,#doneShape{background:#ffad48;color:#172032;font-weight:bold}
+#welcome[open]{display:block;position:fixed;inset:0;margin:auto;width:min(380px,92vw);height:fit-content;z-index:2147483647}
+#welcome::backdrop{background:#020b21c9}
+.shirt{margin:18px auto 0;width:86px;height:76px;background:linear-gradient(#ff1020 12%,#ffed00);clip-path:polygon(30% 0,40% 12%,60% 12%,70% 0,100% 19%,86% 48%,77% 43%,77% 100%,23% 100%,23% 43%,14% 48%,0 19%)}
+#devTag{color:#ffdc75;font-size:13px;font-weight:750}
 </style>
 </head>
 <body>
 <div id="kcreator-app" data-kcreator-root>
-<header><div class="brand">Kcreator! <small>V3.7</small></div><span id="ownerBadge" hidden style="color:#8ed4ff">khalidkh ✓</span><div id="account"><button id="accountButton">Account</button></div></header>
+<header><div class="brand">Kcreator! <small>V3.7.1</small></div><span id="ownerBadge" hidden style="color:#8ed4ff">khalidkh ✓</span><span id="devTag" hidden>★ M2017m</span><div id="account"><button id="accountButton">Account</button></div></header>
+<dialog id="welcome"><strong>★ M2017m</strong><div class="shirt" aria-label="Red and yellow T-shirt"></div><h2>Wellcome to the Developers</h2><p>Your red and yellow T-shirt is ready!</p><button id="thanks">Awesome!</button></dialog>
 <main>
 <section class="page" id="home">
   <div class="hero"><h1>Make your<br>own world.</h1><p class="sub">Build a 3D Obby, play it, or invite friends.</p></div>
@@ -67,7 +72,7 @@ dialog::backdrop{background:#06142b80}
   <button id="rotateBtn">Rotate</button><button id="resetBtn">Reset camera</button><button id="zoomPlus">Zoom +</button><button id="zoomMinus">Zoom −</button>
  </div>
  <dialog id="shape"><header><b>Transform block</b><button id="doneShape">Done</button></header><div id="axes"></div><button id="clearShape">Reset axes</button></dialog>
-<dialog id="welcome"><strong>★ M2017m</strong><h2>Wellcome to the Developers</h2><button id="thanks">Awesome!</button></dialog>
+
 <div id="world"><canvas id="canvas" aria-label="3D game world"></canvas>
   <div id="hud"><span class="chip" id="modeBadge">EDIT MODE</span><span class="chip" id="countBadge" hidden></span><span class="chip" id="roomCodeBadge" style="overflow-wrap:anywhere" hidden></span><span class="chip" id="rotationBadge" hidden></span></div>
   <div id="controls" hidden><div id="joystick" aria-label="Movement joystick"><div id="stick"></div></div><button id="jump">Jump</button></div>
@@ -371,28 +376,37 @@ function cards(target,games){const root=$(target);root.replaceChildren();if(!gam
 function renderExplore(){const query=$("search").value.toLowerCase();cards("games",[{name:"Starter Obby",blocks:starter()},...savedGames()].filter(g=>g.name.toLowerCase().includes(query)));}
 $("search").oninput=renderExplore;$("libraryBtn").onclick=()=>{stopPlay();page("library");cards("saved",savedGames())};
 $("publishBtn").onclick=()=>{$("gameName").value=currentName;$("shareLink").value="";$("shareStatus").textContent="";page("publish")};$("publishBack").onclick=()=>page("editor");$("makeLink").onclick=()=>{const name=$("gameName").value.trim();if(!name){$("shareStatus").textContent="Enter a game name.";return;}$("shareLink").value=encodeGame({name:name.slice(0,40),blocks:normalizedWorld(blocks)});$("shareStatus").textContent="Game link ready.";};$("copyShare").onclick=()=>copyText($("shareLink").value,t=>$("shareStatus").textContent=t);
-// Clerk Core 3: load only when Account is tapped so offline play does not require internet.
+// Restore the active account without delaying the editor.
 let clerkLoading=false,clerkLoaded=false;
 function script(src,attrs={}){return new Promise((resolve,reject)=>{const s=document.createElement("script");s.src=src;s.crossOrigin="anonymous";for(const [k,v] of Object.entries(attrs))s.setAttribute(k,v);s.onload=resolve;s.onerror=()=>reject(Error("Login service unavailable"));document.head.append(s)});}
-let sunUser=null,welcomeShown=false;
-$("thanks").onclick=()=>$("welcome").close();
+let sunUser=null,revision=0,acknowledged=false;
+const key="developerWelcome371",welcome=$("welcome");
+welcome.oncancel=e=>e.preventDefault();
+async function syncSeen(user){
+ try{await user.updateMetadata({unsafeMetadata:{[key]:true}})}catch{ /* Retry on the next sign-in from this device. */ }
+}
+$("thanks").onclick=()=>{
+ const user=window.Clerk?.user;
+ if(!sunUser||user?.id!==sunUser||!welcome.open)return;
+ acknowledged=true;store(key,true);welcome.close();syncSeen(user);
+};
 async function checkShirt(id){
- sunUser=null;if($("welcome").open)$("welcome").close();
+ const rev=++revision;
+ sunUser=null;$("devTag").hidden=true;
+ if(welcome.open)welcome.close();
  if(!id||id==="guest"||!window.crypto?.subtle)return;
  const hash=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(id));
- if(Array.from(new Uint8Array(hash),v=>v.toString(16).padStart(2,"0")).join("")==="14ea0defbe2f223e674b0b3afa4895350f9c8206d879f64cff518cc5fbfab051"){
- const user=window.Clerk?.user;if(user?.id!==id||!window.Clerk.isSignedIn)return;
- sunUser=id;
- const key="developerWelcome37";
+ if(rev!==revision||Array.from(new Uint8Array(hash),v=>v.toString(16).padStart(2,"0")).join("")!=="14ea0defbe2f223e674b0b3afa4895350f9c8206d879f64cff518cc5fbfab051")return;
+ const user=window.Clerk?.user;
+ if(user?.id!==id||!window.Clerk.isSignedIn)return;
+ sunUser=id;$("devTag").hidden=false;
  if(user.unsafeMetadata?.[key]){store(key,true);return}
- if(!loadStored(key,false)&&!welcomeShown){
- welcomeShown=true;store(key,true);$("welcome").showModal();
- }
- try{await user.updateMetadata({unsafeMetadata:{[key]:true}})}catch{}
- }
+ if(acknowledged||loadStored(key,false)){syncSeen(user);return}
+ welcome.showModal();
 }
 async function openAccount(){if(clerkLoading||clerkLoaded)return;clerkLoading=true;const account=$("account");const button=$("accountButton");button.disabled=true;button.textContent="Connecting…";try{await script(CLERK_FRONTEND+"/npm/@clerk/ui@1/dist/ui.browser.js");await script(CLERK_FRONTEND+"/npm/@clerk/clerk-js@6/dist/clerk.browser.js",{"data-clerk-publishable-key":CLERK_PUBLIC_KEY});await window.Clerk.load({ui:{ClerkUI:window.__internal_ClerkUICtor}});clerkLoaded=true;let lastId=null;const update=()=>{const id=window.Clerk.isSignedIn?window.Clerk.user?.id:"guest";if(id===lastId)return;lastId=id;checkShirt(id);account.replaceChildren();if(window.Clerk.isSignedIn){const mount=document.createElement("div");account.append(mount);window.Clerk.mountUserButton(mount);refreshOwner();}else{$("inboxBtn").hidden=true;$("ownerBadge").hidden=true;const login=document.createElement("button"),signup=document.createElement("button");login.textContent="Log In";signup.textContent="Sign Up";login.onclick=()=>window.Clerk.openSignIn();signup.onclick=()=>window.Clerk.openSignUp();account.append(login,signup);}};update();window.Clerk.addListener(update);}catch{button.disabled=false;button.textContent="Retry account";}finally{clerkLoading=false;}}
 $("accountButton").onclick=openAccount;
+if(location.protocol==="https:")queueMicrotask(openAccount);
 try{if(location.hash){const game=decodeHash(location.hash);useWorld(game.blocks,game.name);if(game.room){setup("editor");$("joinLink").value=String(game.room).slice(0,32);setupSay("Tap Join Private Server.");}else beginPlay("solo");}}catch{page("home")}
 syncControls();
 
