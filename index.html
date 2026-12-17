@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Kcreator! V3.6</title>
+<title>Kcreator! V3.7</title>
 <style>
 :root{color-scheme:dark;font:16px system-ui,-apple-system,sans-serif;--glass:rgba(255,255,255,.10);--line:rgba(255,255,255,.19);--orange:#ffad72;--blue:#79b7fe}
 *{box-sizing:border-box}body{margin:0;min-height:100dvh;height:100dvh;display:flex;flex-direction:column;overflow:hidden;color:#f7faff;background:radial-gradient(ellipse at 5% 5%,#265f9a,transparent 57%),radial-gradient(ellipse at 100% 100%,#8c4d36,transparent 60%),#101d32}
@@ -24,11 +24,22 @@ body{display:block}
 #kcreator-app #feedbackKind{max-width:100%;width:100%}
 #kcreator-app textarea{font:inherit;color:inherit;background:#131e32;border:1px solid var(--line);border-radius:12px;padding:12px;resize:vertical;width:100%}
 @media(max-height:550px){#kcreator-app .page{padding:12px 16px}#kcreator-app #editor{padding:0}#kcreator-app #home .hero{padding:6px 0 12px}#kcreator-app #home h1 br{display:none}#kcreator-app #home .home-card{min-height:76px;padding:10px 14px}}
-#toolbox .block-slider{display:flex;align-items:center;gap:6px;font-size:12px;padding:4px 8px;border:1px solid var(--line);border-radius:12px}#toolbox .block-slider input{width:82px;padding:0;accent-color:#ffae74;min-height:32px;touch-action:manipulation}#toolbox .block-slider[hidden]{display:none!important}#toolbox output{min-width:34px;font-variant-numeric:tabular-nums}#collisionBtn[aria-pressed="false"]{color:#ffae74}</style>
+#toolbox .block-slider{display:flex;align-items:center;gap:6px;font-size:12px;padding:4px 8px;border:1px solid var(--line);border-radius:12px}#toolbox .block-slider input{width:82px;padding:0;accent-color:#ffae74;min-height:32px;touch-action:manipulation}#toolbox .block-slider[hidden]{display:none!important}#toolbox output{min-width:34px;font-variant-numeric:tabular-nums}#collisionBtn[aria-pressed="false"]{color:#ffae74}dialog{background:#10213e;color:white;border:1px solid #5485b9;border-radius:22px;padding:20px;max-width:88vw;max-height:80dvh;overflow:auto;box-shadow:0 15px 60px #0008}
+dialog::backdrop{background:#06142b80}
+#shape{margin:auto 12px auto auto;width:min(350px,92vw)}
+#shape header{display:flex;justify-content:space-between;align-items:center;padding:0}
+#axes label{display:grid;grid-template-columns:76px 1fr 56px;align-items:center;gap:6px;min-height:44px;font-size:14px}
+#axes input{width:100%;min-width:0;accent-color:#52cfff}
+#axes output{text-align:right;font-variant-numeric:tabular-nums}
+#axes label:nth-child(4){border-top:1px solid #ffffff35;margin-top:8px;padding-top:8px}
+#welcome{text-align:center;background:linear-gradient(140deg,#124cb0,#122044 68%,#954119);padding:34px}
+#welcome strong{color:#ffce71;letter-spacing:2px}
+#welcome button,#doneShape{background:#ffad48;color:#172032;font-weight:bold}
+</style>
 </head>
 <body>
 <div id="kcreator-app" data-kcreator-root>
-<header><div class="brand">Kcreator! <small>V3.6</small></div><span id="ownerBadge" hidden style="color:#8ed4ff">khalidkh ✓</span><div id="account"><button id="accountButton">Account</button></div></header>
+<header><div class="brand">Kcreator! <small>V3.7</small></div><span id="ownerBadge" hidden style="color:#8ed4ff">khalidkh ✓</span><div id="account"><button id="accountButton">Account</button></div></header>
 <main>
 <section class="page" id="home">
   <div class="hero"><h1>Make your<br>own world.</h1><p class="sub">Build a 3D Obby, play it, or invite friends.</p></div>
@@ -45,7 +56,8 @@ body{display:block}
   <button class="edit-only" data-axis="x" data-d="1">X+</button><button class="edit-only" data-axis="x" data-d="-1">X−</button>
   <button class="edit-only" data-axis="z" data-d="1">Z+</button><button class="edit-only" data-axis="z" data-d="-1">Z−</button>
   <button class="edit-only" data-axis="y" data-d=".35">Raise</button><button class="edit-only" data-axis="y" data-d="-.35">Lower</button>
-  <select class="edit-only" id="blockType" aria-label="Platform type"><option value="normal">Platform</option><option value="checkpoint">Checkpoint</option><option value="finish">Finish</option><option value="portalBlue">Blue Portal</option><option value="portalOrange">Orange Portal</option></select>
+  <button class="edit-only" id="shapeBtn">Scale &amp; rotate</button>
+  <select class="edit-only" id="blockType" aria-label="Platform type"><option value="normal">Platform</option><option value="checkpoint">Checkpoint</option><option value="lava">Lava</option><option value="finish">Finish</option><option value="portalBlue">Blue Portal</option><option value="portalOrange">Orange Portal</option></select>
   <label class="edit-only" id="portalIdLabel" hidden>Portal ID <input id="portalId" type="number" min="1" max="99" step="1" value="1" aria-label="Portal pair ID" style="width:70px"></label>
   <input class="edit-only" id="blockColor" type="color" value="#468fea" aria-label="Platform color">
   <button class="edit-only" id="collisionBtn" aria-pressed="true">Collision: ON</button>
@@ -54,7 +66,9 @@ body{display:block}
   <button class="edit-only" id="saveBtn">Save</button><button class="edit-only" id="publishBtn">Publish</button>
   <button id="rotateBtn">Rotate</button><button id="resetBtn">Reset camera</button><button id="zoomPlus">Zoom +</button><button id="zoomMinus">Zoom −</button>
  </div>
- <div id="world"><canvas id="canvas" aria-label="3D game world"></canvas>
+ <dialog id="shape"><header><b>Transform block</b><button id="doneShape">Done</button></header><div id="axes"></div><button id="clearShape">Reset axes</button></dialog>
+<dialog id="welcome"><strong>★ M2017m</strong><h2>Wellcome to the Developers</h2><button id="thanks">Awesome!</button></dialog>
+<div id="world"><canvas id="canvas" aria-label="3D game world"></canvas>
   <div id="hud"><span class="chip" id="modeBadge">EDIT MODE</span><span class="chip" id="countBadge" hidden></span><span class="chip" id="roomCodeBadge" style="overflow-wrap:anywhere" hidden></span><span class="chip" id="rotationBadge" hidden></span></div>
   <div id="controls" hidden><div id="joystick" aria-label="Movement joystick"><div id="stick"></div></div><button id="jump">Jump</button></div>
  </div>
@@ -93,7 +107,7 @@ const $=id=>root.querySelector("#"+id), canvas=$("canvas"), ctx=canvas.getContex
 const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
 const lerp=(a,b,t)=>a+(b-a)*t;
 const wrap=a=>Math.atan2(Math.sin(a),Math.cos(a));
-const colors={normal:"#468fea",checkpoint:"#47d9a0",finish:"#ffc95c",portalBlue:"#2589ff",portalOrange:"#ff812f"};
+const colors={lava:"#ff4819",normal:"#468fea",checkpoint:"#47d9a0",finish:"#ffc95c",portalBlue:"#2589ff",portalOrange:"#ff812f"};
 const LIMIT=20,MAX_BLOCKS=150;
 function starter(){return Array.from({length:12},(_,i)=>({x:Math.sin(i)*.7,y:Math.floor(i/4)*.35,z:i*2.65,type:i===11?"finish":i===5?"checkpoint":"normal",color:i===11?colors.finish:i===5?colors.checkpoint:colors.normal}));}
 function loadStored(k,fallback){try{return JSON.parse(localStorage.getItem(k)||"null")??fallback}catch{return fallback}}
@@ -103,7 +117,31 @@ const portalId=b=>Number.isFinite(b.portalId)?Math.round(clamp(b.portalId,1,99))
 let portalLock=false,portalCooldown=0;
 const blockOpacity=b=>Number.isFinite(b.opacity)?Math.round(clamp(b.opacity,0,100)):100;
 const blockSize=b=>Number.isFinite(b.size)?Math.round(clamp(b.size,.5,3)*10)/10:1;
-function normalizedWorld(data){if(!Array.isArray(data)||!data.length||data.length>MAX_BLOCKS)throw Error("Invalid game");return data.map(b=>{if(!b||![b.x,b.y,b.z].every(v=>typeof v==="number"&&Number.isFinite(v)&&Math.abs(v)<=900))throw Error("Invalid platform");return{x:b.x,y:b.y,z:b.z,type:Object.hasOwn(colors,b.type)?b.type:"normal",color:/^#[0-9a-f]{6}$/i.test(b.color)?b.color:colors.normal,collision:b.collision!==false,opacity:blockOpacity(b),size:blockSize(b),...(isPortal(b)?{portalId:portalId(b)}:{})};});}
+function axes(b){
+ const a={};
+ for(const k of ['sx','sy','sz','rx','ry','rz']){
+ const scale=k[0]==='s';
+ a[k]=Number.isFinite(b[k])?clamp(b[k],scale?.25:-180,scale?4:180):scale?1:0;
+ }return a;
+}
+function geometry(b){
+ const {sx,sy,sz,rx,ry,rz}=axes(b),d=Math.PI/180,k=blockSize(b);
+ const C=Math.cos(rx*d),S=Math.sin(rx*d),A=Math.cos(ry*d),B=Math.sin(ry*d),U=Math.cos(rz*d),V=Math.sin(rz*d);
+ const basis=[[U*A,V*A,-B],[U*B*S-V*C,V*B*S+U*C,A*S],[U*B*C+V*S,V*B*C-U*S,A*C]];
+ const h=[1.1*k*sx,.16*k*sy,1.1*k*sz],center=[b.x,b.y-h[1],b.z];
+ const point=(x,y,z)=>center.map((v,i)=>v+basis[0][i]*x*h[0]+basis[1][i]*y*h[1]+basis[2][i]*z*h[2]);
+ return {basis,h,center,point};
+}
+function slice(b,x,z){
+ const {basis,h,center}=geometry(b);let lo=-Infinity,hi=Infinity;
+ for(let i=0;i<3;i++){
+ const [a,t,c]=basis[i],q=a*(x-center[0])+c*(z-center[2]);
+ if(Math.abs(t)<1e-7){if(Math.abs(q)>h[i]+1e-6)return null;continue}
+ const p=(-h[i]-q)/t,r=(h[i]-q)/t;
+ lo=Math.max(lo,Math.min(p,r));hi=Math.min(hi,Math.max(p,r));if(lo>hi)return null;
+ }return [lo+center[1],hi+center[1]];
+}
+function normalizedWorld(data){if(!Array.isArray(data)||!data.length||data.length>MAX_BLOCKS)throw Error("Invalid game");return data.map(b=>{if(!b||![b.x,b.y,b.z].every(v=>typeof v==="number"&&Number.isFinite(v)&&Math.abs(v)<=900))throw Error("Invalid platform");return{x:b.x,y:b.y,z:b.z,type:Object.hasOwn(colors,b.type)?b.type:"normal",color:/^#[0-9a-f]{6}$/i.test(b.color)?b.color:colors.normal,collision:b.collision!==false,opacity:blockOpacity(b),size:blockSize(b),...axes(b),...(isPortal(b)?{portalId:portalId(b)}:{})};});}
 let blocks=normalizedWorld(starter()), selected=0, playing=false, finished=false, mode="solo", checkpoint=0, grounded=false;
 let player={x:0,y:0,z:0,rotation:0,v:0,moving:false,walk:0,name:"You"};
 let camera={x:0,y:0,z:0,angle:.22,pitch:.53,zoom:1}, joystickX=0,joystickZ=0, inputKeys=new Set(),faces=[],cssW=1,cssH=1;
@@ -111,14 +149,23 @@ let activePage="home",currentName="Starter Obby",setupFrom="home";
 function page(id){activePage=id;root.querySelectorAll(".page").forEach(el=>el.hidden=el.id!==id);}
 function say(t){$("status").textContent=t}
 function setupSay(t){$("onlineStatus").textContent=t}
-function syncBlockSettings(){const b=blocks[selected];$("blockType").value=b.type;$("blockColor").value=b.color;
+$("shapeBtn").onclick=()=>{syncBlockSettings();$("shape").showModal()};
+$("doneShape").onclick=()=>$("shape").close();
+$("clearShape").onclick=()=>{Object.assign(blocks[selected],axes({}));syncBlockSettings()};
+for(const k of Object.keys(axes({}))){
+ const scale=k[0]==='s',label=document.createElement('label');
+ label.innerHTML=(scale?'Scale ':'Rotate ')+k[1].toUpperCase()+'<input id="'+k+'" type="range" '+(scale?'min=".25" max="4" step=".05"':'min="-180" max="180" step="5"')+'><output id="'+k+'Out"></output>';
+ $("axes").append(label);
+ $(k).oninput=()=>{blocks[selected][k]=Number($(k).value);syncBlockSettings()};
+}
+function syncBlockSettings(){for(const [k,v] of Object.entries(axes(blocks[selected]))){$(k).value=v;$(k+'Out').textContent=k[0]==='s'?v.toFixed(2)+'×':v+'°'}const b=blocks[selected];$("blockType").value=b.type;$("blockColor").value=b.color;
 $("collisionBtn").textContent="Collision: "+(b.collision!==false?"ON":"OFF");$("collisionBtn").setAttribute("aria-pressed",String(b.collision!==false));
 $("blockOpacity").value=blockOpacity(b);$("opacityValue").textContent=blockOpacity(b)+"%";
 $("portalIdLabel").hidden=playing||!isPortal(b);$("portalId").value=portalId(b);$("blockSize").value=blockSize(b);$("sizeValue").textContent=blockSize(b).toFixed(1)+"×";}
 function choose(i){selected=clamp(i,0,blocks.length-1);syncBlockSettings();say("Block "+(selected+1)+" selected");}
 function useWorld(data,name="My Obby"){blocks=normalizedWorld(data);currentName=String(name).slice(0,40);choose(0);resetCamera();}
 function resetCamera(){camera.angle=.22;camera.pitch=.53;camera.zoom=1;}
-function respawn(){portalLock=false;portalCooldown=0;const b=(blocks[checkpoint]?.collision!==false?blocks[checkpoint]:null)||blocks.find(b=>b.collision!==false)||blocks[0];Object.assign(player,{x:b.x,y:b.y,z:b.z,v:0,rotation:0,moving:false,walk:0});grounded=b.collision!==false;camera.x=player.x;camera.y=player.y;camera.z=player.z;}
+function respawn(){portalLock=false;portalCooldown=0;const safe=b=>b&&b.collision!==false&&b.type!=="lava";const b=safe(blocks[checkpoint])?blocks[checkpoint]:blocks.find(safe)||blocks[0];Object.assign(player,{x:b.x,y:slice(b,b.x,b.z)[1],z:b.z,v:0,rotation:0,moving:false,walk:0});grounded=b.collision!==false;camera.x=player.x;camera.y=player.y;camera.z=player.z;}
 function syncControls(){
  $("controls").hidden=!playing;$("playBtn").hidden=playing;$("stopBtn").hidden=!playing;
  for(const id of ["onlineBtn","privateOnlineBtn","hostPrivateBtn"]){$(id).hidden=playing;$(id).disabled=network.connecting}
@@ -127,7 +174,7 @@ function syncControls(){
  $("modeBadge").textContent=playing?(mode==="online"?(network.privateRoom?"PRIVATE ROOM":"PUBLIC ROOM"):"SOLO PLAY"):"EDIT MODE";
  $("countBadge").hidden=!(playing&&mode==="online");$("rotationBadge").hidden=!playing;
 }
-function beginPlay(nextMode="solo"){mode=nextMode;playing=true;finished=false;checkpoint=0;player.name=nextMode==="online"?network.name:"You";respawn();page("editor");syncControls();say("Reach the gold platform!");}
+function beginPlay(nextMode="solo"){if(!blocks.some(b=>b.collision!==false&&b.type!=="lava")){say("Add a safe solid platform first.");return}mode=nextMode;playing=true;finished=false;checkpoint=0;player.name=nextMode==="online"?network.name:"You";respawn();page("editor");syncControls();say("Reach the gold platform!");}
 function stopPlay(){disconnect();playing=false;finished=false;mode="solo";resetJoy();inputKeys.clear();syncControls();say("Tap a platform to edit. Drag to rotate.");}
 function home(){stopPlay();page("home")}
 function editor(){stopPlay();syncBlockSettings();page("editor")}
@@ -157,10 +204,10 @@ canvas.onpointerdown=e=>{e.preventDefault();if(!pointerMap.size){dragged=false;s
 canvas.onpointermove=e=>{if(!pointerMap.has(e.pointerId))return;const old=pointerMap.get(e.pointerId),before=pinchDistance();pointerMap.set(e.pointerId,{x:e.clientX,y:e.clientY});if(pointerMap.size===1){if(Math.hypot(e.clientX-start.x,e.clientY-start.y)>4)dragged=true;if(dragged){camera.angle=wrap(camera.angle+(e.clientX-old.x)*.012);camera.pitch=clamp(camera.pitch+(e.clientY-old.y)*.006,.15,1.2)}}else if(before){dragged=true;camera.zoom=clamp(camera.zoom*pinchDistance()/before,.35,3);}};
 canvas.onpointerup=e=>{pointerMap.delete(e.pointerId);if(!dragged&&!playing&&!pointerMap.size){const r=canvas.getBoundingClientRect();for(let i=faces.length-1;i>=0;i--){const f=faces[i];if(f.kind==="box"){path(f.points);if(ctx.isPointInPath((e.clientX-r.left)*devicePixelRatio,(e.clientY-r.top)*devicePixelRatio)){choose(f.id);break}}}}};
 canvas.onpointercancel=canvas.onlostpointercapture=e=>{pointerMap.delete(e.pointerId)};canvas.onwheel=e=>{e.preventDefault();camera.zoom=clamp(camera.zoom*Math.exp(-e.deltaY*.001),.35,3)};
-function editorBounds(){const xs=blocks.flatMap(b=>[b.x-1.1*blockSize(b),b.x+1.1*blockSize(b)]),zs=blocks.flatMap(b=>[b.z-1.1*blockSize(b),b.z+1.1*blockSize(b)]),ys=blocks.flatMap(b=>[b.y-.32*blockSize(b),b.y]);const range=Math.max(5,Math.max(...xs)-Math.min(...xs)+4,Math.max(...zs)-Math.min(...zs)+4,Math.max(...ys)-Math.min(...ys)+4);return {x:(Math.max(...xs)+Math.min(...xs))/2,z:(Math.max(...zs)+Math.min(...zs))/2,y:(Math.max(...ys)+Math.min(...ys))/2,range};}
+function editorBounds(){const bounds=blocks.map(geometry),extent=i=>bounds.flatMap(g=>{const r=g.basis.reduce((s,v,j)=>s+Math.abs(v[i])*g.h[j],0);return [g.center[i]-r,g.center[i]+r]}),xs=extent(0),ys=extent(1),zs=extent(2);const range=Math.max(5,Math.max(...xs)-Math.min(...xs)+4,Math.max(...zs)-Math.min(...zs)+4,Math.max(...ys)-Math.min(...ys)+4);return {x:(Math.max(...xs)+Math.min(...xs))/2,z:(Math.max(...zs)+Math.min(...zs))/2,y:(Math.max(...ys)+Math.min(...ys))/2,range};}
 let view={x:0,y:0,z:0,s:40};
 function project(x,y,z){x-=view.x;y-=view.y;z-=view.z;const a=x*Math.cos(camera.angle)-z*Math.sin(camera.angle),b=x*Math.sin(camera.angle)+z*Math.cos(camera.angle);return [cssW/2+a*view.s,cssH*(playing?.57:.5)-(b*Math.sin(camera.pitch)+y*Math.cos(camera.pitch))*view.s,b*Math.cos(camera.pitch)-y*Math.sin(camera.pitch)];}
-function box(b,id){const scale=blockSize(b);const points=[[-1,0,-1],[1,0,-1],[1,0,1],[-1,0,1],[-1,1,-1],[1,1,-1],[1,1,1],[-1,1,1]].map(v=>project(b.x+v[0]*1.1*scale,b.y-.32*scale+v[1]*.32*scale,b.z+v[2]*1.1*scale));[[4,5,6,7],[0,1,5,4],[1,2,6,5],[2,3,7,6],[3,0,4,7]].forEach((indices,i)=>{const pts=indices.map(j=>points[j]);faces.push({kind:"box",id,points:pts,color:b.color,portal:i===0&&isPortal(b)?b:null,opacity:blockOpacity(b)/100,collision:b.collision!==false,shade:i?(.12+(i%3)*.09):0,depth:pts.reduce((a,p)=>a+p[2],0)/4})});}
+function box(b,id){const g=geometry(b),points=Array.from({length:8},(_,i)=>project(...g.point(i%4===0||i%4===3?-1:1,i<4?-1:1,i%4<2?-1:1)));[[4,5,6,7],[0,1,5,4],[1,2,6,5],[2,3,7,6],[3,0,4,7],[0,3,2,1]].forEach((indices,i)=>{const pts=indices.map(j=>points[j]);faces.push({kind:"box",id,points:pts,color:b.type==="lava"?(i?b.color:"#ffad20"):b.color,portal:i===0&&isPortal(b)?b:null,opacity:blockOpacity(b)/100,collision:b.collision!==false,shade:i?(.12+(i%3)*.09):0,depth:pts.reduce((a,p)=>a+p[2],0)/4})});}
 function path(points){ctx.beginPath();points.forEach((pt,i)=>i?ctx.lineTo(pt[0],pt[1]):ctx.moveTo(pt[0],pt[1]));ctx.closePath();}
 function ellipse(q,w,h,color,light=true){const rx=Math.max(1,w*view.s/2),ry=Math.max(1,h*view.s/2);ctx.beginPath();ctx.ellipse(q[0],q[1],rx,ry,0,0,Math.PI*2);if(color==="sunshirt"){const g=ctx.createLinearGradient(0,q[1]-ry,0,q[1]+ry);g.addColorStop(0,"#ff1020");g.addColorStop(.24,"#ff2520");g.addColorStop(1,"#ffed00");ctx.fillStyle=g;}else if(light){const grad=ctx.createRadialGradient(q[0]-rx*.33,q[1]-ry*.32,0,q[0],q[1],Math.max(rx,ry));grad.addColorStop(0,color);grad.addColorStop(.72,color);grad.addColorStop(1,"#172337");ctx.fillStyle=grad;}else ctx.fillStyle=color;ctx.fill();}
 function avatar(a,remote=false){const center=project(a.x,a.y,a.z);faces.push({kind:"avatar",a,remote,depth:center[2]-.35});}
@@ -199,27 +246,34 @@ function draw(){if(activePage!=="editor")return;cssW=canvas.clientWidth;cssH=can
  const grid=Math.min(36,Math.max(10,Math.ceil(playing?12:editorBounds().range)));const ox=Math.floor(view.x),oz=Math.floor(view.z);
  ctx.strokeStyle="#b9d9ff15";ctx.lineWidth=1;for(let i=-grid;i<=grid;i+=2){for(const pair of [[project(ox+i,-.6,oz-grid),project(ox+i,-.6,oz+grid)],[project(ox-grid,-.6,oz+i),project(ox+grid,-.6,oz+i)]]){ctx.beginPath();ctx.moveTo(pair[0][0],pair[0][1]);ctx.lineTo(pair[1][0],pair[1][1]);ctx.stroke();}}
  faces=[];blocks.forEach(box);const avatars=[];if(playing){avatars.push([player,false]);for(const r of network.peers.values())if(r.motion)avatars.push([r.motion,true]);avatars.forEach(([a,r])=>avatar(a,r));}
- faces.sort((a,b)=>b.depth-a.depth);for(const f of faces){if(f.kind==="avatar"){drawAvatar(f.a,f.remote);continue;}path(f.points);ctx.globalAlpha=f.opacity;ctx.fillStyle=f.color;ctx.fill();if(f.shade){ctx.fillStyle="rgba(6,20,42,"+f.shade+")";ctx.fill()}const chosen=!playing&&f.id===selected;ctx.globalAlpha=chosen?1:!playing?Math.max(.28,f.opacity):f.opacity;ctx.strokeStyle=chosen?"#fafcff":!playing&&!f.collision?"#ffae74":"#162b4670";ctx.lineWidth=chosen?2:1;ctx.stroke();ctx.globalAlpha=1;if(f.portal){const b=f.portal,c=project(b.x,b.y+.012,b.z),r=blockSize(b)*.78;ctx.save();ctx.globalAlpha=playing?f.opacity:Math.max(.5,f.opacity);ctx.strokeStyle=b.type==="portalBlue"?"#b4f5ff":"#ffe4a3";ctx.lineWidth=3;for(const radius of [r,r*.67]){ctx.beginPath();for(let j=0;j<=40;j++){const a=j*Math.PI/20,p=project(b.x+Math.cos(a)*radius,b.y+.012,b.z+Math.sin(a)*radius);if(j===0)ctx.moveTo(p[0],p[1]);else ctx.lineTo(p[0],p[1]);}ctx.stroke();}ctx.fillStyle="#fff";ctx.font="bold 12px system-ui";ctx.textAlign="center";ctx.fillText(String(portalId(b)),c[0],c[1]+4);ctx.restore();}}
+ faces.sort((a,b)=>b.depth-a.depth);for(const f of faces){if(f.kind==="avatar"){drawAvatar(f.a,f.remote);continue;}path(f.points);ctx.globalAlpha=f.opacity;ctx.fillStyle=f.color;ctx.fill();if(f.shade){ctx.fillStyle="rgba(6,20,42,"+f.shade+")";ctx.fill()}const chosen=!playing&&f.id===selected;ctx.globalAlpha=chosen?1:!playing?Math.max(.28,f.opacity):f.opacity;ctx.strokeStyle=chosen?"#fafcff":!playing&&!f.collision?"#ffae74":"#162b4670";ctx.lineWidth=chosen?2:1;ctx.stroke();ctx.globalAlpha=1;if(f.portal){const b=f.portal,g=geometry(b),c=project(...g.point(0,1,0)),r=.71;ctx.save();ctx.globalAlpha=playing?f.opacity:Math.max(.5,f.opacity);ctx.strokeStyle=b.type==="portalBlue"?"#b4f5ff":"#ffe4a3";ctx.lineWidth=3;for(const radius of [r,r*.67]){ctx.beginPath();for(let j=0;j<=40;j++){const a=j*Math.PI/20,p=project(...g.point(Math.cos(a)*radius,1,Math.sin(a)*radius));if(j===0)ctx.moveTo(p[0],p[1]);else ctx.lineTo(p[0],p[1]);}ctx.stroke();}ctx.fillStyle="#fff";ctx.font="bold 12px system-ui";ctx.textAlign="center";ctx.fillText(String(portalId(b)),c[0],c[1]+4);ctx.restore();}}
  drawNametags(avatars);
 }
 function teleportAt(landing,dt){
  portalCooldown=Math.max(0,portalCooldown-dt);
  const b=blocks[landing];
- if(!isPortal(b)){if(!blocks.some(v=>isPortal(v)&&Math.abs(player.x-v.x)<1.1*blockSize(v)+.1&&Math.abs(player.z-v.z)<1.1*blockSize(v)+.1&&Math.abs(player.y-v.y)<1.5))portalLock=false;return;}
+ if(!isPortal(b)){if(!blocks.some(v=>isPortal(v)&&slice(v,player.x,player.z)))portalLock=false;return;}
  if(portalLock||portalCooldown>0)return;
  const opposite=b.type==="portalBlue"?"portalOrange":"portalBlue";
  const matches=blocks.filter(v=>v.type===opposite&&portalId(v)===portalId(b)&&v.collision!==false);
  const own=blocks.filter(v=>v.type===b.type&&portalId(v)===portalId(b)&&v.collision!==false);
  portalLock=true;
  if(matches.length!==1||own.length!==1){say("Portal "+portalId(b)+" needs exactly one blue and one orange solid block.");return;}
- const target=matches[0];Object.assign(player,{x:target.x,y:target.y,z:target.z,v:0});grounded=true;
+ const target=matches[0];Object.assign(player,{x:target.x,y:slice(target,target.x,target.z)[1],z:target.z,v:0});grounded=true;
  Object.assign(camera,{x:target.x,y:target.y,z:target.z});portalCooldown=.8;say("Teleported! Portal "+portalId(b));
 }
 function physics(dt){let ix=joystickX+(inputKeys.has("d")||inputKeys.has("arrowright")?1:0)-(inputKeys.has("a")||inputKeys.has("arrowleft")?1:0),iz=joystickZ+(inputKeys.has("w")||inputKeys.has("arrowup")?1:0)-(inputKeys.has("s")||inputKeys.has("arrowdown")?1:0);const mag=Math.max(1,Math.hypot(ix,iz));ix/=mag;iz/=mag;const mx=ix*Math.cos(camera.angle)+iz*Math.sin(camera.angle),mz=-ix*Math.sin(camera.angle)+iz*Math.cos(camera.angle);
  player.moving=Math.hypot(mx,mz)>.08;if(player.moving){player.x+=mx*4.4*dt;player.z+=mz*4.4*dt;const target=Math.atan2(mx,mz);player.rotation=wrap(player.rotation+wrap(target-player.rotation)*Math.min(1,dt*15));player.walk+=dt*13;}
- const old=player.y;player.v-=17*dt;player.y+=player.v*dt;grounded=false;let landing=-1;
- for(let i=0;i<blocks.length;i++){const b=blocks[i];if(b.collision!==false&&Math.abs(player.x-b.x)<1.1*blockSize(b)+.07&&Math.abs(player.z-b.z)<1.1*blockSize(b)+.07&&old>=b.y-.02&&player.y<=b.y&&player.v<=0&&(landing<0||b.y>blocks[landing].y))landing=i;}
- if(landing>=0){const b=blocks[landing];player.y=b.y;player.v=0;grounded=true;if(b.type==="checkpoint"&&checkpoint!==landing){checkpoint=landing;say("Checkpoint saved!")}if(b.type==="finish"&&!finished){finished=true;say("OBBY COMPLETED!")}}
+ const old=player.y,walking=grounded;player.v-=17*dt;player.y+=player.v*dt;grounded=false;let landing=-1,top=-Infinity;
+ for(let i=0;i<blocks.length;i++){
+ const b=blocks[i];if(b.collision===false)continue;
+ const hit=slice(b,player.x,player.z);if(!hit)continue;
+ const [low,y]=hit;
+ if(b.type==="lava"){if(Math.min(old,player.y)<=y+.01&&Math.max(old,player.y)+1.75>=low){respawn();say("Lava! Back to safety.");return}continue}
+ const step=walking?4.4*dt*1.5+.012:.02;
+ if(old>=y-step&&player.y<=y+(walking?step:0)&&player.v<=0&&y>top){landing=i;top=y}
+ }
+ if(landing>=0){const b=blocks[landing];player.y=top;player.v=0;grounded=true;if(b.type==="checkpoint"&&checkpoint!==landing){checkpoint=landing;say("Checkpoint saved!")}if(b.type==="finish"&&!finished){finished=true;say("OBBY COMPLETED!")}}
  teleportAt(landing,dt);
  if(player.y<Math.min(...blocks.map(b=>b.y))-7||Math.abs(player.x)>950||Math.abs(player.z)>950){respawn();say("Respawned!")}
  camera.x=lerp(camera.x,player.x,Math.min(1,dt*10));camera.y=lerp(camera.y,player.y,Math.min(1,dt*7));camera.z=lerp(camera.z,player.z,Math.min(1,dt*10));
@@ -320,12 +374,22 @@ $("publishBtn").onclick=()=>{$("gameName").value=currentName;$("shareLink").valu
 // Clerk Core 3: load only when Account is tapped so offline play does not require internet.
 let clerkLoading=false,clerkLoaded=false;
 function script(src,attrs={}){return new Promise((resolve,reject)=>{const s=document.createElement("script");s.src=src;s.crossOrigin="anonymous";for(const [k,v] of Object.entries(attrs))s.setAttribute(k,v);s.onload=resolve;s.onerror=()=>reject(Error("Login service unavailable"));document.head.append(s)});}
-let sunUser=null;
+let sunUser=null,welcomeShown=false;
+$("thanks").onclick=()=>$("welcome").close();
 async function checkShirt(id){
- sunUser=null;
+ sunUser=null;if($("welcome").open)$("welcome").close();
  if(!id||id==="guest"||!window.crypto?.subtle)return;
  const hash=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(id));
- if(Array.from(new Uint8Array(hash),v=>v.toString(16).padStart(2,"0")).join("")==="14ea0defbe2f223e674b0b3afa4895350f9c8206d879f64cff518cc5fbfab051")sunUser=id;
+ if(Array.from(new Uint8Array(hash),v=>v.toString(16).padStart(2,"0")).join("")==="14ea0defbe2f223e674b0b3afa4895350f9c8206d879f64cff518cc5fbfab051"){
+ const user=window.Clerk?.user;if(user?.id!==id||!window.Clerk.isSignedIn)return;
+ sunUser=id;
+ const key="developerWelcome37";
+ if(user.unsafeMetadata?.[key]){store(key,true);return}
+ if(!loadStored(key,false)&&!welcomeShown){
+ welcomeShown=true;store(key,true);$("welcome").showModal();
+ }
+ try{await user.updateMetadata({unsafeMetadata:{[key]:true}})}catch{}
+ }
 }
 async function openAccount(){if(clerkLoading||clerkLoaded)return;clerkLoading=true;const account=$("account");const button=$("accountButton");button.disabled=true;button.textContent="Connecting…";try{await script(CLERK_FRONTEND+"/npm/@clerk/ui@1/dist/ui.browser.js");await script(CLERK_FRONTEND+"/npm/@clerk/clerk-js@6/dist/clerk.browser.js",{"data-clerk-publishable-key":CLERK_PUBLIC_KEY});await window.Clerk.load({ui:{ClerkUI:window.__internal_ClerkUICtor}});clerkLoaded=true;let lastId=null;const update=()=>{const id=window.Clerk.isSignedIn?window.Clerk.user?.id:"guest";if(id===lastId)return;lastId=id;checkShirt(id);account.replaceChildren();if(window.Clerk.isSignedIn){const mount=document.createElement("div");account.append(mount);window.Clerk.mountUserButton(mount);refreshOwner();}else{$("inboxBtn").hidden=true;$("ownerBadge").hidden=true;const login=document.createElement("button"),signup=document.createElement("button");login.textContent="Log In";signup.textContent="Sign Up";login.onclick=()=>window.Clerk.openSignIn();signup.onclick=()=>window.Clerk.openSignUp();account.append(login,signup);}};update();window.Clerk.addListener(update);}catch{button.disabled=false;button.textContent="Retry account";}finally{clerkLoading=false;}}
 $("accountButton").onclick=openAccount;
