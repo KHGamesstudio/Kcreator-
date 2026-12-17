@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Kcreator! V3.8.2</title>
+<title>Kcreator! V3.8.3</title>
 <style>
 :root{color-scheme:dark;font:16px system-ui,-apple-system,sans-serif;--glass:rgba(255,255,255,.10);--line:rgba(255,255,255,.19);--orange:#ffad72;--blue:#79b7fe}
 *{box-sizing:border-box}body{margin:0;min-height:100dvh;height:100dvh;display:flex;flex-direction:column;overflow:hidden;color:#f7faff;background:radial-gradient(ellipse at 5% 5%,#265f9a,transparent 57%),radial-gradient(ellipse at 100% 100%,#8c4d36,transparent 60%),#101d32}
@@ -71,13 +71,21 @@ dialog::backdrop{background:#06142b80}
 #admin button{width:100%;margin:3px 0}
 #inboxBtn{border-color:#ffa75e}
 #gearK button{white-space:nowrap}
+#newsBtn{display:flex;width:100%;align-items:center;gap:10px;margin:0 0 12px;background:linear-gradient(110deg,#125da8,#153761);font-weight:750;font-size:18px;border:1px solid #72c1ff80}
+#newFlag{font-size:11px;letter-spacing:1px;border-radius:20px;background:#ffad57;color:#301803;padding:4px 8px}
+.newsLink{margin-left:auto;font-size:14px;font-weight:500;color:#e5f3ff}
+#news article{padding:20px;margin:14px 0;border:1px solid #ffffff30;border-radius:18px;background:#0c213ad9}
+#news article:first-of-type{background:linear-gradient(120deg,#17529a,#102443);border-left:5px solid #ffad57}
+#news article small{color:#ffc483;letter-spacing:1px;font-weight:750}
+#news article h2{margin:9px 0;font-size:23px}
+#news article p{line-height:1.5;color:#e2eeff;margin:8px 0 12px}
 </style>
 </head>
 <body>
 <div id="kcreator-app" data-kcreator-root>
-<header><div class="brand">Kcreator! <small>V3.8.2</small></div><span id="ownerBadge" hidden style="color:#8ed4ff">khalidkh ✓</span><span id="devTag" hidden>★ M2017m</span><button id="coinBtn" aria-label="Kcoins and Avatar Shop"><i>K</i> <span id="balance">0</span> <span>Kcoins</span></button><div id="account"><button id="accountButton">Account</button></div></header>
+<header><div class="brand">Kcreator! <small>V3.8.3</small></div><span id="ownerBadge" hidden style="color:#8ed4ff">khalidkh ✓</span><span id="devTag" hidden>★ M2017m</span><button id="coinBtn" aria-label="Kcoins and Avatar Shop"><i>K</i> <span id="balance">0</span> <span>Kcoins</span></button><div id="account"><button id="accountButton">Account</button></div></header>
 <dialog id="welcome"><strong>★ M2017m</strong><div class="shirt" aria-label="Red and yellow T-shirt"></div><h2>Wellcome to the Developers</h2><p>Your red and yellow T-shirt is ready!</p><button id="thanks">Awesome!</button></dialog>
-<dialog id="cinema" aria-label="Kcreator credits"><div id="screenRoll"><div id="teamRoll"><small>A KH Games Production</small><h1>Kcreator!</h1><h2>Leadership</h2><small>Founder</small><b>Khalidkh</b><small>Game Director</small><b>Kh</b><small>Co-Developer</small><b>M2017m</b><small>Creative Director</small><b>Khalidkh</b><h2>Development</h2><small>Lead Developer</small><b>Khalidkh</b><small>Programming</small><b>ChatGPT</b><small>Game Mechanics</small><b>KH Games</b><small>Physics System</small><b>ChatGPT</b><small>Multiplayer Development</small><b>KH Games</b><small>Account System</small><b>Clerk</b><h2>Design</h2><small>Interface Design</small><b>Khalidkh</b><small>Avatar Design</small><b>KH Games</b><small>Color Theme</small><b>Kh</b><small>Visual Effects</small><b>ChatGPT</b><h2>Feature Ideas</h2><small>Scale X, Y, Z</small><b>M2017m</b><small>Rotate X, Y, Z</small><b>M2017m</b><small>Lava Blocks</small><b>M2017m</b><small>Kcoins</small><b>Khalidkh &amp; ChatGPT</b><small>Avatar Shop</small><b>KH Games</b><h2>Testing</h2><small>Lead Tester</small><b>Khalidkh</b><small>Feature Testing</small><b>M2017m</b><small>Bug Fixes</small><b>ChatGPT</b><small>Community Feedback</small><b>Kcreator Players</b><h2>Technology</h2><small>Game Engine</small><b>HTML, CSS &amp; JavaScript</b><small>Website Hosting</small><b>GitHub Pages</b><small>Authentication</small><b>Clerk</b><h2>Special Thanks</h2><b>M2017m</b><b>Every Kcreator player</b><b>Every bug reporter</b><b>Everyone supporting KH Games</b><h2>A Message From KH Games</h2><p>“Every great game starts with an idea. Every great creator starts with imagination.”</p><h2>Thank you for playing!</h2><b>© 2026 KH Games</b><small>All rights reserved. · Version 3.8.2</small></div></div><div id="filmBar"><button id="scoreBtn">Music off</button><button id="holdBtn">Pause</button><button id="skipBtn">Skip</button></div></dialog><dialog id="wallet" aria-label="Kcoin menu">
+<dialog id="cinema" aria-label="Kcreator credits"><div id="screenRoll"><div id="teamRoll"><small>A KH Games Production</small><h1>Kcreator!</h1><h2>Leadership</h2><small>Founder</small><b>Khalidkh</b><small>Game Director</small><b>Kh</b><small>Co-Developer</small><b>M2017m</b><small>Creative Director</small><b>Khalidkh</b><h2>Development</h2><small>Lead Developer</small><b>Khalidkh</b><small>Programming</small><b>ChatGPT</b><small>Game Mechanics</small><b>KH Games</b><small>Physics System</small><b>ChatGPT</b><small>Multiplayer Development</small><b>KH Games</b><small>Account System</small><b>Clerk</b><h2>Design</h2><small>Interface Design</small><b>Khalidkh</b><small>Avatar Design</small><b>KH Games</b><small>Color Theme</small><b>Kh</b><small>Visual Effects</small><b>ChatGPT</b><h2>Feature Ideas</h2><small>Scale X, Y, Z</small><b>M2017m</b><small>Rotate X, Y, Z</small><b>M2017m</b><small>Lava Blocks</small><b>M2017m</b><small>Kcoins</small><b>Khalidkh &amp; ChatGPT</b><small>Avatar Shop</small><b>KH Games</b><h2>Testing</h2><small>Lead Tester</small><b>Khalidkh</b><small>Feature Testing</small><b>M2017m</b><small>Bug Fixes</small><b>ChatGPT</b><small>Community Feedback</small><b>Kcreator Players</b><h2>Technology</h2><small>Game Engine</small><b>HTML, CSS &amp; JavaScript</b><small>Website Hosting</small><b>GitHub Pages</b><small>Authentication</small><b>Clerk</b><h2>Special Thanks</h2><b>M2017m</b><b>Every Kcreator player</b><b>Every bug reporter</b><b>Everyone supporting KH Games</b><h2>A Message From KH Games</h2><p>“Every great game starts with an idea. Every great creator starts with imagination.”</p><h2>Thank you for playing!</h2><b>© 2026 KH Games</b><small>All rights reserved. · Version 3.8.3</small></div></div><div id="filmBar"><button id="scoreBtn">Music off</button><button id="holdBtn">Pause</button><button id="skipBtn">Skip</button></div></dialog><dialog id="wallet" aria-label="Kcoin menu">
 <div id="walletHead"><strong id="totalK"></strong><button id="closeK">Done</button></div>
 <small id="syncText"></small>
 <h3>Rewards</h3>
@@ -96,11 +104,21 @@ dialog::backdrop{background:#06142b80}
 <button id="exitA">Done</button></div></dialog><main>
 <section class="page" id="home">
   <div class="hero"><h1>Make your<br>own world.</h1><p class="sub">Build a 3D Obby, play it, or invite friends.</p></div>
-  <div class="home-grid">
+  <button id="newsBtn">News <span id="newFlag">NEW</span><span class="newsLink">Game updates →</span></button>
+<div class="home-grid">
     <button class="home-card primary" id="createBtn"><strong>Create</strong><small>Build and edit platforms</small></button>
     <button class="home-card accent" id="multiBtn"><strong>Play</strong><small>Find games and join friends</small></button>
     <button class="home-card" id="friendsBtn"><strong>Friends</strong><small>Save room codes from friends</small></button><button class="home-card" id="feedbackBtn"><strong>Feedback</strong><small>Report bugs or suggest features</small></button><button class="home-card" id="inboxBtn" hidden><strong>Admin Panel</strong><small>Feedback, game tools and Kcoins</small></button><button class="home-card" id="libraryBtn"><strong>My Games</strong><small>Open local projects</small></button><button class="home-card" id="creditsBtn"><strong>Credits</strong><small>Meet the Kcreator team</small></button>
   </div>
+</section>
+<section class="page" id="news" hidden aria-labelledby="newsTitle">
+<button id="newsBack">← Home</button>
+<h1 id="newsTitle">Kcreator News</h1>
+<article data-release="3.8.3"><small>V3.8.3 · LATEST</small><h2>Welcome to News!</h2><p>Find game updates here. The orange badge shows when there’s a new post to read.</p></article>
+<article><small>V3.8.2 · BUILD &amp; STYLE</small><h2>Go big with 10× blocks</h2><p>Choose a block and tap <b>Scale &amp; rotate</b>. Stretch just one axis to make a bridge, or raise Y to build a tower.</p><p>The shop now has 10 shirts. Preview your look before tapping <b>Pay Kcoins</b>.</p><button id="newsBuild">Open builder →</button></article>
+<article><small>V3.8.1 · REWARDS</small><h2>Earn your first Kcoins</h2><p>Collect 25 daily and 45 weekly. Every 10 minutes of play earns 25 more. Each new achievement earns 30.</p><button id="newsShop">View rewards &amp; shop →</button></article>
+<article><small>V3.8 · CREDITS</small><h2>Meet the team</h2><p>See who helped make Kcreator. Tap Music during the credits to hear the tune.</p><button id="newsCredits">Watch credits →</button></article>
+<article><small>V3.7 · BUILDER</small><h2>Watch out for Lava!</h2><p>M2017m suggested Lava, scaling and rotation. Try a tilted platform over a Lava pit with a checkpoint nearby.</p></article>
 </section>
 <section class="page" id="editor" hidden>
  <div id="toolbox">
@@ -642,6 +660,16 @@ $("backupA").onclick=()=>{if(!isAdmin())return;
  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(savedGames())],{type:"application/json"}));a.download="Kcreator-games.json";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
 };
 $("refreshInbox").onclick=inbox;
+const latestNews=$("news").querySelector("article").dataset.release;
+$("newFlag").hidden=loadStored("kcNewsRead","")===latestNews;
+$("newsBtn").onclick=()=>{
+ page("news");$("news").scrollTop=0;$("newFlag").hidden=true;
+ store("kcNewsRead",latestNews);$("newsBack").focus();
+};
+$("newsBack").onclick=()=>{page("home");$("newsBtn").focus()};
+$("newsBuild").onclick=()=>$("createBtn").click();
+$("newsShop").onclick=()=>$("coinBtn").click();
+$("newsCredits").onclick=()=>$("creditsBtn").click();
 function renderFriends(){const root=$("friendList");root.replaceChildren();const list=loadStored("friendCodesV27",[]);for(const code of list){const row=document.createElement("div");row.className="card";const label=document.createElement("p");label.textContent=code;const copy=document.createElement("button");copy.textContent="Copy room code";copy.onclick=()=>copyText(code,()=>{});const remove=document.createElement("button");remove.textContent="Remove";remove.onclick=()=>{store("friendCodesV27",list.filter(x=>x!==code));renderFriends()};row.append(label,copy,remove);root.append(row)}}
 $("friendsBtn").onclick=()=>{page("friends");renderFriends()};$("addFriend").onclick=()=>{const code=$("friendCode").value.trim();if(!/^[a-f0-9]{32}$/i.test(code)){alert("Enter a valid private room code.");return}const list=loadStored("friendCodesV27",[]);if(!list.includes(code)&&list.length<50)store("friendCodesV27",[...list,code]);$("friendCode").value="";renderFriends()};
 }
