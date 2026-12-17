@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Kcreator! V3.8.1</title>
+<title>Kcreator! V3.8.2</title>
 <style>
 :root{color-scheme:dark;font:16px system-ui,-apple-system,sans-serif;--glass:rgba(255,255,255,.10);--line:rgba(255,255,255,.19);--orange:#ffad72;--blue:#79b7fe}
 *{box-sizing:border-box}body{margin:0;min-height:100dvh;height:100dvh;display:flex;flex-direction:column;overflow:hidden;color:#f7faff;background:radial-gradient(ellipse at 5% 5%,#265f9a,transparent 57%),radial-gradient(ellipse at 100% 100%,#8c4d36,transparent 60%),#101d32}
@@ -28,7 +28,7 @@ body{display:block}
 dialog::backdrop{background:#06142b80}
 #shape{margin:auto 12px auto auto;width:min(350px,92vw)}
 #shape header{display:flex;justify-content:space-between;align-items:center;padding:0}
-#axes label{display:grid;grid-template-columns:76px 1fr 56px;align-items:center;gap:6px;min-height:44px;font-size:14px}
+#axes label{display:grid;grid-template-columns:76px 1fr 66px;align-items:center;gap:6px;min-height:44px;font-size:14px}
 #axes input{width:100%;min-width:0;accent-color:#52cfff}
 #axes output{text-align:right;font-variant-numeric:tabular-nums}
 #axes label:nth-child(4){border-top:1px solid #ffffff35;margin-top:8px;padding-top:8px}
@@ -64,13 +64,20 @@ dialog::backdrop{background:#06142b80}
 #meterK{width:100%;accent-color:#ffb34e}
 #gearK>div{border-bottom:1px solid #ffffff20}
 @media(max-width:600px){#coinBtn span:last-child{display:none}}
+#payNow,#exitA{background:#ffb449;color:#132643;font-weight:bold}
+#payBox,#admin{width:min(400px,92vw);background:linear-gradient(155deg,#183d70,#0e1d34);text-align:center}
+#admin small,#payBox small{color:#ffc16e;letter-spacing:2px}
+#sample{height:90px;width:106px;margin:auto;clip-path:polygon(30% 0,40% 12%,60% 12%,70% 0,100% 19%,86% 48%,77% 43%,77% 100%,23% 100%,23% 43%,14% 48%,0 19%)}
+#admin button{width:100%;margin:3px 0}
+#inboxBtn{border-color:#ffa75e}
+#gearK button{white-space:nowrap}
 </style>
 </head>
 <body>
 <div id="kcreator-app" data-kcreator-root>
-<header><div class="brand">Kcreator! <small>V3.8.1</small></div><span id="ownerBadge" hidden style="color:#8ed4ff">khalidkh ✓</span><span id="devTag" hidden>★ M2017m</span><button id="coinBtn" aria-label="Kcoins and Avatar Shop"><i>K</i> <span id="balance">0</span> <span>Kcoins</span></button><div id="account"><button id="accountButton">Account</button></div></header>
+<header><div class="brand">Kcreator! <small>V3.8.2</small></div><span id="ownerBadge" hidden style="color:#8ed4ff">khalidkh ✓</span><span id="devTag" hidden>★ M2017m</span><button id="coinBtn" aria-label="Kcoins and Avatar Shop"><i>K</i> <span id="balance">0</span> <span>Kcoins</span></button><div id="account"><button id="accountButton">Account</button></div></header>
 <dialog id="welcome"><strong>★ M2017m</strong><div class="shirt" aria-label="Red and yellow T-shirt"></div><h2>Wellcome to the Developers</h2><p>Your red and yellow T-shirt is ready!</p><button id="thanks">Awesome!</button></dialog>
-<dialog id="cinema" aria-label="Kcreator credits"><div id="screenRoll"><div id="teamRoll"><small>A KH Games Production</small><h1>Kcreator!</h1><h2>Leadership</h2><small>Founder</small><b>Khalidkh</b><small>Game Director</small><b>Kh</b><small>Co-Developer</small><b>M2017m</b><small>Creative Director</small><b>Khalidkh</b><h2>Development</h2><small>Lead Developer</small><b>Khalidkh</b><small>Programming</small><b>ChatGPT</b><small>Game Mechanics</small><b>KH Games</b><small>Physics System</small><b>ChatGPT</b><small>Multiplayer Development</small><b>KH Games</b><small>Account System</small><b>Clerk</b><h2>Design</h2><small>Interface Design</small><b>Khalidkh</b><small>Avatar Design</small><b>KH Games</b><small>Color Theme</small><b>Kh</b><small>Visual Effects</small><b>ChatGPT</b><h2>Feature Ideas</h2><small>Scale X, Y, Z</small><b>M2017m</b><small>Rotate X, Y, Z</small><b>M2017m</b><small>Lava Blocks</small><b>M2017m</b><small>Kcoins</small><b>Khalidkh &amp; ChatGPT</b><small>Avatar Shop</small><b>KH Games</b><h2>Testing</h2><small>Lead Tester</small><b>Khalidkh</b><small>Feature Testing</small><b>M2017m</b><small>Bug Fixes</small><b>ChatGPT</b><small>Community Feedback</small><b>Kcreator Players</b><h2>Technology</h2><small>Game Engine</small><b>HTML, CSS &amp; JavaScript</b><small>Website Hosting</small><b>GitHub Pages</b><small>Authentication</small><b>Clerk</b><h2>Special Thanks</h2><b>M2017m</b><b>Every Kcreator player</b><b>Every bug reporter</b><b>Everyone supporting KH Games</b><h2>A Message From KH Games</h2><p>“Every great game starts with an idea. Every great creator starts with imagination.”</p><h2>Thank you for playing!</h2><b>© 2026 KH Games</b><small>All rights reserved. · Version 3.8.1</small></div></div><div id="filmBar"><button id="scoreBtn">Music off</button><button id="holdBtn">Pause</button><button id="skipBtn">Skip</button></div></dialog><dialog id="wallet" aria-label="Kcoin menu">
+<dialog id="cinema" aria-label="Kcreator credits"><div id="screenRoll"><div id="teamRoll"><small>A KH Games Production</small><h1>Kcreator!</h1><h2>Leadership</h2><small>Founder</small><b>Khalidkh</b><small>Game Director</small><b>Kh</b><small>Co-Developer</small><b>M2017m</b><small>Creative Director</small><b>Khalidkh</b><h2>Development</h2><small>Lead Developer</small><b>Khalidkh</b><small>Programming</small><b>ChatGPT</b><small>Game Mechanics</small><b>KH Games</b><small>Physics System</small><b>ChatGPT</b><small>Multiplayer Development</small><b>KH Games</b><small>Account System</small><b>Clerk</b><h2>Design</h2><small>Interface Design</small><b>Khalidkh</b><small>Avatar Design</small><b>KH Games</b><small>Color Theme</small><b>Kh</b><small>Visual Effects</small><b>ChatGPT</b><h2>Feature Ideas</h2><small>Scale X, Y, Z</small><b>M2017m</b><small>Rotate X, Y, Z</small><b>M2017m</b><small>Lava Blocks</small><b>M2017m</b><small>Kcoins</small><b>Khalidkh &amp; ChatGPT</b><small>Avatar Shop</small><b>KH Games</b><h2>Testing</h2><small>Lead Tester</small><b>Khalidkh</b><small>Feature Testing</small><b>M2017m</b><small>Bug Fixes</small><b>ChatGPT</b><small>Community Feedback</small><b>Kcreator Players</b><h2>Technology</h2><small>Game Engine</small><b>HTML, CSS &amp; JavaScript</b><small>Website Hosting</small><b>GitHub Pages</b><small>Authentication</small><b>Clerk</b><h2>Special Thanks</h2><b>M2017m</b><b>Every Kcreator player</b><b>Every bug reporter</b><b>Everyone supporting KH Games</b><h2>A Message From KH Games</h2><p>“Every great game starts with an idea. Every great creator starts with imagination.”</p><h2>Thank you for playing!</h2><b>© 2026 KH Games</b><small>All rights reserved. · Version 3.8.2</small></div></div><div id="filmBar"><button id="scoreBtn">Music off</button><button id="holdBtn">Pause</button><button id="skipBtn">Skip</button></div></dialog><dialog id="wallet" aria-label="Kcoin menu">
 <div id="walletHead"><strong id="totalK"></strong><button id="closeK">Done</button></div>
 <small id="syncText"></small>
 <h3>Rewards</h3>
@@ -80,13 +87,19 @@ dialog::backdrop{background:#06142b80}
 <p>Play 10 minutes · +25 K <span id="timeK"></span></p><progress id="meterK" max="600"></progress>
 <h3>Achievements · +30 K each</h3><div id="goalsK"></div>
 <h3>Avatar Shop</h3><small>Spend earned Kcoins only. Buying an item puts it on your avatar.</small>
-<div id="gearK"></div></dialog><main>
+<div id="gearK"></div></dialog><dialog id="payBox"><small>AVATAR SHOP</small><h2 id="buyName"></h2><div id="sample"></div><p id="bill"></p><button id="cancelBuy">Cancel</button> <button id="payNow">Pay Kcoins</button></dialog>
+<dialog id="admin"><small>KH GAMES · OWNER</small><h2>Admin Panel</h2><div id="statsA"></div>
+<p id="adminMsg" role="status"></p><div class="stack">
+<button id="readA">Feedback inbox</button><button id="backupA">Export my saved games</button>
+<button id="jumpA">Solo high jump · Off</button><button id="speedA">Solo speed boost · Off</button>
+<button id="grantA">Add 100 Kcoins to my wallet</button>
+<button id="exitA">Done</button></div></dialog><main>
 <section class="page" id="home">
   <div class="hero"><h1>Make your<br>own world.</h1><p class="sub">Build a 3D Obby, play it, or invite friends.</p></div>
   <div class="home-grid">
     <button class="home-card primary" id="createBtn"><strong>Create</strong><small>Build and edit platforms</small></button>
     <button class="home-card accent" id="multiBtn"><strong>Play</strong><small>Find games and join friends</small></button>
-    <button class="home-card" id="friendsBtn"><strong>Friends</strong><small>Save room codes from friends</small></button><button class="home-card" id="feedbackBtn"><strong>Feedback</strong><small>Report bugs or suggest features</small></button><button class="home-card" id="inboxBtn" hidden><strong>Owner Inbox</strong><small>Private feedback</small></button><button class="home-card" id="libraryBtn"><strong>My Games</strong><small>Open local projects</small></button><button class="home-card" id="creditsBtn"><strong>Credits</strong><small>Meet the Kcreator team</small></button>
+    <button class="home-card" id="friendsBtn"><strong>Friends</strong><small>Save room codes from friends</small></button><button class="home-card" id="feedbackBtn"><strong>Feedback</strong><small>Report bugs or suggest features</small></button><button class="home-card" id="inboxBtn" hidden><strong>Admin Panel</strong><small>Feedback, game tools and Kcoins</small></button><button class="home-card" id="libraryBtn"><strong>My Games</strong><small>Open local projects</small></button><button class="home-card" id="creditsBtn"><strong>Credits</strong><small>Meet the Kcreator team</small></button>
   </div>
 </section>
 <section class="page" id="editor" hidden>
@@ -161,7 +174,7 @@ function axes(b){
  const a={};
  for(const k of ['sx','sy','sz','rx','ry','rz']){
  const scale=k[0]==='s';
- a[k]=Number.isFinite(b[k])?clamp(b[k],scale?.25:-180,scale?4:180):scale?1:0;
+ a[k]=Number.isFinite(b[k])?clamp(b[k],scale?.25:-180,scale?10:180):scale?1:0;
  }return a;
 }
 function geometry(b){
@@ -194,7 +207,7 @@ $("doneShape").onclick=()=>$("shape").close();
 $("clearShape").onclick=()=>{Object.assign(blocks[selected],axes({}));syncBlockSettings()};
 for(const k of Object.keys(axes({}))){
  const scale=k[0]==='s',label=document.createElement('label');
- label.innerHTML=(scale?'Scale ':'Rotate ')+k[1].toUpperCase()+'<input id="'+k+'" type="range" '+(scale?'min=".25" max="4" step=".05"':'min="-180" max="180" step="5"')+'><output id="'+k+'Out"></output>';
+ label.innerHTML=(scale?'Scale ':'Rotate ')+k[1].toUpperCase()+'<input id="'+k+'" type="range" '+(scale?'min=".25" max="10" step=".05"':'min="-180" max="180" step="5"')+'><output id="'+k+'Out"></output>';
  $("axes").append(label);
  $(k).oninput=()=>{blocks[selected][k]=Number($(k).value);syncBlockSettings()};
 }
@@ -234,7 +247,7 @@ function resetJoy(){joystickX=joystickZ=0;$("stick").style.transform="translate(
 const joy=$("joystick");
 function moveJoy(e){const r=joy.getBoundingClientRect(),x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height/2,scale=Math.min(1,34/(Math.hypot(x,y)||1));joystickX=x*scale/34;joystickZ=-y*scale/34;$("stick").style.transform="translate("+x*scale+"px,"+y*scale+"px)";}
 joy.onpointerdown=e=>{e.preventDefault();joy.setPointerCapture(e.pointerId);moveJoy(e)};joy.onpointermove=e=>{if(joy.hasPointerCapture(e.pointerId))moveJoy(e)};joy.onpointerup=joy.onpointercancel=joy.onlostpointercapture=resetJoy;
-function jump(){if(playing&&grounded){player.v=7.8;grounded=false}}
+function jump(){if(playing&&grounded){player.v=mode==="solo"&&highJump&&isAdmin()?12:7.8;grounded=false}}
 $("jump").onpointerdown=e=>{e.preventDefault();jump()};
 window.addEventListener("keydown",e=>{if(!playing||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;const k=e.key.toLowerCase();if(["arrowleft","arrowright","arrowup","arrowdown","w","a","s","d"," "].includes(k)){e.preventDefault();inputKeys.add(k);if(k===" "&&!e.repeat)jump();}});
 window.addEventListener("keyup",e=>inputKeys.delete(e.key.toLowerCase()));window.addEventListener("blur",()=>{inputKeys.clear();resetJoy()});
@@ -249,7 +262,7 @@ let view={x:0,y:0,z:0,s:40};
 function project(x,y,z){x-=view.x;y-=view.y;z-=view.z;const a=x*Math.cos(camera.angle)-z*Math.sin(camera.angle),b=x*Math.sin(camera.angle)+z*Math.cos(camera.angle);return [cssW/2+a*view.s,cssH*(playing?.57:.5)-(b*Math.sin(camera.pitch)+y*Math.cos(camera.pitch))*view.s,b*Math.cos(camera.pitch)-y*Math.sin(camera.pitch)];}
 function box(b,id){const g=geometry(b),points=Array.from({length:8},(_,i)=>project(...g.point(i%4===0||i%4===3?-1:1,i<4?-1:1,i%4<2?-1:1)));[[4,5,6,7],[0,1,5,4],[1,2,6,5],[2,3,7,6],[3,0,4,7],[0,3,2,1]].forEach((indices,i)=>{const pts=indices.map(j=>points[j]);faces.push({kind:"box",id,points:pts,color:b.type==="lava"?(i?b.color:"#ffad20"):b.color,portal:i===0&&isPortal(b)?b:null,opacity:blockOpacity(b)/100,collision:b.collision!==false,shade:i?(.12+(i%3)*.09):0,depth:pts.reduce((a,p)=>a+p[2],0)/4})});}
 function path(points){ctx.beginPath();points.forEach((pt,i)=>i?ctx.lineTo(pt[0],pt[1]):ctx.moveTo(pt[0],pt[1]));ctx.closePath();}
-function ellipse(q,w,h,color,light=true){const rx=Math.max(1,w*view.s/2),ry=Math.max(1,h*view.s/2);ctx.beginPath();ctx.ellipse(q[0],q[1],rx,ry,0,0,Math.PI*2);if(color==="sunshirt"){const g=ctx.createLinearGradient(0,q[1]-ry,0,q[1]+ry);g.addColorStop(0,"#ff1020");g.addColorStop(.24,"#ff2520");g.addColorStop(1,"#ffed00");ctx.fillStyle=g;}else if(light){const grad=ctx.createRadialGradient(q[0]-rx*.33,q[1]-ry*.32,0,q[0],q[1],Math.max(rx,ry));grad.addColorStop(0,color);grad.addColorStop(.72,color);grad.addColorStop(1,"#172337");ctx.fillStyle=grad;}else ctx.fillStyle=color;ctx.fill();}
+function ellipse(q,w,h,color,light=true){const rx=Math.max(1,w*view.s/2),ry=Math.max(1,h*view.s/2);ctx.beginPath();ctx.ellipse(q[0],q[1],rx,ry,0,0,Math.PI*2);if(Object.hasOwn(stripes,color)){const g=ctx.createLinearGradient(0,q[1]-ry,0,q[1]+ry);stripes[color].forEach((c,i,a)=>g.addColorStop(i/(a.length-1),c));ctx.fillStyle=g;}else if(light){const grad=ctx.createRadialGradient(q[0]-rx*.33,q[1]-ry*.32,0,q[0],q[1],Math.max(rx,ry));grad.addColorStop(0,color);grad.addColorStop(.72,color);grad.addColorStop(1,"#172337");ctx.fillStyle=grad;}else ctx.fillStyle=color;ctx.fill();}
 function avatar(a,remote=false){const center=project(a.x,a.y,a.z);faces.push({kind:"avatar",a,remote,depth:center[2]-.35});}
 function drawAvatar(a,remote){const parts=[],rot=a.rotation,walk=a.walk||0,swing=a.moving?Math.sin(walk)*.16:0,bob=a.moving?Math.abs(Math.sin(walk))*.035:0;
  function part(x,y,z,w,h,color,lit=true){const rx=x*Math.cos(rot)+z*Math.sin(rot),rz=-x*Math.sin(rot)+z*Math.cos(rot);const q=project(a.x+rx,a.y+y+bob,a.z+rz);parts.push({q,w,h,color,lit});}
@@ -303,7 +316,7 @@ function teleportAt(landing,dt){
  Object.assign(camera,{x:target.x,y:target.y,z:target.z});portalCooldown=.8;say("Teleported! Portal "+portalId(b));
 }
 function physics(dt){let ix=joystickX+(inputKeys.has("d")||inputKeys.has("arrowright")?1:0)-(inputKeys.has("a")||inputKeys.has("arrowleft")?1:0),iz=joystickZ+(inputKeys.has("w")||inputKeys.has("arrowup")?1:0)-(inputKeys.has("s")||inputKeys.has("arrowdown")?1:0);const mag=Math.max(1,Math.hypot(ix,iz));ix/=mag;iz/=mag;const mx=ix*Math.cos(camera.angle)+iz*Math.sin(camera.angle),mz=-ix*Math.sin(camera.angle)+iz*Math.cos(camera.angle);
- player.moving=Math.hypot(mx,mz)>.08;if(player.moving){player.x+=mx*4.4*dt;player.z+=mz*4.4*dt;const target=Math.atan2(mx,mz);player.rotation=wrap(player.rotation+wrap(target-player.rotation)*Math.min(1,dt*15));player.walk+=dt*13;}
+ player.moving=Math.hypot(mx,mz)>.08;if(player.moving){player.x+=mx*(mode==="solo"&&fastSolo&&isAdmin()?7:4.4)*dt;player.z+=mz*(mode==="solo"&&fastSolo&&isAdmin()?7:4.4)*dt;const target=Math.atan2(mx,mz);player.rotation=wrap(player.rotation+wrap(target-player.rotation)*Math.min(1,dt*15));player.walk+=dt*13;}
  const old=player.y,walking=grounded;player.v-=17*dt;player.y+=player.v*dt;grounded=false;let landing=-1,top=-Infinity;
  for(let i=0;i<blocks.length;i++){
  const b=blocks[i];if(b.collision===false)continue;
@@ -439,14 +452,39 @@ async function checkShirt(id){
  if(acknowledged||loadStored(key,false)){syncSeen(user);return}
  welcome.showModal();
 }
+const stripes={sunshirt:['#ff1020','#ff6420','#ffed00'],ocean:['#132894','#0c92ff','#24f8df'],sky:['#5ceaff','#955bfa','#ff69ad'],royal:['#6d379a','#ffd149','#fff49a'],galaxy:['#210d65','#9d35fa','#36ddff'],legend:['#006aff','#58cfff','#ffad32','#fa5314']};
 const gear=[
- ['Lagoon shirt','shirt',25,'#22e5be'],['Berry shirt','shirt',30,'#f454aa'],['Sunset gradient','shirt',60,'sunshirt'],
- ['Ice pants','pants',35,'#8adbff'],['Violet pants','pants',40,'#9454ff'],['Gold cap','hat',45,'#ffbe28'],['Sky cap','hat',45,'#33acff']
+ ['Lagoon shirt','shirt',25,'#22e5be'],['Berry shirt','shirt',30,'#f454aa'],['Sunset gradient','shirt',180,'sunshirt'],
+ ['Ice pants','pants',35,'#8adbff'],['Violet pants','pants',40,'#9454ff'],['Gold cap','hat',45,'#ffbe28'],['Sky cap','hat',45,'#33acff'],
+ ['Frost shirt','shirt',95,'#92f6ff'],['Citrus shirt','shirt',125,'#b9f72a'],
+ ['Ocean rush','shirt',250,'ocean'],['Neon sky','shirt',400,'sky'],
+ ['Royal gold','shirt',600,'royal'],['Galaxy glow','shirt',850,'galaxy'],
+ ['KH Legend','shirt',1200,'legend']
 ];
 const goals=['Save your first game','Reach a checkpoint','Finish an Obby'];
 const wallet=$('wallet'),coinButton=$('coinBtn');
 let purse,holder,saveQueue=Promise.resolve(),syncText,clock=performance.now();
+let purchase=null;
+function review(i){
+ if(purse.owned.includes(i))return dress(i);
+ const [name,slot,cost,tint]=gear[i];
+ if(purse.coins<cost||$("payBox").open)return;
+ purchase={i,state:purse};
+ $("buyName").textContent=name;
+ $("sample").style.background=stripes[tint]?'linear-gradient('+stripes[tint].join(',')+')':tint;
+ $("sample").style.clipPath=slot==='shirt'?'':slot==='pants'?'polygon(15% 0,85% 0,90% 100%,55% 100%,50% 42%,45% 100%,10% 100%)':'ellipse(48% 32%)';
+ $("bill").textContent=cost+" Kcoins · "+(purse.coins-cost)+" left after purchase";
+ $("payBox").showModal();
+}
+$("cancelBuy").onclick=()=>{purchase=null;$("payBox").close()};
+$("payNow").onclick=()=>{
+ const item=purchase;purchase=null;$("payBox").close();
+ if(item&&item.state===purse&&!purse.owned.includes(item.i))dress(item.i);
+};
 function switchWallet(id){
+ purchase=null;if($("payBox").open)$("payBox").close();
+ if($("admin").open)$("admin").close();
+
  holder=id||'guest';
  const local=loadStored('kc381:'+holder,null),cloud=holder==='guest'?null:window.Clerk?.user?.unsafeMetadata?.kc381;
  const w=(local?.modified||0)>(cloud?.modified||0)?local:cloud;
@@ -511,10 +549,10 @@ function paintWallet(){
  const row=document.createElement('p');row.textContent=(purse.won.includes(i)?'✓  ':'○  ')+g;return row}));
  $('gearK').replaceChildren(...gear.map(([name,slot,cost,tint],i)=>{
  const row=document.createElement('div'),chip=document.createElement('i'),btn=document.createElement('button');
- chip.style.background=tint==='sunshirt'?'linear-gradient(#f22,#ffed00)':tint;
+ chip.style.background=stripes[tint]?'linear-gradient('+stripes[tint].join(',')+')':tint;
  const owned=purse.owned.includes(i);
- btn.textContent=owned?(purse.wear[slot]===i?'Remove':'Wear'):'Buy · '+cost+' K';
- btn.disabled=!owned&&purse.coins<cost;btn.onclick=()=>dress(i);
+ btn.textContent=owned?(purse.wear[slot]===i?'Remove':'Wear'):'View · '+cost+' K';
+ btn.disabled=!owned&&purse.coins<cost;btn.onclick=()=>review(i);
  row.append(chip,name,btn);return row}));
 }
 coinButton.onclick=()=>{paintWallet();wallet.showModal();wallet.scrollTop=0};
@@ -530,7 +568,7 @@ setInterval(()=>{
 document.addEventListener('visibilitychange',()=>{clock=performance.now();if(document.hidden&&playing)persistCoins()});
 wallet.onclose=()=>{clock=performance.now()};
 
-async function openAccount(){if(clerkLoading||clerkLoaded)return;clerkLoading=true;const account=$("account");const button=$("accountButton");button.disabled=true;button.textContent="Connecting…";try{await script(CLERK_FRONTEND+"/npm/@clerk/ui@1/dist/ui.browser.js");await script(CLERK_FRONTEND+"/npm/@clerk/clerk-js@6/dist/clerk.browser.js",{"data-clerk-publishable-key":CLERK_PUBLIC_KEY});await window.Clerk.load({ui:{ClerkUI:window.__internal_ClerkUICtor}});clerkLoaded=true;let lastId=null;const update=()=>{const id=window.Clerk.isSignedIn?window.Clerk.user?.id:"guest";if(id===lastId)return;lastId=id;switchWallet(id);checkShirt(id);account.replaceChildren();if(window.Clerk.isSignedIn){const mount=document.createElement("div");account.append(mount);window.Clerk.mountUserButton(mount);refreshOwner();}else{$("inboxBtn").hidden=true;$("ownerBadge").hidden=true;const login=document.createElement("button"),signup=document.createElement("button");login.textContent="Log In";signup.textContent="Sign Up";login.onclick=()=>window.Clerk.openSignIn();signup.onclick=()=>window.Clerk.openSignUp();account.append(login,signup);}};update();window.Clerk.addListener(update);}catch{button.disabled=false;button.textContent="Retry account";}finally{clerkLoading=false;}}
+async function openAccount(){if(clerkLoading||clerkLoaded)return;clerkLoading=true;const account=$("account");const button=$("accountButton");button.disabled=true;button.textContent="Connecting…";try{await script(CLERK_FRONTEND+"/npm/@clerk/ui@1/dist/ui.browser.js");await script(CLERK_FRONTEND+"/npm/@clerk/clerk-js@6/dist/clerk.browser.js",{"data-clerk-publishable-key":CLERK_PUBLIC_KEY});await window.Clerk.load({ui:{ClerkUI:window.__internal_ClerkUICtor}});clerkLoaded=true;let lastId=null;const update=()=>{const id=window.Clerk.isSignedIn?window.Clerk.user?.id:"guest";if(id===lastId)return;verifiedAdmin=highJump=fastSolo=false;lastId=id;switchWallet(id);checkShirt(id);account.replaceChildren();if(window.Clerk.isSignedIn){const mount=document.createElement("div");account.append(mount);window.Clerk.mountUserButton(mount);refreshOwner();}else{$("inboxBtn").hidden=true;$("ownerBadge").hidden=true;const login=document.createElement("button"),signup=document.createElement("button");login.textContent="Log In";signup.textContent="Sign Up";login.onclick=()=>window.Clerk.openSignIn();signup.onclick=()=>window.Clerk.openSignUp();account.append(login,signup);}};update();window.Clerk.addListener(update);}catch{button.disabled=false;button.textContent="Retry account";}finally{clerkLoading=false;}}
 $("accountButton").onclick=openAccount;
 if(location.protocol==="https:")queueMicrotask(openAccount);
 try{if(location.hash){const game=decodeHash(location.hash);useWorld(game.blocks,game.name);if(game.room){setup("editor");$("joinLink").value=String(game.room).slice(0,32);setupSay("Tap Join Private Server.");}else beginPlay("solo");}}catch{page("home")}
@@ -549,8 +587,9 @@ async function feedbackApi(path,method="GET",body){
   return v;
  }catch(e){if(e.name==="AbortError")throw Error("Server took too long. Try again.");throw e;}finally{clearTimeout(timeout)}
 }
+let verifiedAdmin=false,highJump=false,fastSolo=false;
 const OWNER_ID="user_3NXpiNBQlGrC008KxDLwGDnB6Su";
-async function refreshOwner(){const id=window.Clerk?.user?.id;$("inboxBtn").hidden=id!==OWNER_ID;$("ownerBadge").hidden=true;if(id!==OWNER_ID)return;try{const v=await feedbackApi("/owner");if(id===window.Clerk?.user?.id && v.owner===true){$("ownerBadge").hidden=false;}}catch{}}
+async function refreshOwner(){const id=window.Clerk?.user?.id;$("inboxBtn").hidden=id!==OWNER_ID;$("ownerBadge").hidden=true;if(id!==OWNER_ID)return;try{const v=await feedbackApi("/owner");if(id===window.Clerk?.user?.id && v.owner===true){verifiedAdmin=true;$("ownerBadge").hidden=false;}}catch{}}
 const cinema=$("cinema"),roll=$("teamRoll"),screenRoll=$("screenRoll");
 let movieFrame=0,elapsed=0,prior=0,paused=false,score=null,beat=0,notesTimer;
 function silence(){
@@ -580,7 +619,29 @@ $("holdBtn").onclick=()=>{paused=!paused;$("holdBtn").textContent=paused?"Resume
 $("skipBtn").onclick=()=>cinema.close();
 cinema.onclose=()=>{cancelAnimationFrame(movieFrame);silence();$("creditsBtn").focus()};
 $("feedbackBtn").onclick=()=>page("feedback");$("sendFeedback").onclick=async()=>{const btn=$("sendFeedback");const msg=$("feedbackText").value.trim();if(!msg){$("feedbackStatus").textContent="Please describe your feedback first.";return;}btn.disabled=true;$("feedbackStatus").textContent="Sending…";try{await feedbackApi("","POST",{kind:$("feedbackKind").value,text:$("feedbackText").value.trim()});$("feedbackStatus").textContent="Feedback sent! The owner can see the category. Written feedback awaits adult review.";$("feedbackText").value="";}catch(e){$("feedbackStatus").textContent=e.message==="Failed to fetch"?"Cannot reach feedback server. Try again later.":e.message;}finally{btn.disabled=false;}};
-async function inbox(){if(window.Clerk?.user?.id!==OWNER_ID)return;page("inbox");$("inboxItems").replaceChildren();$("inboxStatus").textContent="Loading feedback…";try{const v=await feedbackApi("");$("inboxStatus").textContent=v.items.filter(x=>!x.read).length+" unread";$("inboxItems").replaceChildren();for(const item of v.items){const card=document.createElement("div");card.className="card";const title=document.createElement("p");title.textContent=item.kind;const detail=document.createElement("p");detail.textContent=item.text||"";card.append(title,detail);for(const [label,action] of [["Mark as read","read"],["Delete","delete"]]){const b=document.createElement("button");b.textContent=label;b.onclick=async()=>{try{await feedbackApi("/"+item.id,"POST",{action});inbox();}catch(e){$("inboxStatus").textContent=e.message;}};card.append(b);}$("inboxItems").append(card);}}catch(e){$("inboxStatus").textContent=e.message;}}$("inboxBtn").onclick=inbox;$("refreshInbox").onclick=inbox;
+async function inbox(){if(window.Clerk?.user?.id!==OWNER_ID)return;page("inbox");$("inboxItems").replaceChildren();$("inboxStatus").textContent="Loading feedback…";try{const v=await feedbackApi("");$("inboxStatus").textContent=v.items.filter(x=>!x.read).length+" unread";$("inboxItems").replaceChildren();for(const item of v.items){const card=document.createElement("div");card.className="card";const title=document.createElement("p");title.textContent=item.kind;const detail=document.createElement("p");detail.textContent=item.text||"";card.append(title,detail);for(const [label,action] of [["Mark as read","read"],["Delete","delete"]]){const b=document.createElement("button");b.textContent=label;b.onclick=async()=>{try{await feedbackApi("/"+item.id,"POST",{action});inbox();}catch(e){$("inboxStatus").textContent=e.message;}};card.append(b);}$("inboxItems").append(card);}}catch(e){$("inboxStatus").textContent=e.message;}}function isAdmin(){return verifiedAdmin&&holder===OWNER_ID&&window.Clerk?.isSignedIn&&window.Clerk.user?.id===OWNER_ID}
+function adminStats(){
+ $("statsA").textContent=savedGames().length+" local games · "+purse.coins+" Kcoins";
+ $("jumpA").textContent="Solo high jump · "+(highJump?"On":"Off");
+ $("speedA").textContent="Solo speed boost · "+(fastSolo?"On":"Off");
+}
+$("inboxBtn").onclick=async()=>{
+ if(holder!==OWNER_ID)return;
+ if(!isAdmin())await refreshOwner();
+ if(!isAdmin()){if(holder===OWNER_ID)alert("Could not verify owner. Check your connection and try again.");return}
+ adminStats();$("adminMsg").textContent="Boosts only affect your solo games.";$("admin").showModal();
+};
+$("exitA").onclick=()=>$("admin").close();
+$("readA").onclick=()=>{if(isAdmin()){$("admin").close();inbox()}};
+$("jumpA").onclick=()=>{if(isAdmin()){highJump=!highJump;adminStats()}};
+$("speedA").onclick=()=>{if(isAdmin()){fastSolo=!fastSolo;adminStats()}};
+$("grantA").onclick=()=>{if(isAdmin()&&confirm("Add 100 Kcoins to your own account?")){
+ purse.coins+=100;commitCoins();adminStats();$("adminMsg").textContent="100 Kcoins added to your wallet."
+}};
+$("backupA").onclick=()=>{if(!isAdmin())return;
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(savedGames())],{type:"application/json"}));a.download="Kcreator-games.json";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+};
+$("refreshInbox").onclick=inbox;
 function renderFriends(){const root=$("friendList");root.replaceChildren();const list=loadStored("friendCodesV27",[]);for(const code of list){const row=document.createElement("div");row.className="card";const label=document.createElement("p");label.textContent=code;const copy=document.createElement("button");copy.textContent="Copy room code";copy.onclick=()=>copyText(code,()=>{});const remove=document.createElement("button");remove.textContent="Remove";remove.onclick=()=>{store("friendCodesV27",list.filter(x=>x!==code));renderFriends()};row.append(label,copy,remove);root.append(row)}}
 $("friendsBtn").onclick=()=>{page("friends");renderFriends()};$("addFriend").onclick=()=>{const code=$("friendCode").value.trim();if(!/^[a-f0-9]{32}$/i.test(code)){alert("Enter a valid private room code.");return}const list=loadStored("friendCodesV27",[]);if(!list.includes(code)&&list.length<50)store("friendCodesV27",[...list,code]);$("friendCode").value="";renderFriends()};
 }
