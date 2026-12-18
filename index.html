@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Kcreator! V4.3.3</title>
+<title>Kcreator! V4.3.4</title>
 <style>
 :root{color-scheme:dark;font:16px system-ui,-apple-system,sans-serif;--glass:rgba(255,255,255,.10);--line:rgba(255,255,255,.19);--orange:#ffad72;--blue:#79b7fe}
 *{box-sizing:border-box}body{margin:0;min-height:100dvh;height:100dvh;display:flex;flex-direction:column;overflow:hidden;color:#f7faff;background:radial-gradient(ellipse at 5% 5%,#265f9a,transparent 57%),radial-gradient(ellipse at 100% 100%,#8c4d36,transparent 60%),#101d32}
@@ -62,6 +62,11 @@ dialog::backdrop{background:#06142b80}
 #wallet h3{color:#ffbf76;margin:22px 0 8px}
 #wallet small{color:#bed7f2}#wallet p{margin:10px 0}#timeK{float:right}
 #meterK{width:100%;accent-color:#ffb34e}
+#redeem434form{display:grid;gap:8px;padding:12px;border:1px solid #ffbf5866;border-radius:14px;background:#0c2039}
+#redeem434form input{width:100%;min-width:0;min-height:44px;text-transform:uppercase}
+#wallet #redeem434submit{width:100%;margin:0;background:#ffb34e;color:#172032;font-weight:750}
+#redeem434status{min-height:1.3em;color:#c9def6;margin:0!important;font-size:14px}
+#redeem434status[data-success="true"]{color:#8ff3bd}
 #gearK>div{border-bottom:1px solid #ffffff20}
 @media(max-width:600px){#coinBtn span:last-child{display:none}}
 #payNow,#exitA{background:#ffb449;color:#132643;font-weight:bold}
@@ -194,11 +199,19 @@ dialog::backdrop{background:#06142b80}
 </head>
 <body>
 <div id="kcreator-app" data-kcreator-root>
-<header><div class="brand">Kcreator! <small>V4.3.3</small></div><button id="controllerDot401" type="button" aria-live="polite" title="Open controller test">🎮 Not connected</button><span id="ownerBadge" hidden style="color:#8ed4ff">👑 OWNER · ✓ Verified · Founder</span><span id="devTag" hidden>★ M2017m</span><button id="coinBtn" aria-label="Kcoins and Avatar Shop"><i>K</i> <span id="balance">0</span> <span>Kcoins</span></button><div id="account"><button id="accountButton">Account</button></div></header>
+<header><div class="brand">Kcreator! <small>V4.3.4</small></div><button id="controllerDot401" type="button" aria-live="polite" title="Open controller test">🎮 Not connected</button><span id="ownerBadge" hidden style="color:#8ed4ff">👑 OWNER · ✓ Verified · Founder</span><span id="devTag" hidden>★ M2017m</span><button id="coinBtn" aria-label="Kcoins and Avatar Shop"><i>K</i> <span id="balance">0</span> <span>Kcoins</span></button><div id="account"><button id="accountButton">Account</button></div></header>
 <dialog id="welcome"><strong>★ M2017m</strong><div class="shirt" aria-label="Red and yellow T-shirt"></div><h2>Wellcome to the Developers</h2><p>Your red and yellow T-shirt is ready!</p><button id="thanks">Awesome!</button></dialog>
 <dialog id="cinema" aria-label="Kcreator credits"><div id="screenRoll"><div id="teamRoll"><small>A KH Games Production</small><h1>Kcreator!</h1><h2>Leadership</h2><small>Founder</small><b>Khalidkh</b><small>Game Director</small><b>Kh</b><small>Co-Developer</small><b>M2017m</b><small>Creative Director</small><b>Khalidkh</b><h2>Development</h2><small>Lead Developer</small><b>Khalidkh</b><small>Programming</small><b>ChatGPT</b><small>Game Mechanics</small><b>KH Games</b><small>Physics System</small><b>ChatGPT</b><small>Multiplayer Development</small><b>KH Games</b><small>Account System</small><b>Clerk</b><h2>Design</h2><small>Interface Design</small><b>Khalidkh</b><small>Avatar Design</small><b>KH Games</b><small>Color Theme</small><b>Kh</b><small>Visual Effects</small><b>ChatGPT</b><h2>Feature Ideas</h2><small>Scale X, Y, Z</small><b>M2017m</b><small>Rotate X, Y, Z</small><b>M2017m</b><small>Lava Blocks</small><b>M2017m</b><small>Kcoins</small><b>Khalidkh &amp; ChatGPT</b><small>Avatar Shop</small><b>KH Games</b><h2>Testing</h2><small>Lead Tester</small><b>Khalidkh</b><small>Feature Testing</small><b>M2017m</b><small>Bug Fixes</small><b>ChatGPT</b><small>Community Feedback</small><b>Kcreator Players</b><h2>Technology</h2><small>Game Engine</small><b>HTML, CSS &amp; JavaScript</b><small>Website Hosting</small><b>GitHub Pages</b><small>Authentication</small><b>Clerk</b><h2>Special Thanks</h2><b>M2017m</b><b>Every Kcreator player</b><b>Every bug reporter</b><b>Everyone supporting KH Games</b><h2>A Message From KH Games</h2><p>“Every great game starts with an idea. Every great creator starts with imagination.”</p><h2>Thank you for playing!</h2><b>© 2026 KH Games</b><small>All rights reserved. · Version 4.3.2</small></div></div><div id="words39"></div><div id="filmBar"><button id="scoreBtn">Music off</button><button id="holdBtn">Pause</button><button id="skipBtn">Skip</button></div></dialog><dialog id="wallet" aria-label="Kcoin menu">
 <div id="walletHead"><strong id="totalK"></strong><button id="closeK">Done</button></div>
 <small id="syncText"></small>
+<h3>Redeem Codes</h3>
+<form id="redeem434form">
+<label for="redeem434input">Enter your reward code</label>
+<input id="redeem434input" type="text" placeholder="Enter code" maxlength="40" autocapitalize="characters" autocomplete="off" spellcheck="false">
+<button id="redeem434submit" type="submit">Redeem Code</button>
+<p id="redeem434status" role="status" aria-live="polite"></p>
+<small>Sign in to redeem. Each code can be claimed once per account.</small>
+</form>
 <h3>Rewards</h3>
 <div class="claimK">Daily<button id="dayGift"></button></div>
 <div class="claimK">Weekly<button id="weekGift"></button></div>
@@ -229,7 +242,7 @@ dialog::backdrop{background:#06142b80}
 <section class="page" id="log433" hidden><button id="logBack433">Back</button><h2>Log</h2><p id="connection433"></p><button id="refresh433">Refresh</button><button id="clear433">Clear Log</button><div id="entries433" aria-live="polite"></div></section><section class="page" id="news" hidden aria-labelledby="newsTitle">
 <button id="newsBack">← Home</button>
 <h1 id="newsTitle">Kcreator News</h1>
-<article data-release="4.3.3"><small>V4.3.3 · CREATOR UPDATE</small><h2>Build with confidence</h2><p>Log, draft autosave, history shortcuts, new templates and performance mode.</p></article><article data-release="4.3.2"><small>V4.3.2 · COMMUNITY</small><h2>Play community levels</h2><p>Publish a level with a title and description, discover player creations, and play them from Community.</p></article><article data-release="4.3.1"><small>V4.3.1</small><h2>Inventory, K-Translate, Custom Cursor and Accessibility</h2><p>Wear collected items from Inventory. Choose your language, mouse cursor and accessibility preferences in Settings.</p></article><article data-release="4.3"><small>V4.3 · BUILDER UPDATE</small><h2>Build bigger ideas</h2><p>Copy structures, mirror them, snap to a configurable grid, try four new templates, save ten theme presets, upload game thumbnails and switch to first-person view. New achievements reward 30 Kcoins each.</p></article><article data-release="4.2.2"><small>V4.2.2 · COLOR WHEEL</small><h2>Choose any color</h2><p>Use the rainbow wheel, diamond shade picker or HEX color input inside Themes.</p></article><article data-release="4.2.1"><small>V4.2.1 · THEMES</small><h2>Color your Kcreator</h2><p>Open Settings → Themes and choose your own background and accent colors. See changes instantly, save them on this device or reset to the original theme.</p></article><article data-release="4.2"><small>V4.2 · ACCOUNT &amp; WORLD UPDATE</small><h2>Your account, your world</h2><p>Change your username without losing friends, check availability, choose a private profile color, save outfits and recover deleted worlds. Build with up to 1,000 blocks in solo mode.</p></article><article data-release="4.1.3"><small>V4.1.3 · BUILT-IN TEXTURES</small><h2>All 40 original materials</h2><p>Browse original material colors and imported images in Texture. Preview, apply and download each texture as a PNG.</p></article><article data-release="4.1.2"><small>V4.1.2 · TEXTURE UPDATE</small><h2>Make blocks your own</h2><p>Import images in the Texture tab, select a block, and apply your new texture. Textures are saved on this device for solo worlds.</p></article><article data-release="4.1.1"><small>V4.1.1 · CONTROLLER FIX</small><h2>Controller detection and testing</h2><p>Tap the controller indicator to test your gamepad, check button and stick input, and reconnect if necessary.</p></article><article data-release="4.1"><small>V4.1 · CHAMPIONS</small><h2>Build, race and connect</h2><p>Choose a unique Kcreator username, find friends by exact username, approve requests and join private games. Track personal records, earn XP ranks, favorite saved games and search blocks.</p></article><article data-release="4.0.1"><small>V4.0.1 · CONTROLLER UPDATE</small><h2>Play your way</h2><p>Use the left stick to select buttons in menus and move while playing. Rotate the camera with the right stick, change sensitivity and choose free avatar skin tones and hair styles.</p></article><article data-release="4.0"><small>V4.0 · MEGA UPDATE</small><h2>Build beyond the obby</h2><p>Explore new materials, world templates, sky and weather, platform mechanics, group editing, new avatar outfits, achievements and personal statistics.</p><p>Try the new Build tools inside Create. New special blocks and world appearance are solo features for now; classic worlds still work online.</p><button id="news4Build">Open Create</button></article><article data-release="3.9"><small>V3.9 · POWER</small><h2>The Power Update</h2><p>Run across green speed pads, bounce on purple jump pads and ride blue moving platforms. Pink blocks disappear after a step and return three seconds later.</p><p>Try Undo and Redo in Create. Earn three new achievements, find four new outfits and turn on music in Credits.</p></article><article><small>V3.8.4 · MUSIC</small><h2>A new credits soundtrack</h2><p>Open Credits and tap Music off to hear the original instrumental.</p><button id="playRoll">Open credits →</button></article><article><small>V3.8.3 · NEWS</small><h2>Welcome to News!</h2><p>Find game updates here. The orange badge shows when there’s a new post to read.</p></article>
+<article data-release="4.3.4"><small>V4.3.4 · REDEEM CODES</small><h2>Happy 3 days, Kcreator!</h2><p>Enter <b>KCREATOR3DAYS</b> in the Kcoins wallet to collect 300 Kcoins. No expiry.</p><button id="newsRedeem434">Open Kcoins wallet →</button></article><article data-release="4.3.3"><small>V4.3.3 · CREATOR UPDATE</small><h2>Build with confidence</h2><p>Log, draft autosave, history shortcuts, new templates and performance mode.</p></article><article data-release="4.3.2"><small>V4.3.2 · COMMUNITY</small><h2>Play community levels</h2><p>Publish a level with a title and description, discover player creations, and play them from Community.</p></article><article data-release="4.3.1"><small>V4.3.1</small><h2>Inventory, K-Translate, Custom Cursor and Accessibility</h2><p>Wear collected items from Inventory. Choose your language, mouse cursor and accessibility preferences in Settings.</p></article><article data-release="4.3"><small>V4.3 · BUILDER UPDATE</small><h2>Build bigger ideas</h2><p>Copy structures, mirror them, snap to a configurable grid, try four new templates, save ten theme presets, upload game thumbnails and switch to first-person view. New achievements reward 30 Kcoins each.</p></article><article data-release="4.2.2"><small>V4.2.2 · COLOR WHEEL</small><h2>Choose any color</h2><p>Use the rainbow wheel, diamond shade picker or HEX color input inside Themes.</p></article><article data-release="4.2.1"><small>V4.2.1 · THEMES</small><h2>Color your Kcreator</h2><p>Open Settings → Themes and choose your own background and accent colors. See changes instantly, save them on this device or reset to the original theme.</p></article><article data-release="4.2"><small>V4.2 · ACCOUNT &amp; WORLD UPDATE</small><h2>Your account, your world</h2><p>Change your username without losing friends, check availability, choose a private profile color, save outfits and recover deleted worlds. Build with up to 1,000 blocks in solo mode.</p></article><article data-release="4.1.3"><small>V4.1.3 · BUILT-IN TEXTURES</small><h2>All 40 original materials</h2><p>Browse original material colors and imported images in Texture. Preview, apply and download each texture as a PNG.</p></article><article data-release="4.1.2"><small>V4.1.2 · TEXTURE UPDATE</small><h2>Make blocks your own</h2><p>Import images in the Texture tab, select a block, and apply your new texture. Textures are saved on this device for solo worlds.</p></article><article data-release="4.1.1"><small>V4.1.1 · CONTROLLER FIX</small><h2>Controller detection and testing</h2><p>Tap the controller indicator to test your gamepad, check button and stick input, and reconnect if necessary.</p></article><article data-release="4.1"><small>V4.1 · CHAMPIONS</small><h2>Build, race and connect</h2><p>Choose a unique Kcreator username, find friends by exact username, approve requests and join private games. Track personal records, earn XP ranks, favorite saved games and search blocks.</p></article><article data-release="4.0.1"><small>V4.0.1 · CONTROLLER UPDATE</small><h2>Play your way</h2><p>Use the left stick to select buttons in menus and move while playing. Rotate the camera with the right stick, change sensitivity and choose free avatar skin tones and hair styles.</p></article><article data-release="4.0"><small>V4.0 · MEGA UPDATE</small><h2>Build beyond the obby</h2><p>Explore new materials, world templates, sky and weather, platform mechanics, group editing, new avatar outfits, achievements and personal statistics.</p><p>Try the new Build tools inside Create. New special blocks and world appearance are solo features for now; classic worlds still work online.</p><button id="news4Build">Open Create</button></article><article data-release="3.9"><small>V3.9 · POWER</small><h2>The Power Update</h2><p>Run across green speed pads, bounce on purple jump pads and ride blue moving platforms. Pink blocks disappear after a step and return three seconds later.</p><p>Try Undo and Redo in Create. Earn three new achievements, find four new outfits and turn on music in Credits.</p></article><article><small>V3.8.4 · MUSIC</small><h2>A new credits soundtrack</h2><p>Open Credits and tap Music off to hear the original instrumental.</p><button id="playRoll">Open credits →</button></article><article><small>V3.8.3 · NEWS</small><h2>Welcome to News!</h2><p>Find game updates here. The orange badge shows when there’s a new post to read.</p></article>
 <article><small>V3.8.2 · BUILD &amp; STYLE</small><h2>Go big with 10× blocks</h2><p>Choose a block and tap <b>Scale &amp; rotate</b>. Stretch just one axis to make a bridge, or raise Y to build a tower.</p><p>The shop now has 10 shirts. Preview your look before tapping <b>Pay Kcoins</b>.</p><button id="newsBuild">Open builder →</button></article>
 <article><small>V3.8.1 · REWARDS</small><h2>Earn your first Kcoins</h2><p>Collect 25 daily and 45 weekly. Every 10 minutes of play earns 25 more. Each new achievement earns 30.</p><button id="newsShop">View rewards &amp; shop →</button></article>
 <article><small>V3.8 · CREDITS</small><h2>Meet the team</h2><p>See who helped make Kcreator. Tap Music during the credits to hear the tune.</p><button id="newsCredits">Watch credits →</button></article>
@@ -822,6 +835,8 @@ function switchWallet(id){
  const local=loadStored('kc381:'+holder,null),cloud=holder==='guest'?null:window.Clerk?.user?.unsafeMetadata?.kc381;
  const w=(local?.modified||0)>(cloud?.modified||0)?local:cloud;
  purse={coins:0,seconds:0,day:-1,week:-1,owned:[],won:[],wear:{},...w};
+ if(local?.redeemed434===true||cloud?.redeemed434===true)purse.redeemed434=true;
+ $("redeem434input").value="";paintRedeem434(true);
  syncText=holder==='guest'?'Guest · saved on this device only':'Account wallet';
  if(holder!=='guest'&&local&&w===local&&local.modified!==cloud?.modified)persistCoins();
  clock=performance.now();paintWallet();if(activePage==="inventory431")renderInventory431();
@@ -843,6 +858,37 @@ function persistCoins(){
  });
 }
 function commitCoins(){persistCoins();paintWallet()}
+function redeem434Claimed(){
+ return purse.redeemed434===true||loadStored('kc381:'+holder,null)?.redeemed434===true||
+ (window.Clerk?.user?.id===holder&&window.Clerk.user.unsafeMetadata?.kc381?.redeemed434===true);
+}
+function redeem434SignedIn(){
+ return holder!=="guest"&&window.Clerk?.isSignedIn&&window.Clerk.user?.id===holder;
+}
+function redeem434Message(message,ok=false){
+ const status=$("redeem434status");status.textContent=message;status.dataset.success=String(ok);
+}
+function paintRedeem434(reset=false){
+ const signed=redeem434SignedIn(),claimed=signed&&redeem434Claimed();
+ $("redeem434submit").disabled=!!claimed;
+ $("redeem434input").disabled=!!claimed;
+ if(claimed)redeem434Message("Anniversary code already redeemed.",true);
+ else if(reset)redeem434Message(signed?"":"Sign in using Account first.");
+}
+function redeem434(raw){
+ if(!redeem434SignedIn()){redeem434Message("Sign in using Account first.");return false}
+ if(redeem434Claimed()){paintRedeem434();return false}
+ if(String(raw).trim().toUpperCase()!=="KCREATOR3DAYS"){redeem434Message("Invalid code. Check your spelling.");return false}
+ purse.redeemed434=true;
+ purse.coins+=300;
+ commitCoins();
+ paintRedeem434();
+ $("redeem434input").value="";
+ redeem434Message("Success! +300 Kcoins",true);
+ return true;
+}
+$("redeem434form").addEventListener("submit",e=>{e.preventDefault();redeem434($("redeem434input").value)});
+$("redeem434input").addEventListener("input",()=>{if(redeem434SignedIn()&&!redeem434Claimed())redeem434Message("")});
 function rewardPeriod(k){
  const n=Math.floor((Date.now()+10800000)/86400000);
  return k==='day'?n:Math.floor((n+3)/7)
@@ -889,7 +935,7 @@ function paintWallet(){
  btn.disabled=!owned&&purse.coins<cost;btn.onclick=()=>review(i);
  row.append(chip,name,btn);return row}));
 }
-coinButton.onclick=()=>{paintWallet();wallet.showModal();wallet.scrollTop=0};
+coinButton.onclick=()=>{paintWallet();paintRedeem434(true);wallet.showModal();wallet.scrollTop=0};
 $('closeK').onclick=()=>wallet.close();
 $('dayGift').onclick=()=>claim('day');$('weekGift').onclick=()=>claim('week');
 switchWallet('guest');
@@ -1197,6 +1243,7 @@ $("newsBtn").onclick=()=>{
 $("newsBack").onclick=()=>{page("home");$("newsBtn").focus()};
 $("newsBuild").onclick=()=>$("createBtn").click();
 $("newsShop").onclick=()=>$("coinBtn").click();
+$("newsRedeem434").onclick=()=>{$("coinBtn").click();if(!$("redeem434input").disabled)$("redeem434input").focus()};
 $("newsCredits").onclick=()=>$("creditsBtn").click();
 function renderFriends(){const root=$("friendList");root.replaceChildren();const list=loadStored("friendCodesV27",[]);for(const code of list){const row=document.createElement("div");row.className="card";const label=document.createElement("p");label.textContent=code;const copy=document.createElement("button");copy.textContent="Copy room code";copy.onclick=()=>copyText(code,()=>{});const remove=document.createElement("button");remove.textContent="Remove";remove.onclick=()=>{store("friendCodesV27",list.filter(x=>x!==code));renderFriends()};row.append(label,copy,remove);root.append(row)}}
 $("friendsBtn").onclick=()=>openFriends41();$("addFriend").onclick=()=>{const code=$("friendCode").value.trim();if(!/^[a-f0-9]{32}$/i.test(code)){alert("Enter a valid private room code.");return}const list=loadStored("friendCodesV27",[]);if(!list.includes(code)&&list.length<50)store("friendCodesV27",[...list,code]);$("friendCode").value="";renderFriends()};
