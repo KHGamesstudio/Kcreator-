@@ -199,6 +199,36 @@ dialog::backdrop{background:#06142b80}
 #publish label{font-weight:650}
 #descriptionCount432{text-align:end;margin:0}
 #publish h1{font-size:clamp(30px,5vw,48px);margin-top:14px}
+/* Generate feature preview: reuses the existing Kcreator theme and controls. */
+#generate45{max-width:980px}
+#generate45 .gen-hero{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;padding:25px 0 8px}
+#generate45 .gen-hero h1{font-size:clamp(36px,6vw,62px);margin:0 0 9px}
+#generate45 .gen-hero h1 span{color:var(--orange)}
+#generate45 .gen-hero p{margin:0}
+#generate45 .gen-layout{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:14px;align-items:start}
+#generate45 .gen-layout>.card{margin:6px 0;min-width:0}
+#generate45 .gen-type{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#generate45 .gen-type button{text-align:left;font-weight:650;padding:11px 12px}
+#generate45 .gen-type button[aria-pressed=true]{background:#d5e8ff;color:#122b4d;border-color:#e6f0ff}
+#generate45 textarea{min-height:135px;resize:vertical;line-height:1.5}
+#generate45 textarea::placeholder{color:#adc0ce}
+#generate45 .gen-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#generate45 .gen-options select,#generate45 .gen-options input{width:100%;max-width:none}
+#generate45 .gen-examples button{font-size:12px;min-height:34px;padding:6px 10px;border-radius:11px}
+#generate45 .gen-submit{width:100%;font-size:17px;min-height:48px}
+#generate45 .gen-preview{background:linear-gradient(145deg,#152c4d,#101d32 70%,#50372f);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:grid;place-items:center;min-height:218px}
+#generate45 .gen-preview canvas{display:block;width:100%;height:auto;aspect-ratio:1.55;touch-action:auto}
+#generate45 .gen-empty{padding:22px;text-align:center;color:#c6d6e7}
+#generate45 .gen-empty strong{display:block;color:#e8f3ff;font-size:19px;margin-bottom:8px}
+#generate45 iframe{width:100%;height:240px;border:0;background:#111c30}
+#generate45 pre{width:100%;max-height:240px;overflow:auto;padding:14px;background:#101c30;border:1px solid var(--line);border-radius:12px;white-space:pre-wrap;color:#d5e8ff;font:12px ui-monospace,monospace}
+#generate45 #genStats45{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+#generate45 .gen-count{display:flex;justify-content:space-between;gap:8px}
+#generate45 #genStatus45{min-height:20px;margin:0}
+#generate45 .gen-actions{display:flex;gap:8px;flex-wrap:wrap}
+#generate45 .gen-actions button{flex:1;min-width:110px}
+@media(max-width:700px){#generate45 .gen-layout{grid-template-columns:1fr}#generate45 .gen-hero{padding-top:18px}#generate45 .gen-preview{min-height:185px}}
+
 </style>
 </head>
 <body>
@@ -239,10 +269,57 @@ dialog::backdrop{background:#06142b80}
   <button id="newsBtn">News <span id="newFlag">NEW</span><span class="newsLink">Game updates →</span></button>
 <div class="home-grid"><button class="home-card" id="logOpen433"><strong>Log</strong><small>Connection and local activity</small></button><button class="home-card" id="recover433"><strong>Recover autosave</strong><small>Continue your last draft</small></button>
     <button class="home-card primary" id="createBtn"><strong>Create</strong><small>Build and edit platforms</small></button>
-    <button class="home-card accent" id="multiBtn"><strong>Play</strong><small>Find games and join friends</small></button>
+    <button class="home-card accent" id="multiBtn"><strong>Play</strong><small>Find games and join friends</small></button><button class="home-card" id="generateOpen45"><strong>✦ Generate</strong><small>Create worlds and templates from an idea</small></button>
     <button class="home-card" id="friendsBtn"><strong>Friends</strong><small>Find friends by username <span id="friendNotice42"></span></small></button><button class="home-card" id="profileOpen42"><strong>Profile</strong><small>Account, outfits and badges</small></button><button class="home-card" id="textureHome412"><strong>Texture</strong><small>Import images for your blocks</small></button><button class="home-card" id="leaderBtn41"><strong>Leaderboards</strong><small>Personal records and player ranks</small></button><button class="home-card" id="feedbackBtn"><strong>Feedback</strong><small>Report bugs or suggest features</small></button><button class="home-card" id="inboxBtn" hidden><strong>Admin Panel</strong><small>Feedback, game tools and Kcoins</small></button><button class="home-card" id="communityBtn432"><strong>Community</strong><small>Discover levels made by players</small></button><button class="home-card" id="favoritesBtn44"><strong>★ Favorites</strong><small>Play your saved favorites</small></button><button class="home-card" id="inventoryBtn431"><strong>Inventory</strong><small>Your collected items</small></button><button class="home-card" id="libraryBtn"><strong>My Games</strong><small>Open local projects</small></button><button class="home-card" id="statsBtn4"><strong>Statistics</strong><small>Your personal progress</small></button><button class="home-card" id="settingsBtn4"><strong>Settings</strong><small>Themes, graphics, camera and audio</small></button><button class="home-card" id="creditsBtn"><strong>Credits</strong><small>Meet the Kcreator team</small></button>
   </div>
 </section>
+<section class="page" id="generate45" hidden aria-labelledby="genTitle45">
+ <button id="generateBack45" class="backBtn">← Home</button>
+ <div class="gen-hero"><div><h1 id="genTitle45"><span>✦</span> Generate</h1><p class="sub">Describe your idea and turn it into a creation.</p></div></div>
+ <div class="gen-layout">
+  <div class="card stack">
+   <h3>Create something new</h3>
+   <div class="gen-type" aria-label="Creation type">
+    <button data-gen-type="world" aria-pressed="true">▦ 3D World</button>
+    <button data-gen-type="game" aria-pressed="false">🎮 Game</button>
+    <button data-gen-type="website" aria-pressed="false">🌐 Website</button>
+    <button data-gen-type="code" aria-pressed="false">&lt;/&gt; Code</button>
+    <button data-gen-type="design" aria-pressed="false">🎨 Design</button>
+   </div>
+   <label class="field"><span class="gen-count"><span>Your idea</span><span id="genCount45">0 / 500</span></span>
+    <textarea id="genPrompt45" maxlength="500" rows="5" placeholder="Make a 20-stage neon obby with blue platforms and checkpoints…"></textarea>
+   </label>
+   <div class="gen-options" id="genWorldOptions45">
+    <label class="field"><span>Difficulty</span><select id="genDifficulty45"><option value="auto">From prompt</option><option value="easy">Easy</option><option value="medium">Medium</option><option value="hard">Hard</option></select></label>
+    <label class="field"><span>Stages</span><input id="genStages45" type="number" min="3" max="100" placeholder="Auto (20)"></label>
+   </div>
+   <div class="row gen-examples" id="genExamples45"></div>
+   <button id="genRun45" class="accent gen-submit">✦ Generate</button>
+   <p class="muted" id="genStatus45" role="status" aria-live="polite">Local template generator · works without an AI connection.</p>
+  </div>
+  <div class="card stack">
+   <h3>Preview</h3>
+   <div class="gen-preview">
+    <div id="genEmpty45" class="gen-empty"><strong>Your creation goes here</strong>Choose a type, add an idea and tap Generate.</div>
+    <canvas id="genCanvas45" width="780" height="504" aria-label="Isometric generated world preview" hidden></canvas>
+    <iframe id="genFrame45" sandbox="" title="Generated design preview" hidden></iframe>
+    <pre id="genCode45" hidden></pre>
+   </div>
+   <div id="genResult45" hidden>
+    <h2 id="genName45"></h2><p id="genSummary45" class="muted"></p>
+    <div id="genStats45"></div>
+    <div class="gen-actions">
+     <button id="genEdit45" class="primary">Open in Create</button>
+     <button id="genPlay45">Play</button>
+     <button id="genSave45">Save to My Games</button>
+     <button id="genDownload45">Download</button>
+     <button id="genCopy45">Copy code</button>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
 <section class="page" id="log433" hidden><button id="logBack433">Back</button><h2>Log</h2><p id="connection433"></p><button id="refresh433">Refresh</button><button id="clear433">Clear Log</button><div id="entries433" aria-live="polite"></div></section><section class="page" id="news" hidden aria-labelledby="newsTitle">
 <button id="newsBack">← Home</button>
 <h1 id="newsTitle">Kcreator News</h1>
@@ -1622,6 +1699,122 @@ $("recover433").onclick=()=>{const d=loadStored("kcDraft433",null);if(!d||!Array
 document.addEventListener("keydown",e=>{if(activePage!=="editor"||playing||e.target.matches("input,textarea,select,[contenteditable]")||!(e.ctrlKey||e.metaKey))return;if(e.key.toLowerCase()==="z"||e.key.toLowerCase()==="y"){e.preventDefault();$(e.shiftKey||e.key.toLowerCase()==="y"?"redo39":"undo39").click()}});
 let previousGraphics433=loadStored("kcPreviousGraphics433","High");const perf433=$("perf433");perf433.checked=loadStored("kcPerf433",false);function applyPerf433(){if(perf433.checked){prefs4.graphics="Low";$("graphics4").disabled=true}else{$("graphics4").disabled=false;prefs4.graphics=previousGraphics433}$("graphics4").value=prefs4.graphics;savePrefs4()};if(perf433.checked)applyPerf433();perf433.onchange=()=>{if(perf433.checked){previousGraphics433=prefs4.graphics;store("kcPreviousGraphics433",previousGraphics433)}store("kcPerf433",perf433.checked);applyPerf433();record433("Performance mode "+(perf433.checked?"enabled":"disabled"))};
 for(const [label,kind] of [["Beginner obby","easy"],["Wide racing track","race"]]){const b=document.createElement("button");b.textContent=label;b.onclick=()=>{if(playing||!confirm("Replace world? You can undo."))return;edit4(()=>{blocks=normalizedWorld(Array.from({length:12},(_,i)=>({x:kind==="easy"?Math.sin(i)*.5:0,y:0,z:i*2.6,type:i===11?"finish":i===0&&kind==="race"?"vehicle":"normal",size:kind==="race"?3:2,color:colors.normal})));choose(0)});record433("Template loaded")};$("build4").append(b)}
+
+function initGenerate45(root,hooks={}){
+ const $=id=>root.querySelector('#'+id);
+ const host=$('generate45'),prompt=$('genPrompt45');
+ const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
+ let kind='world',result=null,revision=0;
+ const examples={world:['20-stage neon obby','Easy forest bridge','30-stage spiral tower'],game:['Sky island jumping game','Easy ice obby','Desert obstacle course'],website:['Blue gaming homepage','Orange project portfolio','Minimal ocean landing page'],code:['JavaScript countdown timer','Click counter with reset','Random color picker'],design:['Sunset game card','Blue glass dashboard','Red and yellow banner']};
+ const themes=[
+ {id:'Neon',re:/neon|cyber|space|galaxy/,color:'#9a77ef',second:'#12cdfc',material:'crystal'},
+ {id:'Forest',re:/forest|grass|garden|nature|jungle/,color:'#56ae52',second:'#98653c',material:'grass'},
+ {id:'Ice',re:/ice|snow|frozen|winter/,color:'#88d8ff',second:'#d5f4ff',material:'ice'},
+ {id:'Desert',re:/desert|sand|sunset|orange/,color:'#ffad72',second:'#e7cd8b',material:'sand'},
+ {id:'Ocean',re:/ocean|sea|water|blue/,color:'#468fea',second:'#79e3ef',material:'normal'},
+ {id:'Sunshine',re:/red and yellow|yellow and red|red.*yellow|yellow.*red/,color:'#ff514b',second:'#ffdb45',material:'normal'},
+ {id:'Rose',re:/pink|rose/,color:'#fa73c3',second:'#ffaedc',material:'normal'},
+ {id:'Sky',re:/sky|cloud|island/,color:'#79b7fe',second:'#e6f4ff',material:'normal'},
+ {id:'Classic',re:/$/,color:'#468fea',second:'#ffad72',material:'normal'}
+ ];
+ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ function themeFor(text){return themes.find(t=>t.re.test(text.toLowerCase()))||themes.at(-1)}
+ function count(){ $('genCount45').textContent=prompt.value.length+' / 500' }
+ function setKind(next){
+  kind=next;root.querySelectorAll('[data-gen-type]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.genType===kind)));
+  $('genWorldOptions45').hidden=!['world','game'].includes(kind);
+  const ex=$('genExamples45');ex.replaceChildren();examples[kind].forEach(t=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>{prompt.value=t;count()};ex.append(b)});
+  prompt.placeholder=examples[kind][0]+'…';
+ }
+ function makeWorld(text,theme,variant){
+  const suggested=text.match(/\b(\d{1,4})\s*[- ]?\s*(?:stages?|levels?|blocks?|platforms?)\b/i);
+  const raw=$('genStages45').value;
+  const n=clamp(Math.round(raw?Number(raw):suggested?Number(suggested[1]):20)||20,3,100);
+  const auto=/hard|expert|extreme/.test(text)?'hard':/easy|beginner/.test(text)?'easy':'medium';
+  const difficulty=$('genDifficulty45').value==='auto'?auto:$('genDifficulty45').value;
+  const size=difficulty==='easy'?1.35:difficulty==='hard'?.88:1.05;
+  const step=difficulty==='easy'?2.7:difficulty==='hard'?2.9:2.75;
+  const curve=/spiral|tower|circle/.test(text),zig=/zigzag|zig zag/.test(text),stairs=/stairs|tower|climb/.test(text),checkpointEvery=difficulty==='hard'?7:difficulty==='easy'?3:5;
+  const turn=curve?(variant%2?-1:1)*.37:0;
+  let blocks=[],x=0,z=0,y=0,checkpoints=0;
+  for(let i=0;i<n;i++){
+   if(i){if(curve){x+=Math.sin(i*turn)*step;z+=Math.cos(i*turn)*step}else{z+=step;x=zig?(i%2?0.95:-.95):Math.sin(i*.7+variant*.22)*(difficulty==='hard'?1.15:.68)}y=stairs?i*.28:(i%7)*.12}
+   const isFinish=i===n-1,isCheck=i>0&&!isFinish&&i%checkpointEvery===0;
+   if(isCheck)checkpoints++;
+   let type=isFinish?'finish':isCheck?'checkpoint':theme.material;
+   if(!isFinish&&!isCheck&&i>1&&/speed pad|speed boost/.test(text)&&i%8===0)type='speed';
+   // Keep the route reachable at the engine's walking and jump speeds.
+   const color=type==='finish'?'#ffc95c':type==='checkpoint'?'#47d9a0':type==='speed'?'#88ff14':i%4===0?theme.second:theme.color;
+   blocks.push({x:+x.toFixed(2),y:+y.toFixed(2),z:+z.toFixed(2),type,color,size:i===0||isFinish?1.65:isCheck?1.4:size,collision:true,opacity:100,sx:1,sy:1,sz:1,rx:0,ry:0,rz:0,...(i===0?{spawn42:true}:{})});
+  }
+  const name=theme.id+' '+(curve?'Spiral Tower':stairs?'Stairway':zig?'Zigzag Obby':kind==='game'?'Jump Game':'Obby');
+  return {name,blocks,checkpoints,difficulty,summary:n+' stages · '+difficulty[0].toUpperCase()+difficulty.slice(1)+' · '+theme.id+' theme',format:'Kcreator-world',version:1};
+ }
+ function makeCode(text,theme){
+  if(/timer|countdown|clock/.test(text)){return {name:'Countdown timer',ext:'js',summary:'JavaScript · countdown utility',code:'function countdown(seconds, onTick, onDone) {\n  let remaining = Math.max(0, Math.floor(seconds));\n  onTick(remaining);\n  if (!remaining) { onDone(); return () => {}; }\n  const timer = setInterval(() => {\n    onTick(--remaining);\n    if (remaining === 0) {\n      clearInterval(timer);\n      onDone();\n    }\n  }, 1000);\n  return () => clearInterval(timer);\n}\n\ncountdown(10, console.log, () => console.log("Done!"));\n'};}
+  if(/color|colour/.test(text)){return {name:'Color picker',ext:'js',summary:'JavaScript · color utility',code:'const colors = '+JSON.stringify([theme.color,theme.second,'#47d9a0','#ffc95c'],null,2)+';\nfunction randomColor() {\n  return colors[Math.floor(Math.random() * colors.length)];\n}\nconsole.log(randomColor());\n'};}
+  return {name:'Click counter',ext:'js',summary:'JavaScript · counter with reset',code:'function createCounter(step = 1) {\n  let score = 0;\n  return {\n    click() { score += step; return score; },\n    reset() { score = 0; return score; },\n    value() { return score; }\n  };\n}\n\nconst counter = createCounter();\nconsole.log(counter.click());\nconsole.log(counter.reset());\n'};
+ }
+ function makePage(text,theme,design){
+  const title=esc(text.trim().slice(0,65)||'My creation'),name=theme.id+(design?' Design':' Website');
+  const code='<!doctype html>\n<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+title+'</title><style>\n*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;font:16px system-ui;color:#f7faff;background:radial-gradient(ellipse at 0% 0%,'+theme.color+',transparent 65%),radial-gradient(ellipse at 100% 100%,'+theme.second+',transparent 60%),#101d32}main{width:min(620px,100%);background:#14243de0;padding:30px;border-radius:20px;border:1px solid #ffffff40}h1{font-size:clamp(28px,6vw,48px);line-height:1.04;margin:0 0 15px;letter-spacing:-.04em}p{color:#d6e6ff;line-height:1.5}a{display:inline-block;padding:14px 18px;background:'+theme.second+';color:#101d32;font-weight:bold;border-radius:13px;text-decoration:none}section{margin-top:20px;padding:15px;border:1px solid #ffffff33;border-radius:14px}.swatches{display:flex;gap:8px}.swatches i{height:50px;flex:1;border-radius:9px;border:1px solid #ffffff50}</style><body><main><h1>'+title+'</h1>'+ (design?'<div class="swatches"><i style="background:'+theme.color+'"></i><i style="background:'+theme.second+'"></i><i style="background:#101d32"></i></div><p>Color palette · '+theme.id+'</p>':'<p>Welcome to my project. Explore what we are building.</p><a href="#details">Explore project</a><section id="details"><strong>About the project</strong><p>Customize this section with your own content.</p></section>')+'</main></body></html>';
+  return {name,summary:theme.id+' theme · Editable HTML template',ext:'html',code};
+ }
+ function drawWorld(world){
+  const c=$('genCanvas45'),g=c.getContext('2d'),W=c.width,H=c.height;if(!g)return;
+  const bg=g.createLinearGradient(0,0,W,H);bg.addColorStop(0,'#1a4372');bg.addColorStop(.7,'#10223e');bg.addColorStop(1,'#71462f');g.fillStyle=bg;g.fillRect(0,0,W,H);
+  const raw=(x,y,z)=>[x*.87+z*.60,z*.30-x*.34-y*1.0];
+  let pts=world.blocks.flatMap(b=>{const r=1.1*b.size;return [[-r,-r],[-r,r],[r,-r],[r,r]].map(([x,z])=>raw(b.x+x,b.y-.35,b.z+z))});
+  const minX=Math.min(...pts.map(p=>p[0])),maxX=Math.max(...pts.map(p=>p[0])),minY=Math.min(...pts.map(p=>p[1])),maxY=Math.max(...pts.map(p=>p[1]));
+  const scale=Math.min((W-104)/Math.max(1,maxX-minX),(H-100)/Math.max(1,maxY-minY),40);
+  const P=(x,y,z)=>{const [u,v]=raw(x,y,z);return [W/2+(u-(minX+maxX)/2)*scale,H/2+(v-(minY+maxY)/2)*scale]};
+  function polygon(points,color){g.beginPath();points.forEach((p,i)=>i?g.lineTo(...p):g.moveTo(...p));g.closePath();g.fillStyle=color;g.fill();g.strokeStyle='#07132785';g.lineWidth=1;g.stroke()}
+  const shade=(hex,f)=>'#'+[1,3,5].map(i=>Math.round(parseInt(hex.slice(i,i+2),16)*f).toString(16).padStart(2,'0')).join('');
+  const order=[...world.blocks].sort((a,b)=>(a.z-a.x)-(b.z-b.x));
+  for(const b of order){const r=1.1*b.size,x=b.x,y=b.y,z=b.z,l=.38*b.size;const A=P(x-r,y,z-r),B=P(x+r,y,z-r),C=P(x+r,y,z+r),D=P(x-r,y,z+r),E=P(x-r,y-l,z+r),F=P(x+r,y-l,z+r),G=P(x-r,y-l,z-r);polygon([A,D,E,G],shade(b.color,.53));polygon([D,C,F,E],shade(b.color,.73));polygon([A,B,C,D],b.color)}
+  const a=world.blocks[0],b=world.blocks.at(-1);g.font='700 16px system-ui';g.fillStyle='#f4f9ff';g.textAlign='center';for(const [block,label] of [[a,'START'],[b,'FINISH']]){const [x,y]=P(block.x,block.y+.5,block.z);g.fillText(label,clamp(x,50,W-50),clamp(y-10,23,H-14))}
+ }
+ function status(t){$('genStatus45').textContent=t}
+ function render(){
+  $('genEmpty45').hidden=true;$('genResult45').hidden=false;
+  $('genName45').textContent=result.name;$('genSummary45').textContent=result.summary;
+  const world=Array.isArray(result.blocks),isHTML=result.ext==='html';
+  $('genCanvas45').hidden=!world;$('genFrame45').hidden=world||!isHTML;$('genCode45').hidden=world||isHTML;
+  $('genEdit45').hidden=!world||!hooks.edit;$('genPlay45').hidden=!world||!hooks.play;$('genSave45').hidden=!world||!hooks.save;
+  $('genCopy45').textContent=world?'Copy world JSON':'Copy code';$('genDownload45').textContent=world?'Download world':'Download '+result.ext.toUpperCase();
+  const stats=$('genStats45');stats.replaceChildren();
+  if(world){for(const label of [result.blocks.length+' platforms',result.checkpoints+' checkpoints','1 finish']){const span=document.createElement('span');span.className='chip';span.textContent=label;stats.append(span)}drawWorld(result)}
+  else if(isHTML)$('genFrame45').srcdoc=result.code;else $('genCode45').textContent=result.code;
+ }
+ function generate(){
+  const text=prompt.value.trim();if(!text){status('Describe your creation first.');prompt.focus();return}
+  const theme=themeFor(text);revision++;
+  if(kind==='world'||kind==='game')result=makeWorld(text.toLowerCase(),theme,revision);
+  else if(kind==='code')result=makeCode(text.toLowerCase(),theme);
+  else result=makePage(text,theme,kind==='design');
+  render();status('Creation ready. This is a local template result.');
+ }
+ function output(){return result.blocks?JSON.stringify({format:'Kcreator-world',version:1,name:result.name,blocks:result.blocks},null,2):result.code}
+ $('genRun45').onclick=generate;prompt.addEventListener('input',count);
+ root.querySelectorAll('[data-gen-type]').forEach(b=>b.onclick=()=>setKind(b.dataset.genType));
+ $('genDownload45').onclick=()=>{if(!result)return;const blob=new Blob([output()],{type:result.blocks?'application/json':result.ext==='html'?'text/html':'text/javascript'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=result.name.replace(/\s+/g,'-')+'.'+(result.blocks?'json':result.ext);document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),10000);status('Download requested.')};
+ $('genCopy45').onclick=async()=>{if(!result)return;try{await navigator.clipboard.writeText(output());status('Copied!')}catch{const t=document.createElement('textarea');t.value=output();t.style.cssText='position:fixed;opacity:0';document.body.append(t);t.select();let ok=false;try{ok=document.execCommand('copy')}catch{}t.remove();status(ok?'Copied!':'Copy unavailable. Use Download instead.')}};
+ $('genEdit45').onclick=()=>{if(result?.blocks)hooks.edit?.(result)};
+ $('genPlay45').onclick=()=>{if(result?.blocks)hooks.play?.(result)};
+ $('genSave45').onclick=()=>{if(result?.blocks)status(hooks.save?.(result)?'Saved to My Games.':'Unable to save. Download your world instead.')};
+ $('generateBack45').onclick=()=>hooks.back?.();
+ setKind('world');count();return {open(){host.hidden=false},generate,getResult:()=>result};
+}
+
+
+// Generate concept; no network requests and no changes to existing account systems.
+const generate45=initGenerate45(root,{
+ back:home,
+ edit(game){if(!confirm("Open this generated world? Save your current editor draft first if needed."))return;useWorld(game.blocks,game.name);editor();record433("Generated world opened")},
+ play(game){if(!confirm("Play this generated world? Save your current editor draft first if needed."))return;disconnect();useWorld(game.blocks,game.name);beginPlay("solo")},
+ save(game){const list=savedGames();list.push({name:game.name,blocks:normalizedWorld(game.blocks)});return store("kcreatorGames",list)}
+});
+$("generateOpen45").onclick=()=>{stopPlay();page("generate45");generate45.open()};
 
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot,{once:true});
